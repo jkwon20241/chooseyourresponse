@@ -185,6 +185,28 @@ p{margin:0;text-wrap:pretty}
 @container main (max-width:620px){.plist li{grid-template-columns:minmax(0,1fr)}.plist a{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
 .plist a:hover{background:var(--ink);color:var(--paper)}
 
+/* remember */
+.namesflow{font-size:clamp(24px,2.7cqi,38px);font-weight:800;letter-spacing:-.03em;line-height:1.32;max-width:30em}
+.namesflow span{white-space:nowrap}
+.namesflow i{font-style:normal;color:var(--stone);font-weight:500}
+.bigcount{font-size:clamp(64px,8cqi,120px);font-weight:800;letter-spacing:-.06em;line-height:.85;font-variant-numeric:tabular-nums}
+.memorial{display:grid;gap:var(--gap)}
+.memorial .tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px;align-items:start}
+.mhead{display:grid;gap:8px;position:sticky;top:24px}
+.mhead .yr{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.mhead h2{font-size:clamp(24px,2.4cqi,32px);letter-spacing:-.03em}
+.mhead p{color:var(--slate);font-size:15px}
+.names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));column-gap:24px}
+.names li{border-top:1px solid var(--paper-2)}
+.names button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 0;cursor:pointer;border-radius:4px}
+.names button b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.names button small{display:block;font-size:13px;color:var(--slate)}
+.names button:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.names button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.srcnote{margin:4px 4px 0;font-size:14px;color:var(--slate);max-width:52em}
+@container main (max-width:1000px){.memorial .tile{grid-template-columns:minmax(0,1fr)}.mhead{position:static}}
+@container main (max-width:620px){.names{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.names button b{font-size:16px}}
+
 /* check */
 .field{display:grid;gap:12px}
 .field label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
@@ -349,7 +371,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
   .mtop .brand b{font-size:18px;line-height:1}
   .mtop .pillcount{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border-radius:99px;padding:6px 6px 6px 14px;font-weight:700;font-size:14px;text-decoration:none}
   .mtop .pillcount .count{min-width:26px;height:26px;border-radius:13px;background:var(--blue);display:inline-grid;place-items:center;font-size:14px;padding:0 7px;font-variant-numeric:tabular-nums}
-  .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px))}
+  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--ink);padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px))}
   .tabbar a{display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--on-ink);font-size:13px;font-weight:700;padding:6px 2px}
   .tabbar a i{width:22px;height:8px;border-radius:2px;border:2px solid var(--stone)}
   .tabbar a[aria-current="page"]{color:var(--paper)}
@@ -382,6 +404,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
       <a href="#check" data-nav="check"><span class="no">01</span>Share-check</a>
       <a href="#export" data-nav="export"><span class="no">02</span>Export</a>
       <a href="#print" data-nav="print"><span class="no">03</span>Print</a>
+      <a href="#remember" data-nav="remember"><span class="no">04</span>Remember</a>
     </nav>
     <a class="counter" href="#result" data-countbtn><span class="count" data-count>0</span><span>blacked out<small>in your post</small></span></a>
     <div class="railwrap"><p class="railhead">Your steps</p><ol class="rail" data-rail></ol></div>
@@ -437,6 +460,15 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
             <p class="lede">Emily Keyes, 16, texted her parents from her classroom at Platte Canyon High School in 2006. Her three words became a foundation that keeps students safe.</p>
           </div>
         </div>
+      </section>
+
+      <section class="tile s12" aria-labelledby="sayH">
+        <div class="split2">
+          <div class="l"><span class="tagpill"><i></i>Say their names</span><h2 id="sayH"><span class="bigcount" data-victim-total>113</span><br>names to remember instead.</h2></div>
+          <p class="lede">Students, teachers and staff killed in school shootings since 1999. The shooters are never named here.</p>
+        </div>
+        <p class="namesflow" id="namesFlow" aria-label="Some of their names"></p>
+        <div class="actions"><a class="btn ink" href="#remember">Read all their names <span aria-hidden="true">→</span></a></div>
       </section>
 
       <section class="tile s12" aria-labelledby="fdnH">
@@ -636,6 +668,20 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
     </div>
   </section>
 
+  <!-- 6 · REMEMBER -->
+  <section data-screen="remember" hidden>
+    <div class="bento">
+      <div class="tile s12">
+        <div class="split2">
+          <div class="l"><span class="tagpill"><i></i>Remember</span><h1>Say their names.</h1></div>
+          <div class="l"><p class="lede"><b data-victim-total>113</b> students, teachers and staff killed in <b data-school-total>11</b> school shootings in the United States. Tap a name to copy a post that remembers them.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="memorial" id="memorial" style="margin-top:var(--gap)"></div>
+    <p class="srcnote">This list is not complete; many more people have been killed in school shootings. Names and ages come from public casualty records for each incident (see the research notes). Shooters are not named.</p>
+  </section>
+
   <!-- 5 · DONE -->
   <section data-screen="done" hidden>
     <div class="bento">
@@ -665,6 +711,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
     <a href="#check" data-nav="check"><i></i>Check</a>
     <a href="#export" data-nav="export"><i></i>Export</a>
     <a href="#print" data-nav="print"><i></i>Print</a>
+    <a href="#remember" data-nav="remember"><i></i>Remember</a>
   </nav>
   </div><!-- /shell -->
 
@@ -851,7 +898,54 @@ function toggleTok(i){state.words[i].red=!state.words[i].red;renderPost();}
 /* ---------- routing ---------- */
 const screens=[...document.querySelectorAll("[data-screen]")];
 const scroller=document.getElementById("scroller");
-const NAV={home:"home",check:"check",result:"check",export:"export",print:"print",done:"check"};
+const NAV={home:"home",check:"check",result:"check",export:"export",print:"print",done:"check",remember:"remember"};
+/* victims: public casualty records (see research/victims.md). Never shooters. */
+const MEMORIAL=[
+  {school:"Apalachee High School",place:"Winder, Georgia",date:"September 4, 2024",names:[["Mason Schermerhorn",14],["Christian Angulo",14],["Cristina Irimie",53,"teacher"],["Richard Aspinwall",39,"teacher and coach"]]},
+  {school:"The Covenant School",place:"Nashville, Tennessee",date:"March 27, 2023",names:[["Evelyn Dieckhaus",9],["Hallie Scruggs",9],["William Kinney",9],["Cynthia Peak",61,"substitute teacher"],["Mike Hill",61,"custodian"],["Katherine Koonce",60,"head of school"]]},
+  {school:"Robb Elementary School",place:"Uvalde, Texas",date:"May 24, 2022",names:[["Irma Garcia",48,"teacher"],["Eva Mireles",44,"teacher"],["Nevaeh Bravo",10],["Jacklyn Cazares",9],["Makenna Elrod",10],["Jose Flores Jr.",10],["Eliahna Garcia",9],["Uziyah Garcia",10],["Amerie Jo Garza",10],["Xavier Lopez",10],["Jayce Luevanos",10],["Tess Mata",10],["Maranda Mathis",11],["Alithia Ramirez",10],["Annabell Rodriguez",10],["Maite Rodriguez",10],["Alexandria Rubio",10],["Layla Salazar",11],["Jailah Silguero",10],["Eliahna Torres",10],["Rojelio Torres",10]]},
+  {school:"Oxford High School",place:"Oxford, Michigan",date:"November 30, 2021",names:[["Madisyn Baldwin",17],["Tate Myre",16],["Hana St. Juliana",14],["Justin Shilling",17]]},
+  {school:"Santa Fe High School",place:"Santa Fe, Texas",date:"May 18, 2018",names:[["Cynthia Tisdale",63,"teacher"],["Glenda Perkins",64,"teacher"],["Jared Black",17],["Shana Fisher",16],["Christian Garcia",15],["Aaron McLeod",15],["Angelique Ramirez",15],["Sabika Sheikh",17],["Christopher Stone",17],["Kimberly Vaughan",14]]},
+  {school:"Marjory Stoneman Douglas High School",place:"Parkland, Florida",date:"February 14, 2018",names:[["Alyssa Alhadeff",14],["Scott Beigel",35,"teacher"],["Martin Duque Anguiano",14],["Nicholas Dworet",17],["Aaron Feis",37,"coach"],["Jaime Guttenberg",14],["Christopher Hixon",49,"athletic director"],["Luke Hoyer",15],["Cara Loughran",14],["Gina Montalto",14],["Joaquin Oliver",17],["Alaina Petty",14],["Meadow Pollack",18],["Helena Ramsay",17],["Alexander Schachter",14],["Carmen Schentrup",16],["Peter Wang",15]]},
+  {school:"Marysville Pilchuck High School",place:"Marysville, Washington",date:"October 24, 2014",names:[["Zoë Galasso",14],["Gia Soriano",14],["Shaylee Chuckulnaskit",14],["Andrew Fryberg",15]]},
+  {school:"Sandy Hook Elementary School",place:"Newtown, Connecticut",date:"December 14, 2012",names:[["Charlotte Bacon",6],["Daniel Barden",7],["Olivia Engel",6],["Josephine Gay",7],["Dylan Hockley",6],["Madeleine Hsu",6],["Catherine Hubbard",6],["Chase Kowalski",7],["Jesse Lewis",6],["Ana Márquez-Greene",6],["James Mattioli",6],["Grace McDonnell",7],["Emilie Parker",6],["Jack Pinto",6],["Noah Pozner",6],["Caroline Previdi",6],["Jessica Rekos",6],["Avielle Richman",6],["Benjamin Wheeler",6],["Allison Wyatt",6],["Rachel D’Avino",29,"behavior therapist"],["Dawn Hochsprung",47,"principal"],["Anne Marie Murphy",52,"special education teacher"],["Lauren Rousseau",30,"teacher"],["Mary Sherlach",56,"school psychologist"],["Victoria Soto",27,"teacher"]]},
+  {school:"West Nickel Mines School",place:"Bart Township, Pennsylvania",date:"October 2, 2006",names:[["Naomi Rose Ebersol",7],["Marian Fisher",13],["Anna Mae Stoltzfus",12],["Lena Miller",7],["Mary Liz Miller",9],["Rosanna King",6,"died of her injuries in 2024"]]},
+  {school:"Platte Canyon High School",place:"Bailey, Colorado",date:"September 27, 2006",names:[["Emily Keyes",16]]},
+  {school:"Columbine High School",place:"Littleton, Colorado",date:"April 20, 1999",names:[["Rachel Scott",17],["Daniel Rohrbough",15],["Dave Sanders",47,"teacher"],["Kyle Velasquez",16],["Steven Curnow",14],["Cassie Bernall",17],["Isaiah Shoels",18],["Matthew Kechter",16],["Lauren Townsend",18],["John Tomlin",16],["Kelly Fleming",16],["Daniel Mauser",15],["Corey DePooter",17],["Anne Marie Hochhalter",17,"died of her injuries in 2025"]]}
+];
+function cityOf(m){return m.place.split(",")[0];}
+function yearOf(m){return m.date.slice(-4);}
+function renderMemorial(){
+  const total=MEMORIAL.reduce((a,m)=>a+m.names.length,0);
+  document.querySelectorAll("[data-victim-total]").forEach(e=>e.textContent=total);
+  document.querySelectorAll("[data-school-total]").forEach(e=>e.textContent=MEMORIAL.length);
+  const box=document.getElementById("memorial");box.textContent="";
+  MEMORIAL.forEach(m=>{
+    const t=document.createElement("section");t.className="tile";
+    const h=document.createElement("div");h.className="mhead";
+    const yr=document.createElement("span");yr.className="yr";yr.textContent=`${yearOf(m)} · ${m.names.length} ${m.names.length===1?"life":"lives"}`;
+    const h2=document.createElement("h2");h2.textContent=m.school;
+    const pl=document.createElement("p");pl.textContent=`${m.place} · ${m.date}`;
+    h.append(yr,h2,pl);
+    const ul=document.createElement("ul");ul.className="names";
+    m.names.forEach(([n,age,role])=>{
+      const li=document.createElement("li");const b=document.createElement("button");b.type="button";
+      const nb=document.createElement("b");nb.textContent=n;
+      const sm=document.createElement("small");sm.textContent=role?`${age}, ${role}`:`${age}`;
+      b.append(nb,sm);b.setAttribute("aria-label",`${n}, ${age}${role?", "+role:""}. Copy a post remembering ${n}`);
+      b.addEventListener("click",()=>{
+        const text=`I remember ${n}, ${age}, ${m.school}, ${cityOf(m)}, ${yearOf(m)}. Name the victims, not the shooter. #nameavictim #chooseyourresponse`;
+        try{navigator.clipboard.writeText(text).then(()=>toast(`Copied a post for ${n}`),()=>toast(`I remember ${n}.`));}catch(e){toast(`I remember ${n}.`);}
+      });
+      li.appendChild(b);ul.appendChild(li);});
+    t.append(h,ul);box.appendChild(t);
+  });
+  // home teaser: a sample spread across schools
+  const flow=document.getElementById("namesFlow");flow.textContent="";
+  const pick=[];MEMORIAL.forEach(m=>m.names.slice(0,3).forEach(x=>pick.push(x[0])));
+  pick.slice(0,24).forEach((n,i)=>{if(i){const d=document.createElement("i");d.textContent="\u00a0· ";d.setAttribute("aria-hidden","true");flow.appendChild(d);}const sp=document.createElement("span");sp.textContent=n;flow.appendChild(sp);});
+  const more=document.createElement("i");more.textContent=`and ${total-Math.min(24,pick.length)} more`;flow.append(" ",more);
+}
 const RAIL=[
   ["Paste a post or a link","Anything you were about to share."],
   ["Check it","We black out the shooter’s name, photo and manifesto."],
@@ -885,7 +979,7 @@ function show(name){
   screens.forEach(s=>s.hidden=s.dataset.screen!==name);
   document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===NAV[name])a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   renderRail(name); closeSheet(true);
-  document.querySelector(".railwrap").hidden=name==="home";
+  document.querySelector(".railwrap").hidden=name==="home"||name==="remember";
   scroller.scrollTo({top:0,behavior:"auto"});
   if(name==="result") renderPost();
   if(name==="export") drawExport();
@@ -1139,7 +1233,7 @@ function renderDone(){
 }
 
 /* ---------- boot ---------- */
-parse(EXAMPLES.text); updateCount();
+parse(EXAMPLES.text); updateCount(); renderMemorial();
 const start=()=>show(location.hash.slice(1)||"home");
 if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load(font(40,500)),document.fonts.load(font(16,400)),document.fonts.load(font(11,600))]).then(start,start);setTimeout(()=>{},0);}
 start();
