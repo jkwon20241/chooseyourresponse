@@ -9,565 +9,646 @@
 <title>choose your response</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
-/* Layout: a prototype bar above one "device" (full-width desktop or a 390px phone). The app inside
-   responds to the device width with container queries, so the toggle and real phones share one layout.
-   Single deliberate look: the campaign's newsprint / ink / blue print system, in both OS themes. */
+/* choose your response, site v2.
+   Shares Affix's structure (sticky pill nav, stacked rounded bands, heavy tight type, a step rail beside the tool)
+   but speaks the campaign's own language: newsprint, ink and blue, and a square redaction bar where Affix uses a dot.
+   The whole site lives in one container ("app") so the Desktop / Phone preview and real phones share one layout. */
 :root{
-  --ink:#141414; --paper:#EFEBE3; --paper-2:#E5E0D6; --slate:#414141; --blue:#456ABA; --stone:#9A9790;
-  --chrome:#0B0B0B; --chrome-line:#2A2A2A;
+  --ink:#141414; --paper:#EFEBE3; --paper-2:#E5E0D6; --card:#FAF8F4; --slate:#414141; --blue:#456ABA; --stone:#9A9790;
+  --raised:#242424; --on-ink:#C9C6BF; --on-blue:#E4E9F5;
   --font:"Figtree","GT Walsheim","Helvetica Neue",Arial,sans-serif;
-  --gut:64px;
+  --r-band:20px; --r-card:12px; --gap:12px; --max:1320px;
+  --pad:clamp(24px,4.6cqi,72px);
   color-scheme:light;
 }
+*{box-sizing:border-box}
 html,body{height:100%}
 [hidden]{display:none!important}
-[data-screen]{min-height:100%;display:flex;flex-direction:column}
-[data-screen] > .split,[data-screen] > .workbench{flex:1}
-body{margin:0;background:var(--chrome);color:var(--ink);font-family:var(--font);font-size:16px;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button,input,textarea,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
-/* ---------- prototype bar ---------- */
-.protobar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-block:10px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  background:var(--chrome);color:var(--paper);border-bottom:1px solid var(--chrome-line);font-size:14px}
-.protobar .name{font-weight:600;letter-spacing:.01em}
-.protobar .name span{color:var(--stone);font-weight:400}
-.protobar .spacer{flex:1}
-.seg{display:inline-flex;border:1px solid var(--chrome-line);border-radius:999px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;color:var(--stone);padding:6px 14px;border-radius:999px;cursor:pointer;font-weight:500}
-.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
-.protobar label{color:var(--stone)}
-.protobar select{background:var(--chrome);color:var(--paper);border:1px solid var(--chrome-line);border-radius:8px;padding:6px 8px}
-/* On a real phone the page already is the mobile view: drop the toggle and keep the bar to one line. */
+/* ---------- device (desktop = whole window; phone = 390 frame) ---------- */
+.viewport{position:fixed;inset:0;display:flex;justify-content:center;align-items:center}
+.device{position:relative;width:100%;height:100%;background:var(--paper);overflow:hidden;container-type:inline-size;container-name:app}
+.scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden}
+body.mobile{background:var(--paper-2)}
+body.mobile .viewport{padding:24px 16px 88px}
+body.mobile .device{width:390px;max-width:100%;height:min(844px,100%);border-radius:46px;border:11px solid var(--ink);box-shadow:0 30px 80px rgba(20,20,20,.22)}
+.layer{position:absolute;inset:0;pointer-events:none;z-index:30}
+
+/* preview switch (prototype control, hidden on real phones) */
+.viewtoggle{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:50;display:flex;align-items:center;gap:2px;background:var(--ink);border-radius:99px;padding:4px;box-shadow:0 12px 30px rgba(20,20,20,.25)}
+.viewtoggle span{color:var(--stone);font-size:13px;font-weight:600;padding:0 8px 0 12px}
+.viewtoggle button{border:0;background:transparent;color:var(--paper);font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;cursor:pointer}
+.viewtoggle button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
 @media (max-width:640px){
-  .protobar{flex-wrap:nowrap;gap:10px;padding-block:8px}
-  .protobar .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-  .protobar .name span,.protobar .seg,.protobar label{display:none}
-  .protobar select{max-width:52vw;flex-shrink:0}
+  .viewtoggle{display:none}
   body.mobile .viewport{padding:0}
   body.mobile .device{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
 }
 
-/* ---------- device ---------- */
-.viewport{flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
-.device{position:relative;width:100%;height:100%;background:var(--paper);overflow:hidden;container-type:inline-size;container-name:app}
-body.mobile .viewport{padding:20px 16px}
-body.mobile .device{width:390px;max-width:100%;height:min(844px,100%);border-radius:46px;border:11px solid #000;box-shadow:0 0 0 1px #333,0 30px 80px rgba(0,0,0,.6)}
-.scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth}
-.layer{position:absolute;inset:0;pointer-events:none;z-index:20}
-
-/* ---------- app type + primitives ---------- */
-.wrap{padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0}
-h1,h2,h3{font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.02em}
-.d1{font-size:clamp(56px,7.2cqi,104px);line-height:.98}
-.d2{font-size:clamp(36px,4cqi,56px);line-height:1.04}
-.d3{font-size:clamp(26px,2.6cqi,40px);line-height:1.08}
-p{margin:0}
-.lede{font-size:19px;line-height:1.45;color:var(--slate);max-width:36em}
-.muted{color:var(--stone)}
-a{color:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:500;font-size:16px;cursor:pointer;text-decoration:none;border-radius:0;white-space:nowrap}
-.btn .ico{width:22px;height:22px}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--paper)}
-.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.btn.paper{background:var(--paper);border-color:var(--paper);color:var(--ink)}
-.btn.ghost-light{border-color:var(--paper);color:var(--paper)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn:not(:disabled):hover{filter:brightness(1.08)}
-.textlink{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:15px}
-.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+/* ---------- type ---------- */
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(44px,7cqi,100px)}
+h2{font-size:clamp(32px,4.4cqi,62px)}
+h3{font-size:clamp(21px,2cqi,26px);letter-spacing:-.02em;line-height:1.12}
+p{margin:0;text-wrap:pretty}
+.lede{font-size:clamp(18px,1.55cqi,22px);line-height:1.45;color:var(--slate);max-width:34em}
+.muted{color:var(--slate)}
+.band.ink .lede,.band.ink .muted{color:var(--on-ink)}
+.band.blue .lede,.band.blue .muted{color:var(--on-blue)}
+.tagpill{display:inline-flex;align-items:center;gap:10px;width:fit-content;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px 7px 12px;border-radius:99px;background:var(--paper);color:var(--ink)}
+.tagpill i{display:inline-block;width:18px;height:8px;border-radius:2px;background:var(--ink)}
+.band.sand .tagpill{background:var(--card)}
+.band.ink .tagpill{background:var(--raised);color:var(--paper)}
+.band.ink .tagpill i,.band.blue .tagpill i{background:var(--paper)}
+.band.blue .tagpill{background:rgba(255,255,255,.14);color:var(--paper)}
 .ico{display:inline-block;flex:none}
-.ico svg{display:block;width:100%;height:100%}
+.ico svg{width:100%;height:100%}
 
-/* site header */
-.site-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:28px}
-.brand{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-.brand .ico{width:34px;height:34px}
-.brand b{font-weight:500;font-size:19px;display:block}
-.brand small{display:block;color:var(--stone);font-size:13px}
-.nav{display:flex;gap:28px;font-size:15px}
-.nav a{text-decoration:none;color:var(--stone)}
-.nav a.give{color:var(--blue);font-weight:500}
-.on-ink .nav a{color:var(--stone)}
+/* ---------- buttons ---------- */
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:var(--r-card);border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s,background .2s,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn .ico{width:22px;height:22px}
+.btn.ink{background:var(--ink);color:var(--paper)}
+.btn.ink:hover{background:#2B2B2B}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.btn.blue:hover{filter:brightness(1.08)}
+.btn.paper{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.btn.line:hover{background:rgba(20,20,20,.06)}
+.btn.line-light{border-color:var(--paper);color:var(--paper)}
+.btn.line-light:hover{background:rgba(255,255,255,.1)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.textlink{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;font-size:16px;font-weight:600;color:inherit}
 
-/* two-panel screens */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);min-height:100%}
-.split > .main{display:flex;flex-direction:column}
-.split > .side{background:var(--ink);color:var(--paper);display:flex;flex-direction:column}
-.side .wrap{padding-left:56px;padding-right:56px}
-.main .body{display:flex;flex-direction:column;gap:28px;padding-block:24px 56px}
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:var(--paper);padding-inline:16px}
+.bar{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:20px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.brand svg{width:40px;height:40px}
+.brand b{font-size:19px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.mainnav{display:flex;gap:4px;margin-left:auto}
+.mainnav a{text-decoration:none;font-size:16px;font-weight:600;padding:10px 14px;border-radius:99px;white-space:nowrap}
+.mainnav a:hover,.mainnav a[aria-current="page"]{background:var(--card)}
+.mainnav a[aria-current="page"]::before{content:"";display:inline-block;width:16px;height:8px;border-radius:2px;background:var(--ink);margin-right:8px;vertical-align:2px}
+.givebtn{flex:none;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:99px;background:var(--card)}
+.givebtn:hover{background:#fff}
+.givebtn .heart{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.countbtn{flex:none;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:15px;background:var(--ink);color:var(--paper);padding:10px 12px 10px 18px;border-radius:99px}
+.countbtn .count{min-width:26px;height:26px;border-radius:13px;background:var(--blue);color:var(--paper);display:inline-grid;place-items:center;font-size:14px;padding:0 7px;font-variant-numeric:tabular-nums}
+.countbtn.bump .count{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.35)}}
+
+/* ---------- bands ---------- */
+main{padding:8px 16px 16px}
+.bands{max-width:var(--max);margin:0 auto;display:grid;gap:var(--gap)}
+.band{border-radius:var(--r-band);padding:var(--pad);background:var(--card);position:relative;overflow:hidden;min-width:0}
+.band.ink{background:var(--ink);color:var(--paper)}
+.band.blue{background:var(--blue);color:var(--paper)}
+.band.sand{background:var(--paper-2)}
+.band.bare{background:transparent;padding-inline:0}
+.band-head{display:grid;gap:16px;margin-bottom:clamp(28px,3.6cqi,48px)}
+.band-head.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:20px 48px}
+
+/* ---------- home: hero ---------- */
+.hero{padding-top:clamp(8px,2cqi,28px)}
+.wordmark{font-size:calc((min(100cqi,1320px) - 32px) / 9.4);font-weight:800;letter-spacing:-.06em;line-height:.88;white-space:nowrap;margin:0 0 clamp(28px,4cqi,56px) -.04em}
+.wordmark .stop{color:var(--blue)}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero-row .copy{display:grid;gap:24px;align-content:end}
+.demo{background:var(--card);border-radius:16px;padding:24px;display:grid;gap:14px;box-shadow:0 1px 0 rgba(20,20,20,.04)}
+.demo .top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--slate)}
+.demo .top .ico{width:36px;height:36px}
+.demo .live{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}
+.demo .live i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.demo p.txt{font-size:clamp(20px,1.9cqi,26px);font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.redact{position:relative;white-space:nowrap}
+.redact::after{content:"";position:absolute;left:-.08em;right:-.08em;top:.12em;bottom:.06em;background:var(--ink);border-radius:3px;transform-origin:left;animation:redact 4.2s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes redact{0%,12%{transform:scaleX(0)}28%,88%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.redact::after{transform:none}}
+.demo .ph{background:var(--ink);color:var(--stone);border-radius:8px;height:72px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:600}
+.demo .ph .ico{width:26px;height:26px}
+
+/* steps (ink band) */
+.steps4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.steps4 li{background:var(--raised);border-radius:var(--r-card);padding:28px;display:grid;gap:12px;align-content:start}
+.steps4 .disc{width:84px;height:84px;border-radius:50%;background:var(--paper);display:grid;place-items:center;margin-bottom:6px}
+.steps4 .disc .ico{width:46px;height:46px}
+.steps4 .n{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--on-ink)}
+.steps4 p{color:var(--on-ink);font-size:16px}
+
+/* voice (blue band) */
+.voice{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+.voice .ico{width:64px;height:64px;margin-bottom:18px}
+.voice q{quotes:none;display:block;font-size:clamp(56px,9cqi,132px);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.voice .copy{display:grid;gap:18px}
+
+/* foundation (card band) */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-bottom:var(--gap)}
+.stat{background:var(--paper);border-radius:var(--r-card);padding:28px;display:grid;gap:8px;align-content:start}
+.stat b{font-size:clamp(44px,5cqi,72px);font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--slate);font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.card{background:var(--paper);border-radius:var(--r-card);padding:28px;display:grid;gap:12px;align-content:start;border:2px solid transparent;transition:border-color .2s}
+.card:hover{border-color:var(--ink)}
+.card .ico{width:52px;height:52px;margin-bottom:6px}
+.card p{color:var(--slate);font-size:16px}
+.card a{font-weight:700;text-decoration:none;color:var(--blue)}
+.srp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px}
+.srp .lbl{font-weight:700;margin-right:8px}
+.srp span.p{font-size:16px;font-weight:700;padding:9px 18px;border-radius:99px;border:2px solid var(--ink)}
+
+/* cta (ink band) */
+.cta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.cta .right{display:grid;gap:20px;justify-items:start}
+
+/* footer */
+.foot{max-width:var(--max);margin:0 auto;padding:28px 4px 84px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:15px;color:var(--slate)}
+.foot a{font-weight:700;color:var(--ink);text-decoration:none}
+
+/* ---------- page head (check, result, export, print) ---------- */
+.pagehead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 48px;align-items:end;padding:clamp(16px,3cqi,40px) 4px clamp(24px,3cqi,40px)}
+.pagehead .lede{justify-self:start}
+.appgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+.col{display:grid;gap:var(--gap);min-width:0}
+
+/* check form */
+.field{display:grid;gap:12px}
+.field label{font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.field textarea{width:100%;min-height:150px;resize:vertical;border:2px solid var(--paper-2);border-radius:var(--r-card);background:var(--paper);padding:18px;font-size:19px;line-height:1.45;font-weight:500}
+.field textarea:focus{border-color:var(--ink);outline:none}
+.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.chip{border:2px solid var(--ink);background:transparent;border-radius:99px;padding:7px 16px;cursor:pointer;font-size:15px;font-weight:700}
+.chip:hover{background:var(--ink);color:var(--paper)}
+.form{display:grid;gap:24px}
+.progress{display:flex;flex-wrap:wrap;gap:8px}
+.step{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border-radius:99px;padding:6px 16px 6px 6px;font-weight:700;font-size:15px;transition:background .2s,color .2s,opacity .2s}
+.step .ico{width:32px;height:32px;background:var(--card);border-radius:50%;padding:4px}
+.checking .step{opacity:.4}
+.step.on{background:var(--ink);color:var(--paper);opacity:1!important}
+
+/* rail (Affix-style "try the demo" steps) */
+.rail{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rail li{background:var(--paper-2);border-radius:var(--r-card);padding:18px 20px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start;transition:background .2s,box-shadow .2s}
+.rail .tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--stone);margin-top:1px;display:grid;place-items:center}
+.rail b{display:block;font-size:17px}
+.rail p{font-size:15px;color:var(--slate);margin-top:2px}
+.rail li.now{background:var(--card);box-shadow:inset 0 0 0 2px var(--ink)}
+.rail li.now .tick{border-color:var(--ink)}
+.rail li.done .tick{background:var(--ink);border-color:var(--ink)}
+.rail li.done .tick::after{content:"";width:10px;height:6px;border-left:2.5px solid var(--paper);border-bottom:2.5px solid var(--paper);transform:translateY(-1px) rotate(-45deg)}
+.railhead{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px 4px}
 
 /* quote card */
-.quote{background:var(--blue);color:var(--paper);padding:32px;display:flex;flex-direction:column;gap:14px}
-.quote .ico{width:52px;height:52px}
-.quote q{quotes:none;font-size:clamp(34px,3.2cqi,46px);font-weight:500;letter-spacing:-.02em;line-height:1}
-.quote p{font-size:16px;line-height:1.45;max-width:30em}
+.quote{background:var(--blue);color:var(--paper);border-radius:var(--r-band);padding:28px;display:grid;gap:12px}
+.quote .ico{width:48px;height:48px}
+.quote q{quotes:none;font-size:clamp(36px,3.6cqi,52px);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.quote p{font-size:16px;color:var(--on-blue)}
+.quote .actions{margin-top:8px}
+.bigstat{background:var(--ink);color:var(--paper);border-radius:var(--r-band);padding:28px;display:grid;gap:6px}
+.bigstat b{font-size:clamp(44px,4.6cqi,64px);font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.bigstat span{color:var(--on-ink);font-size:16px}
 
-/* ---------- landing ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%)}
-.hero .main{padding-block:8px 64px;display:flex;flex-direction:column;gap:28px}
-.hero .side{background:var(--ink);color:var(--paper);padding:64px 56px;display:flex;flex-direction:column;gap:20px}
-.stat{font-size:clamp(56px,6cqi,88px);font-weight:500;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.side .cap{color:var(--stone);font-size:18px;line-height:1.45;max-width:26em}
-.rule{height:1px;background:#333;border:0;margin:12px 0}
-.band{height:48px;background:var(--ink)}
-.voice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding-block:72px 88px;align-items:start}
-.voice .copy{display:flex;flex-direction:column;gap:20px}
-.programs{background:var(--ink);color:var(--paper);padding-block:72px}
-.programs .eyebrow{color:var(--stone)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
-.card{background:var(--paper);color:var(--ink);padding:30px;display:flex;flex-direction:column;gap:14px}
-.card .ico{width:46px;height:46px}
-.card h3{font-size:23px;letter-spacing:-.01em}
-.card p{color:var(--slate);line-height:1.45;flex:1}
-.card a{color:var(--blue);font-weight:500;text-decoration:none}
-.srp{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:36px}
-.srp span.lbl{color:var(--stone);margin-right:8px}
-.pill{border:1.5px solid var(--paper);border-radius:999px;padding:8px 20px;font-weight:500}
-.bridge{background:var(--blue);color:var(--paper);padding-block:56px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
-.bridge .eyebrow{color:var(--paper)}
-.bridge .right{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
-.foot{background:var(--ink);color:var(--paper);padding-block:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
-.foot .muted{max-width:34em}
-
-/* ---------- check ---------- */
-.field{display:flex;flex-direction:column;gap:10px}
-.field label{font-weight:500}
-.field textarea{width:100%;box-sizing:border-box;min-height:120px;resize:vertical;border:0;border-bottom:2px solid var(--ink);background:var(--paper-2);padding:16px;font-size:18px;line-height:1.45}
-.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
-.chip{border:1px solid var(--stone);background:transparent;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
-.chip:hover{border-color:var(--ink)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,140px));gap:24px}
-.step{display:flex;flex-direction:column;gap:10px;font-weight:500;font-size:15px}
-.step .ico{width:52px;height:52px}
-.step.on{color:var(--blue)}
-.checking .step{opacity:.35;transition:opacity .2s}
-.checking .step.on{opacity:1}
-.side-stack{display:flex;flex-direction:column;gap:28px;padding-block:24px 48px;flex:1}
-.side-stack .grow{flex:1}
-.side small{color:var(--stone);font-size:14px;line-height:1.5}
-.side a{color:var(--paper)}
-
-/* ---------- result ---------- */
-.post{background:var(--paper);border:1.5px solid var(--ink);padding:24px 28px;display:flex;flex-direction:column;gap:14px;max-width:720px}
-.post .src{display:flex;justify-content:space-between;align-items:center;color:var(--stone);font-size:14px}
-.post .src .ico{width:44px;height:44px}
-.post-text{font-size:clamp(20px,2cqi,26px);font-weight:500;line-height:1.5;letter-spacing:-.01em}
+/* result */
+.tally{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:700;padding:7px 14px;border-radius:99px}
+.tag::before{content:"";width:14px;height:6px;border-radius:1.5px;background:var(--paper)}
+.tag.soft{background:var(--paper-2);color:var(--ink)}
+.tag.soft::before{background:var(--ink)}
+.post{background:var(--paper);border-radius:16px;padding:24px;display:grid;gap:14px;margin-top:20px}
+.post .src{display:flex;justify-content:space-between;align-items:center;color:var(--slate);font-size:14px;font-weight:600}
+.post .src .ico{width:38px;height:38px}
+.post-text{font-size:clamp(21px,2.1cqi,28px);font-weight:600;line-height:1.45;letter-spacing:-.015em}
 .tok{cursor:pointer;border-radius:3px;transition:background .15s,color .15s;padding:0 1px}
 .tok:hover{background:var(--paper-2)}
 .tok.red{background:var(--ink);color:transparent;user-select:none}
 .tok.red:hover{background:var(--slate)}
 .tok.fixed{cursor:default;display:inline-block;width:6.5em}
-.media{background:var(--ink);color:var(--stone);height:120px;max-width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px}
+.media{background:var(--ink);color:var(--stone);border-radius:8px;height:120px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:600}
 .media .ico{width:30px;height:30px}
-.tally{display:flex;flex-wrap:wrap;gap:8px}
-.tag{background:var(--ink);color:var(--paper);font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px}
-.tag.soft{background:var(--paper-2);color:var(--slate)}
-.hint{font-size:14px;color:var(--slate)}
-.pause-note{display:flex;gap:14px;align-items:center;font-weight:500}
+.below{display:grid;gap:14px;margin-top:20px}
+.hint{font-size:15px;color:var(--slate)}
+.pause-note{display:flex;gap:14px;align-items:center;font-weight:700}
 .pause-note .ico{width:44px;height:44px}
 
-/* ---------- overlay sheet ---------- */
-.scrim{position:absolute;inset:0;background:rgba(20,20,20,.55);opacity:0;transition:opacity .2s}
-.sheet{position:absolute;left:50%;top:50%;width:min(560px,calc(100% - 32px));max-height:calc(100% - 48px);overflow:auto;transform:translate(-50%,-46%);opacity:0;transition:transform .25s,opacity .2s;background:var(--paper);padding:36px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px}
+/* ---------- export + print ---------- */
+.workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--gap);align-items:start}
+.controls{display:grid;gap:26px}
+.stage{background:var(--ink);border-radius:var(--r-band);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:48px 32px;position:sticky;top:88px;min-height:min(78vh,820px)}
+.stage canvas{max-width:100%;max-height:min(66vh,700px);height:auto;width:auto;border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.5);background:var(--paper)}
+.stage .meta{color:var(--on-ink);font-size:14px;font-variant-numeric:tabular-nums;text-align:center}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.radios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.radio{position:relative;display:grid;gap:2px;align-content:start;border:2px solid transparent;border-radius:var(--r-card);background:var(--paper);padding:14px 16px;cursor:pointer;min-width:0;transition:border-color .15s}
+.radio:hover{border-color:var(--stone)}
+.radio input{position:absolute;opacity:0;pointer-events:none}
+.radio b{font-weight:700}
+.radio small{color:var(--slate);font-size:13px;font-variant-numeric:tabular-nums}
+.radio:has(input:checked){border-color:var(--ink);background:#fff}
+.radio:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.radio .shape{height:36px;display:flex;align-items:flex-end;margin-bottom:6px}
+.radio .shape i{display:block;background:var(--ink);border-radius:3px}
+.toggle{display:flex;gap:12px;align-items:center;cursor:pointer;font-weight:600}
+.toggle input{width:22px;height:22px;accent-color:var(--ink)}
+.swatches{display:flex;gap:10px}
+.swatch{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;outline-offset:3px}
+.swatch[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--card)}
+.caption{width:100%;min-height:96px;border:2px solid var(--paper-2);border-radius:var(--r-card);background:var(--paper);padding:14px;font-size:16px;line-height:1.45;resize:vertical}
+.caption:focus{border-color:var(--ink);outline:none}
+.stepper{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.stepper button{width:46px;height:44px;border:0;background:transparent;font-size:20px;font-weight:700;cursor:pointer}
+.stepper button:hover{background:var(--paper)}
+.stepper output{min-width:40px;text-align:center;font-variant-numeric:tabular-nums;font-weight:800}
+.status{min-height:22px;font-size:15px;color:var(--slate);font-weight:600}
+.status.err{color:#9B2C2C}
+.note{background:var(--paper);border-radius:var(--r-card);padding:14px 16px;font-size:15px;line-height:1.45;color:var(--slate)}
+
+/* ---------- done ---------- */
+.done{display:grid;gap:24px}
+.done .ico{width:120px;height:120px}
+.receipt{display:grid;gap:10px}
+.receipt ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.receipt li{display:flex;gap:12px;align-items:center;font-weight:600}
+.receipt li::before{content:"";width:16px;height:7px;border-radius:2px;background:var(--paper)}
+
+/* ---------- share sheet ---------- */
+.scrim{position:absolute;inset:0;background:rgba(20,20,20,.5);opacity:0;transition:opacity .2s}
+.sheet{position:absolute;left:50%;top:50%;width:min(560px,calc(100% - 32px));max-height:calc(100% - 48px);overflow:auto;transform:translate(-50%,-46%);opacity:0;transition:transform .25s,opacity .2s;background:var(--card);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:22px}
 .layer.open{pointer-events:auto}
 .layer.open .scrim{opacity:1}
 .layer.open .sheet{opacity:1;transform:translate(-50%,-50%)}
-.sheet h2{font-size:30px}
-.sheet .close{position:absolute;right:18px;top:18px;width:40px;height:40px;border:0;background:transparent;font-size:26px;cursor:pointer;line-height:1}
-.mini{background:var(--blue);color:var(--paper);padding:20px 22px;display:flex;flex-direction:column;gap:6px}
-.mini q{quotes:none;font-size:28px;font-weight:500;letter-spacing:-.02em}
-.mini small{font-size:13px;opacity:.9}
-.opt-group{display:flex;flex-direction:column;gap:12px}
-.opt-group h3{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.tile{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;font-size:14px;font-weight:500;text-align:center}
-.tile .disc{width:84px;height:84px;border-radius:50%;background:#fff;border:1px solid var(--paper-2);display:flex;align-items:center;justify-content:center;transition:transform .15s}
-.tile:hover .disc{transform:translateY(-2px)}
-.tile .disc .ico{width:42px;height:42px}
-.tile small{display:block;color:var(--stone);font-weight:400;font-size:12px}
-.pledge{display:flex;gap:12px;align-items:center;font-weight:500;cursor:pointer}
-.pledge input{width:22px;height:22px;accent-color:var(--blue)}
-
-/* ---------- export + print ---------- */
-.workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:100%}
-.controls{display:flex;flex-direction:column;gap:26px;padding-block:8px 56px}
-.stage{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:48px 32px}
-.stage canvas{max-width:100%;max-height:min(70vh,720px);height:auto;width:auto;box-shadow:0 20px 50px rgba(0,0,0,.5);background:var(--paper)}
-.stage .meta{color:var(--stone);font-size:14px;font-variant-numeric:tabular-nums;text-align:center}
-fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-width:0}
-legend{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);padding:0;margin-bottom:10px}
-.radios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.radio{position:relative;display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--paper-2);background:#fff;padding:14px;cursor:pointer;min-width:0}
-.radio input{position:absolute;opacity:0;pointer-events:none}
-.radio b{font-weight:500}
-.radio small{color:var(--stone);font-size:13px;font-variant-numeric:tabular-nums}
-.radio:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.radio:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
-.radio .shape{height:34px;display:flex;align-items:flex-end}
-.radio .shape i{display:block;background:var(--ink)}
-.toggle{display:flex;gap:12px;align-items:center;cursor:pointer}
-.toggle input{width:20px;height:20px;accent-color:var(--blue)}
-.swatches{display:flex;gap:10px}
-.swatch{width:40px;height:40px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;outline-offset:3px}
-.swatch[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
-.caption{width:100%;box-sizing:border-box;min-height:84px;border:1px solid var(--paper-2);background:#fff;padding:12px;font-size:15px;line-height:1.45;resize:vertical}
-.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--ink)}
-.stepper button{width:44px;height:44px;border:0;background:transparent;font-size:20px;cursor:pointer}
-.stepper output{min-width:48px;text-align:center;font-variant-numeric:tabular-nums;font-weight:500}
-.status{min-height:22px;font-size:14px;color:var(--slate)}
-.status.err{color:#9B2C2C}
-.note{background:var(--paper-2);padding:14px 16px;font-size:14px;line-height:1.45;color:var(--slate)}
-
-/* ---------- done ---------- */
-.done-top{padding-block:24px 64px;display:flex;flex-direction:column;gap:24px}
-.done-top .ico{width:110px;height:110px}
-.receipt{display:flex;flex-direction:column;gap:8px;font-size:15px}
-.receipt li{list-style:none;display:flex;gap:10px;align-items:center}
-.receipt ul{padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
-.receipt li::before{content:"";width:8px;height:8px;background:var(--blue);border-radius:50%}
-.next{background:var(--ink);color:var(--paper);padding-block:40px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.next .spacer{flex:1}
+.sheet h2{font-size:32px}
+.sheet .close{position:absolute;right:16px;top:16px;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);font-size:24px;cursor:pointer;line-height:1}
+.mini{background:var(--blue);color:var(--paper);border-radius:16px;padding:20px 22px;display:grid;gap:4px}
+.mini q{quotes:none;font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.mini small{font-size:14px;color:var(--on-blue)}
+.opt-group{display:grid;gap:12px}
+.opt-group h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{display:grid;justify-items:center;gap:8px;background:var(--paper);border:2px solid transparent;border-radius:var(--r-card);padding:16px 8px 14px;cursor:pointer;font-size:15px;font-weight:700;text-align:center;transition:border-color .15s}
+.tile:hover{border-color:var(--ink)}
+.tile .disc{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.tile .disc .ico{width:34px;height:34px}
+.tile small{display:block;color:var(--slate);font-weight:500;font-size:12px;margin-top:-6px}
+.pledge{display:flex;gap:12px;align-items:center;font-weight:700;cursor:pointer}
+.pledge input{width:22px;height:22px;accent-color:var(--ink)}
 
 /* toast */
-.toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 18px;font-size:14px;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:calc(100% - 32px);box-sizing:border-box}
+.toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:99px;font-size:15px;font-weight:600;opacity:0;transition:.25s;z-index:40;pointer-events:none;max-width:calc(100% - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ---------- phone-width layout (device width, not window width) ---------- */
-@container app (max-width:760px){
-  .wrap{padding-left:20px;padding-right:20px}
-  .side .wrap{padding-left:20px;padding-right:20px}
-  .nav{display:none}
-  .site-head{padding-block:18px}
-  .brand b{font-size:16px}
-  .d1{font-size:48px}
-  .d2{font-size:34px}
-  .lede{font-size:17px}
-  .hero,.split,.workbench,.voice,.bridge{grid-template-columns:minmax(0,1fr)}
-  .hero .side{padding:40px 20px}
-  .voice{gap:32px;padding-block:48px 56px}
-  .cards{grid-template-columns:minmax(0,1fr)}
-  .programs{padding-block:48px}
-  .bridge{padding-block:40px;gap:24px}
-  .steps{gap:12px}
-  .step .ico{width:44px;height:44px}
-  .post{padding:18px}
-  .quote{padding:24px}
-  .stage{padding:28px 20px}
-  .stage canvas{max-height:440px}
-  .radios{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+/* ---------- mid widths ---------- */
+@container app (max-width:1100px){
+  .steps4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mainnav a{padding:10px 11px}
+  .givebtn{display:none}
+}
+/* ---------- phone widths ---------- */
+@container app (max-width:860px){
+  .bar{flex-wrap:wrap;gap:8px 12px;padding-block:10px;min-height:0}
+  .mainnav{order:3;width:100%;margin-left:0;justify-content:space-between;gap:0}
+  .mainnav a{font-size:15px;padding:8px 10px}
+  .mainnav a[aria-current="page"]::before{width:12px;height:6px;margin-right:6px}
+  .countbtn{margin-left:auto;font-size:14px;padding:8px 10px 8px 14px}
+  .brand b{font-size:17px}
+  .brand svg{width:34px;height:34px}
+  .band-head.split,.hero-row,.voice,.cta,.pagehead,.appgrid,.workbench{grid-template-columns:minmax(0,1fr)}
+  .stats,.cards{grid-template-columns:minmax(0,1fr)}
+  .stage{position:static;min-height:0;padding:28px 20px}
+  .stage canvas{max-height:460px}
+}
+@container app (max-width:560px){
+  .wordmark{white-space:normal;font-size:21.5cqi;line-height:.86}
+  .steps4{grid-template-columns:minmax(0,1fr)}
+  .steps4 li{grid-template-columns:52px minmax(0,1fr);column-gap:14px;row-gap:6px;padding:18px}
+  .steps4 .disc{width:52px;height:52px;grid-row:span 3;margin:0}
+  .steps4 .disc .ico{width:30px;height:30px}
+  .foot{padding-bottom:40px}
+  .mainnav a{font-size:14px;padding:8px 7px}
+  .countbtn .lbl{display:none}
+  .radios{gap:6px}
   .radio{padding:10px}
   .radio small{font-size:11px}
-  .sheet{left:0;right:0;top:auto;bottom:0;width:100%;max-height:88%;transform:translateY(100%);opacity:1;padding:28px 20px 32px;border-radius:22px 22px 0 0}
-  .layer.open .sheet{transform:translateY(0)}
-  .sheet::before{content:"";align-self:center;width:44px;height:5px;border-radius:3px;background:var(--stone);margin-top:-14px}
-  .sheet h2{font-size:26px}
-  .tile .disc{width:68px;height:68px}
-  .tile .disc .ico{width:34px;height:34px}
   .btn{min-height:52px;padding:0 18px}
   .full-m{width:100%}
-  .done-top .ico{width:80px;height:80px}
-  .foot{flex-direction:column}
+  .post{padding:18px}
+  .sheet{left:0;right:0;top:auto;bottom:0;width:100%;max-height:90%;transform:translateY(100%);opacity:1;padding:28px 20px 28px;border-radius:24px 24px 0 0}
+  .layer.open .sheet{transform:translateY(0)}
+  .sheet::before{content:"";align-self:center;width:44px;height:5px;border-radius:3px;background:var(--stone);margin-top:-14px}
+  .sheet h2{font-size:28px}
+  .tile .disc{width:56px;height:56px}
+  .tile .disc .ico{width:30px;height:30px}
+  .done .ico{width:84px;height:84px}
 }
 </style>
 </head>
 <body>
 
-<div class="protobar" role="region" aria-label="Prototype controls">
-  <div class="name">choose your response <span>· web prototype for the “I Love U Guys” Foundation</span></div>
-  <div class="spacer"></div>
-  <div class="seg" role="group" aria-label="Viewport">
-    <button type="button" id="vDesktop" aria-pressed="true">Desktop</button>
-    <button type="button" id="vMobile" aria-pressed="false">Mobile</button>
-  </div>
-  <label for="jump">Screen</label>
-  <select id="jump">
-    <option value="home">0 · Foundation landing</option>
-    <option value="check">1 · Share-check</option>
-    <option value="result">2 · Blacked-out result</option>
-    <option value="export">3 · Export image</option>
-    <option value="print">4 · Print flyer</option>
-    <option value="done">5 · Done</option>
-  </select>
-</div>
-
 <div class="viewport">
  <div class="device" id="device">
   <div class="scroller" id="scroller">
 
-  <!-- 0 · FOUNDATION LANDING -->
+  <header class="topbar">
+    <div class="bar">
+      <a class="brand" href="#home" aria-label="choose your response, home">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#141414"/><rect x="9" y="10" width="15" height="4" rx="2" fill="#EFEBE3"/><rect x="9" y="17.5" width="22" height="6" rx="1.5" fill="#456ABA"/><rect x="9" y="27" width="11" height="4" rx="2" fill="#EFEBE3"/></svg>
+        <b>choose your response</b>
+      </a>
+      <nav class="mainnav" aria-label="Main">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#check" data-nav="check">Share-check</a>
+        <a href="#export" data-nav="export">Export</a>
+        <a href="#print" data-nav="print">Print</a>
+      </nav>
+      <a class="givebtn" href="https://iloveuguys.org/" target="_blank" rel="noopener"><i class="heart"></i>Give</a>
+      <a class="countbtn" href="#result" id="countBtn" aria-label="Your blacked-out post"><span class="lbl">Blacked out</span><span class="count" id="redCount">0</span></a>
+    </div>
+  </header>
+
+  <main>
+
+  <!-- 0 · HOME (with the Foundation's own content) -->
   <section data-screen="home">
-    <div class="hero">
-      <div class="main wrap">
-        <header class="site-head">
-          <button class="brand" type="button" data-go="home"><span><b>The “I Love U Guys” Foundation</b><small>× choose your response</small></span></button>
-        </header>
-        <p class="eyebrow">The “I Love U Guys” Foundation · since 2006</p>
-        <h1 class="d1">Crisis isn’t a choice. Response is.</h1>
-        <p class="lede">School and community safety. The Foundation’s programs for crisis response and reunification are built with administrators, psychologists, families and first responders, and are free for every school.</p>
-        <div class="row">
-          <button class="btn primary" type="button" data-go="check"><span class="ico" data-icon="plane-light"></span>Start the share-check</button>
-          <a class="btn" href="https://iloveuguys.org/" target="_blank" rel="noopener">Visit iloveuguys.org</a>
+    <div class="bands">
+      <div class="band bare hero">
+        <h1 class="wordmark" aria-label="choose your response">choose your response<span class="stop">.</span></h1>
+        <div class="hero-row">
+          <div class="copy">
+            <span class="tagpill"><i></i>For the “I Love U Guys” Foundation</span>
+            <p class="lede">Before you share a post about a school shooting, check it. We black out the shooter’s name and face, then hand you a victim’s story to share instead.</p>
+            <div class="actions">
+              <a class="btn ink" href="#check"><span class="ico" data-icon="plane-light"></span>Start the share-check</a>
+              <a class="btn line" href="https://iloveuguys.org/" target="_blank" rel="noopener">Visit iloveuguys.org</a>
+            </div>
+          </div>
+          <div class="demo" aria-label="Example: a headline with the shooter’s name blacked out">
+            <div class="top"><span class="live"><i></i>Checking a post</span><span class="ico" data-icon="news"></span></div>
+            <p class="txt">BREAKING: Police identify <span class="redact">John Doe</span>, 19, as the shooter at Westbrook High.</p>
+            <div class="ph"><span class="ico" data-icon="photo-dark"></span>Photo hidden</div>
+          </div>
         </div>
       </div>
-      <aside class="side">
-        <nav class="nav" aria-label="Foundation"><a href="https://iloveuguys.org/" target="_blank" rel="noopener">Mission</a><a href="https://iloveuguys.org/" target="_blank" rel="noopener">Programs</a><a href="https://iloveuguys.org/" target="_blank" rel="noopener">Training</a><a class="give" href="https://iloveuguys.org/" target="_blank" rel="noopener">Give</a></nav>
-        <div style="height:24px"></div>
-        <div class="stat">78,000+</div>
-        <p class="cap">schools, districts, agencies and communities around the world use the Foundation’s programs.</p>
-        <hr class="rule">
-        <h2 class="d3">At no cost.</h2>
-        <p class="cap">Funded by people like you. Schools don’t even need to give an email address.</p>
-        <a href="https://iloveuguys.org/" target="_blank" rel="noopener" style="margin-top:8px;font-weight:500">Give to the Foundation →</a>
-      </aside>
-    </div>
-    <div class="band"></div>
-    <div class="voice wrap">
-      <div class="copy">
-        <p class="eyebrow">A voice</p>
-        <figure class="quote" style="margin:0">
-          <span class="ico" data-icon="bubble-light"></span>
-          <q>i love u guys.</q>
-          <p>Emily Keyes, 16, texted her parents from her classroom at Platte Canyon High School in 2006.</p>
-        </figure>
-      </div>
-      <div class="copy" style="padding-top:34px">
-        <h2 class="d2">The Foundation began with a tragedy, and with three words.</h2>
-        <p class="lede">After Emily’s death, her parents, Ellen and John-Michael Keyes, started the Foundation so that every school, family and first responder would have a shared plan for a crisis, and for reuniting families after one.</p>
-      </div>
-    </div>
-    <section class="programs">
-      <div class="wrap">
-        <p class="eyebrow">The programs</p>
-        <h2 class="d2" style="max-width:16em;margin-top:12px">Proven programs for school and community safety.</h2>
+
+      <section class="band ink" aria-labelledby="howH">
+        <div class="band-head split">
+          <div style="display:grid;gap:16px"><span class="tagpill"><i></i>How it works</span><h2 id="howH">Four steps between you and the share button.</h2></div>
+          <p class="lede">Every share decides who gets remembered. The share-check takes ten seconds.</p>
+        </div>
+        <ol class="steps4">
+          <li><span class="disc"><span class="ico" data-icon="pause"></span></span><span class="n">01</span><h3>Pause</h3><p>Paste the post or link you were about to share.</p></li>
+          <li><span class="disc"><span class="ico" data-icon="news"></span></span><span class="n">02</span><h3>Black out</h3><p>The shooter’s name, photo and manifesto are hidden.</p></li>
+          <li><span class="disc"><span class="ico" data-icon="plane"></span></span><span class="n">03</span><h3>Share a story</h3><p>Send a victim’s story to your story or your friends.</p></li>
+          <li><span class="disc"><span class="ico" data-icon="print"></span></span><span class="n">04</span><h3>Export or print</h3><p>Save an image to post, or print flyers for campus.</p></li>
+        </ol>
+      </section>
+
+      <section class="band blue" aria-label="Emily’s words">
+        <div class="voice">
+          <div><span class="ico" data-icon="bubble-light"></span><q>i love u guys.</q></div>
+          <div class="copy">
+            <span class="tagpill"><i></i>A voice</span>
+            <p class="lede">Emily Keyes, 16, texted her parents from her classroom at Platte Canyon High School in 2006. After her death, her parents started the Foundation so every school, family and first responder would share one plan for a crisis, and for reuniting families after one.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="fdnH">
+        <div class="band-head split">
+          <div style="display:grid;gap:16px"><span class="tagpill"><i></i>The Foundation · since 2006</span><h2 id="fdnH">Crisis isn’t a choice. Response is.</h2></div>
+          <p class="lede">School and community safety programs built with administrators, psychologists, families and first responders, and free for every school.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>78,000+</b><span>schools, districts, agencies and communities use the programs</span></div>
+          <div class="stat"><b>$0</b><span>for schools. Funded by people like you, with no email address required</span></div>
+          <div class="stat"><b>5</b><span>actions in the Standard Response Protocol, one shared language</span></div>
+        </div>
         <div class="cards">
-          <article class="card"><span class="ico" data-icon="check"></span><h3>Standard Response Protocol</h3><p>Shared, clear language and actions for students, staff and first responders, for any hazard.</p><a href="https://iloveuguys.org/" target="_blank" rel="noopener">Learn more →</a></article>
+          <article class="card"><span class="ico" data-icon="check"></span><h3>Standard Response Protocol</h3><p>Clear language and actions for students, staff and first responders, for any hazard.</p><a href="https://iloveuguys.org/" target="_blank" rel="noopener">Learn more →</a></article>
           <article class="card"><span class="ico" data-icon="link"></span><h3>Standard Reunification Method</h3><p>A proven way to plan, practice and reunite students with parents and guardians after a crisis.</p><a href="https://iloveuguys.org/" target="_blank" rel="noopener">Learn more →</a></article>
           <article class="card"><span class="ico" data-icon="bubble"></span><h3>Training &amp; the Briefings</h3><p>Train-the-trainer workshops, livestream seminars and national school-safety symposiums.</p><a href="https://iloveuguys.org/" target="_blank" rel="noopener">Learn more →</a></article>
         </div>
-        <div class="srp"><span class="lbl">The SRP’s five actions</span><span class="pill">Hold</span><span class="pill">Secure</span><span class="pill">Lockdown</span><span class="pill">Evacuate</span><span class="pill">Shelter</span></div>
-      </div>
-    </section>
-    <section class="bridge wrap">
-      <div>
-        <p class="eyebrow">choose your response</p>
-        <h2 class="d2" style="margin-top:12px">Crisis isn’t a choice. What you share is.</h2>
-      </div>
-      <div class="right">
-        <p style="line-height:1.5">A campaign for the Foundation about the moment after: don’t perpetuate the shooter’s infamy; share a victim’s story instead.</p>
-        <button class="btn paper" type="button" data-go="check">Before you share, check →</button>
-      </div>
-    </section>
-    <footer class="foot wrap">
-      <a href="https://iloveuguys.org/" target="_blank" rel="noopener">Give to the I Love U Guys Foundation · iloveuguys.org</a>
-      <span class="muted">choose your response is a student campaign for the “I Love U Guys” Foundation.</span>
-    </footer>
+        <div class="srp"><span class="lbl">The SRP’s five actions</span><span class="p">Hold</span><span class="p">Secure</span><span class="p">Lockdown</span><span class="p">Evacuate</span><span class="p">Shelter</span></div>
+      </section>
+
+      <section class="band ink">
+        <div class="cta">
+          <h2>Crisis isn’t a choice. What you share is.</h2>
+          <div class="right">
+            <p class="lede">Don’t perpetuate the shooter’s infamy. Share a victim’s story instead.</p>
+            <a class="btn paper" href="#check">Before you share, check →</a>
+          </div>
+        </div>
+      </section>
+    </div>
   </section>
 
   <!-- 1 · SHARE-CHECK -->
   <section data-screen="check" hidden>
-    <div class="split">
-      <div class="main wrap">
-        <header class="site-head">
-          <button class="brand" type="button" data-go="home"><span class="ico" data-icon="photo"></span><span><b>choose your response</b><small>back to the Foundation</small></span></button>
-        </header>
-        <form class="body" id="checkForm" novalidate>
-          <h1 class="d1">Before you share, check.</h1>
-          <p class="lede">Paste a post or a link. We black out the shooter’s name and face, then offer a victim’s story instead.</p>
-          <div class="field">
-            <label for="post">Post or link</label>
-            <textarea id="post" spellcheck="false"></textarea>
-            <div class="examples"><span class="muted">Examples:</span>
-              <button class="chip" type="button" data-example="text">A headline</button>
-              <button class="chip" type="button" data-example="link">A news link</button>
-              <button class="chip" type="button" data-example="clear">Clear</button>
-            </div>
-          </div>
-          <div class="row"><button class="btn primary full-m" type="submit" id="checkBtn">Check this post</button></div>
-          <div class="steps" id="steps">
-            <div class="step" data-step="0"><span class="ico" data-icon="pause"></span>Pause</div>
-            <div class="step" data-step="1"><span class="ico" data-icon="news"></span>Black out</div>
-            <div class="step" data-step="2"><span class="ico" data-icon="plane"></span>Share a story</div>
-          </div>
-        </form>
+    <div class="bands">
+      <div class="pagehead">
+        <h1>Before you share, check.</h1>
+        <p class="lede">Paste a post or a link. We black out the shooter’s name and face, then offer a victim’s story instead.</p>
       </div>
-      <aside class="side">
-        <div class="side-stack wrap">
-          <nav class="nav" aria-label="Site" style="padding-top:6px"><a href="#check">Share-check</a><a href="#home">The Foundation</a><a class="give" href="https://iloveuguys.org/" target="_blank" rel="noopener">Give</a></nav>
-          <div><div class="stat">12,408</div><p class="cap" style="margin-top:8px">students have chosen to share a victim’s story instead.</p></div>
-          <figure class="quote" style="margin:0"><span class="ico" data-icon="bubble-light"></span><q>i love u guys.</q><p>Emily Keyes, 16, texted her parents during the shooting at Platte Canyon High School in 2006.</p></figure>
-          <div class="grow"></div>
-          <small><a href="https://iloveuguys.org/" target="_blank" rel="noopener">Give to the I Love U Guys Foundation</a><br>www.iloveuguys.org</small>
+      <div class="appgrid">
+        <div class="band">
+          <form class="form" id="checkForm" novalidate>
+            <div class="field">
+              <label for="post">Post or link</label>
+              <textarea id="post" spellcheck="false"></textarea>
+              <div class="examples"><span class="muted">Try:</span>
+                <button class="chip" type="button" data-example="text">A headline</button>
+                <button class="chip" type="button" data-example="link">A news link</button>
+                <button class="chip" type="button" data-example="clear">Clear</button>
+              </div>
+            </div>
+            <div class="actions"><button class="btn ink full-m" type="submit" id="checkBtn">Check this post</button></div>
+            <div class="progress" id="steps">
+              <div class="step" data-step="0"><span class="ico" data-icon="pause"></span>Pause</div>
+              <div class="step" data-step="1"><span class="ico" data-icon="news"></span>Black out</div>
+              <div class="step" data-step="2"><span class="ico" data-icon="plane"></span>Share a story</div>
+            </div>
+          </form>
         </div>
-      </aside>
+        <div class="col">
+          <p class="railhead">Your steps</p>
+          <ol class="rail" data-rail></ol>
+          <div class="bigstat"><b>12,408</b><span>students have chosen to share a victim’s story instead.</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- 2 · RESULT -->
   <section data-screen="result" hidden>
-    <div class="split">
-      <div class="main wrap">
-        <header class="site-head">
-          <button class="brand" type="button" data-go="check"><span class="ico" data-icon="photo"></span><span><b>choose your response</b><small>check another post</small></span></button>
-        </header>
-        <div class="body">
-          <h1 class="d1" id="resultTitle">We blacked it out.</h1>
-          <p class="lede" id="resultLede">This post names the shooter. Sharing it gives them the attention they want.</p>
+    <div class="bands">
+      <div class="pagehead">
+        <h1 id="resultTitle">We blacked it out.</h1>
+        <p class="lede" id="resultLede">This post names the shooter. Sharing it gives them the attention they want.</p>
+      </div>
+      <div class="appgrid">
+        <div class="band">
           <div class="tally" id="tally"></div>
           <article class="post" aria-label="Your post, blacked out">
             <div class="src"><span id="postSrc">your post</span><span class="ico" data-icon="news"></span></div>
             <p class="post-text" id="postText"></p>
             <div class="media" id="postMedia" hidden><span class="ico" data-icon="photo-dark"></span>Photo hidden</div>
           </article>
-          <p class="hint">Missed something? Tap any word to black it out. Tap it again to undo.</p>
-          <div class="pause-note"><span class="ico" data-icon="pause"></span>Pause. Ask who the post makes famous.</div>
+          <div class="below">
+            <p class="hint">Missed something? Tap any word to black it out. Tap it again to undo.</p>
+            <div class="pause-note"><span class="ico" data-icon="pause"></span>Pause. Ask who the post makes famous.</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="quote">
+            <span class="tagpill" style="background:rgba(255,255,255,.14);color:var(--paper)"><i style="background:var(--paper)"></i>Instead, share</span>
+            <span class="ico" data-icon="bubble-light"></span>
+            <q>i love u guys.</q>
+            <p>Emily Keyes, 16, texted her parents during the shooting at Platte Canyon High School in 2006. Her words became a foundation that keeps students safe.</p>
+            <div class="actions"><button class="btn paper full-m" type="button" id="openShare"><span class="ico" data-icon="plane"></span>Share her story instead</button></div>
+            <button class="textlink" type="button" id="postAnyway" style="justify-self:start;color:var(--on-blue)">Post the original anyway</button>
+          </div>
+          <ol class="rail" data-rail></ol>
         </div>
       </div>
-      <aside class="side">
-        <div class="side-stack wrap">
-          <p class="eyebrow" style="color:var(--stone);padding-top:30px">Instead, share</p>
-          <figure class="quote" style="margin:0"><span class="ico" data-icon="bubble-light"></span><q>i love u guys.</q><p>Emily Keyes, 16, texted her parents during the shooting at Platte Canyon High School in 2006. Her words became a foundation that keeps students safe.</p></figure>
-          <button class="btn primary" type="button" id="openShare"><span class="ico" data-icon="plane-light"></span>Share her story instead</button>
-          <button class="textlink" type="button" id="postAnyway" style="color:var(--stone);align-self:flex-start">Post the original anyway</button>
-          <div class="grow"></div>
-          <small>Learn more at <a href="https://iloveuguys.org/" target="_blank" rel="noopener">www.iloveuguys.org</a><br>Shared with her family’s consent</small>
-        </div>
-      </aside>
     </div>
   </section>
 
   <!-- 3 · EXPORT -->
   <section data-screen="export" hidden>
-    <div class="workbench">
-      <div class="main wrap">
-        <header class="site-head">
-          <button class="brand" type="button" data-go="result"><span class="ico" data-icon="photo"></span><span><b>choose your response</b><small>back to your result</small></span></button>
-        </header>
-        <div class="controls">
-          <h1 class="d2">Export the outcome.</h1>
-          <p class="lede">Save the blacked-out post with Emily’s story as an image you can post anywhere.</p>
-          <fieldset>
-            <legend>Format</legend>
-            <div class="radios">
-              <label class="radio"><input type="radio" name="fmt" value="post" id="fmtPost" checked><span class="shape"><i style="width:27px;height:34px"></i></span><b>Post</b><small>4:5 · 1080 × 1350</small></label>
-              <label class="radio"><input type="radio" name="fmt" value="story" id="fmtStory"><span class="shape"><i style="width:19px;height:34px"></i></span><b>Story</b><small>9:16 · 1080 × 1920</small></label>
-              <label class="radio"><input type="radio" name="fmt" value="square" id="fmtSquare"><span class="shape"><i style="width:30px;height:30px"></i></span><b>Square</b><small>1:1 · 1080 × 1080</small></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Include</legend>
-            <label class="toggle"><input type="checkbox" id="incPost" checked> The blacked-out post</label>
-            <label class="toggle"><input type="checkbox" id="incQR" checked> QR code to iloveuguys.org</label>
-          </fieldset>
-          <fieldset>
-            <legend>Story color</legend>
-            <div class="swatches" role="group" aria-label="Story color">
-              <button type="button" class="swatch" data-color="blue" aria-pressed="true" aria-label="Blue" style="background:var(--blue)"></button>
-              <button type="button" class="swatch" data-color="ink" aria-pressed="false" aria-label="Black" style="background:var(--ink)"></button>
-              <button type="button" class="swatch" data-color="paper" aria-pressed="false" aria-label="Newsprint" style="background:var(--paper);box-shadow:inset 0 0 0 1px var(--stone)"></button>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend><label for="caption">Caption</label></legend>
-            <textarea class="caption" id="caption">I was about to share a post that named the shooter. I’m sharing Emily’s story instead. #nameavictim #chooseyourresponse iloveuguys.org</textarea>
-            <div><button class="textlink" type="button" id="copyCaption">Copy caption</button></div>
-          </fieldset>
-          <div class="row">
-            <button class="btn primary full-m" type="button" id="dlPng"><span class="ico" data-icon="download-light"></span>Download PNG</button>
-            <button class="btn full-m" type="button" data-go="print"><span class="ico" data-icon="print"></span>Print a flyer instead</button>
-          </div>
-          <p class="status" id="exportStatus" role="status" aria-live="polite"></p>
-          <button class="textlink" type="button" data-go="done" style="align-self:flex-start">I’m finished</button>
-        </div>
+    <div class="bands">
+      <div class="pagehead">
+        <h1>Export the outcome.</h1>
+        <p class="lede">Save the blacked-out post with Emily’s story as an image you can post anywhere.</p>
       </div>
-      <div class="stage">
-        <canvas id="exportCanvas" width="540" height="675" aria-label="Preview of the exported image"></canvas>
-        <p class="meta" id="exportMeta">choose-your-response-post.png · 1080 × 1350 px</p>
+      <div class="workbench">
+        <div class="band">
+          <div class="controls">
+            <fieldset>
+              <legend>Format</legend>
+              <div class="radios">
+                <label class="radio"><input type="radio" name="fmt" value="post" id="fmtPost" checked><span class="shape"><i style="width:28px;height:35px"></i></span><b>Post</b><small>4:5 · 1080 × 1350</small></label>
+                <label class="radio"><input type="radio" name="fmt" value="story" id="fmtStory"><span class="shape"><i style="width:20px;height:36px"></i></span><b>Story</b><small>9:16 · 1080 × 1920</small></label>
+                <label class="radio"><input type="radio" name="fmt" value="square" id="fmtSquare"><span class="shape"><i style="width:31px;height:31px"></i></span><b>Square</b><small>1:1 · 1080 × 1080</small></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Include</legend>
+              <label class="toggle"><input type="checkbox" id="incPost" checked> The blacked-out post</label>
+              <label class="toggle"><input type="checkbox" id="incQR" checked> QR code to iloveuguys.org</label>
+            </fieldset>
+            <fieldset>
+              <legend>Story color</legend>
+              <div class="swatches" role="group" aria-label="Story color">
+                <button type="button" class="swatch" data-color="blue" aria-pressed="true" aria-label="Blue" style="background:var(--blue)"></button>
+                <button type="button" class="swatch" data-color="ink" aria-pressed="false" aria-label="Black" style="background:var(--ink)"></button>
+                <button type="button" class="swatch" data-color="paper" aria-pressed="false" aria-label="Newsprint" style="background:var(--paper-2)"></button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><label for="caption">Caption</label></legend>
+              <textarea class="caption" id="caption">I was about to share a post that named the shooter. I’m sharing Emily’s story instead. #nameavictim #chooseyourresponse iloveuguys.org</textarea>
+              <div><button class="textlink" type="button" id="copyCaption">Copy caption</button></div>
+            </fieldset>
+            <div class="actions">
+              <button class="btn ink full-m" type="button" id="dlPng"><span class="ico" data-icon="download-light"></span>Download PNG</button>
+              <a class="btn line full-m" href="#print"><span class="ico" data-icon="print"></span>Print a flyer instead</a>
+            </div>
+            <p class="status" id="exportStatus" role="status" aria-live="polite"></p>
+            <button class="textlink" type="button" data-go="done" style="justify-self:start">I’m finished</button>
+          </div>
+        </div>
+        <div class="stage">
+          <canvas id="exportCanvas" width="540" height="675" aria-label="Preview of the exported image"></canvas>
+          <p class="meta" id="exportMeta">choose-your-response-post.png · 1080 × 1350 px</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 4 · PRINT -->
   <section data-screen="print" hidden>
-    <div class="workbench">
-      <div class="main wrap">
-        <header class="site-head">
-          <button class="brand" type="button" data-go="result"><span class="ico" data-icon="photo"></span><span><b>choose your response</b><small>back to your result</small></span></button>
-        </header>
-        <div class="controls">
-          <h1 class="d2">Print the flyer.</h1>
-          <p class="lede">Post “Name the shooter. Now name a victim.” around your campus. Its QR code opens iloveuguys.org.</p>
-          <fieldset>
-            <legend>Paper</legend>
-            <div class="radios">
-              <label class="radio"><input type="radio" name="paper" value="letter" checked><b>Letter</b><small>8.5 × 11 in</small></label>
-              <label class="radio"><input type="radio" name="paper" value="a4"><b>A4</b><small>210 × 297 mm</small></label>
-              <label class="radio"><input type="radio" name="paper" value="tabloid"><b>Tabloid</b><small>11 × 17 in</small></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Layout</legend>
-            <div class="radios" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-              <label class="radio"><input type="radio" name="layout" value="1" checked><b>Poster</b><small>1 flyer per sheet</small></label>
-              <label class="radio"><input type="radio" name="layout" value="4"><b>Handouts</b><small>4 per sheet, cut on the marks</small></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Ink</legend>
-            <div class="radios" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-              <label class="radio"><input type="radio" name="ink" value="color" checked><b>Full color</b><small>blue band</small></label>
-              <label class="radio"><input type="radio" name="ink" value="bw"><b>Black &amp; white</b><small>saves toner</small></label>
-            </div>
-            <label class="toggle"><input type="checkbox" id="cropMarks" checked> Crop marks</label>
-          </fieldset>
-          <fieldset>
-            <legend>Sheets</legend>
-            <div class="row"><div class="stepper"><button type="button" id="sheetMinus" aria-label="Fewer sheets">−</button><output id="sheets" aria-live="polite">1</output><button type="button" id="sheetPlus" aria-label="More sheets">+</button></div><span class="muted" id="sheetsNote">1 flyer</span></div>
-          </fieldset>
-          <div class="row">
-            <button class="btn primary full-m" type="button" id="dlPdf"><span class="ico" data-icon="download-light"></span>Download print-ready PDF</button>
-          </div>
-          <p class="note">Open the PDF and print at 100% (actual size). This page can’t open your printer directly, so it builds the file for you.</p>
-          <p class="status" id="printStatus" role="status" aria-live="polite"></p>
-          <button class="textlink" type="button" data-go="done" style="align-self:flex-start">I’m finished</button>
-        </div>
+    <div class="bands">
+      <div class="pagehead">
+        <h1>Print the flyer.</h1>
+        <p class="lede">Post “Name the shooter. Now name a victim.” around your campus. Its QR code opens iloveuguys.org.</p>
       </div>
-      <div class="stage">
-        <canvas id="printCanvas" width="680" height="880" aria-label="Preview of the printed sheet"></canvas>
-        <p class="meta" id="printMeta"></p>
+      <div class="workbench">
+        <div class="band">
+          <div class="controls">
+            <fieldset>
+              <legend>Paper</legend>
+              <div class="radios">
+                <label class="radio"><input type="radio" name="paper" value="letter" checked><b>Letter</b><small>8.5 × 11 in</small></label>
+                <label class="radio"><input type="radio" name="paper" value="a4"><b>A4</b><small>210 × 297 mm</small></label>
+                <label class="radio"><input type="radio" name="paper" value="tabloid"><b>Tabloid</b><small>11 × 17 in</small></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Layout</legend>
+              <div class="radios" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                <label class="radio"><input type="radio" name="layout" value="1" checked><b>Poster</b><small>1 flyer per sheet</small></label>
+                <label class="radio"><input type="radio" name="layout" value="4"><b>Handouts</b><small>4 per sheet, cut on the marks</small></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Ink</legend>
+              <div class="radios" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                <label class="radio"><input type="radio" name="ink" value="color" checked><b>Full color</b><small>blue band</small></label>
+                <label class="radio"><input type="radio" name="ink" value="bw"><b>Black &amp; white</b><small>saves toner</small></label>
+              </div>
+              <label class="toggle"><input type="checkbox" id="cropMarks" checked> Crop marks</label>
+            </fieldset>
+            <fieldset>
+              <legend>Sheets</legend>
+              <div class="actions"><div class="stepper"><button type="button" id="sheetMinus" aria-label="Fewer sheets">−</button><output id="sheets" aria-live="polite">1</output><button type="button" id="sheetPlus" aria-label="More sheets">+</button></div><span class="muted" id="sheetsNote">1 flyer</span></div>
+            </fieldset>
+            <div class="actions"><button class="btn ink full-m" type="button" id="dlPdf"><span class="ico" data-icon="download-light"></span>Download print-ready PDF</button></div>
+            <p class="note">Open the PDF and print at 100% (actual size). This page can’t open your printer directly, so it builds the file for you.</p>
+            <p class="status" id="printStatus" role="status" aria-live="polite"></p>
+            <button class="textlink" type="button" data-go="done" style="justify-self:start">I’m finished</button>
+          </div>
+        </div>
+        <div class="stage">
+          <canvas id="printCanvas" width="680" height="880" aria-label="Preview of the printed sheet"></canvas>
+          <p class="meta" id="printMeta"></p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 5 · DONE -->
   <section data-screen="done" hidden>
-    <div class="wrap">
-      <header class="site-head">
-        <button class="brand" type="button" data-go="home"><span class="ico" data-icon="photo"></span><span><b>choose your response</b><small>back to the Foundation</small></span></button>
-      </header>
-      <div class="done-top">
-        <span class="ico" data-icon="plane"></span>
-        <h1 class="d1">You chose to remember.</h1>
-        <p class="lede" id="doneLede">Emily’s story is on its way. You are one of 12,409 students who have taken the pledge.</p>
-        <div class="receipt" id="receipt" hidden><p class="muted">What you made</p><ul id="receiptList"></ul></div>
-      </div>
+    <div class="bands">
+      <section class="band blue" style="margin-top:8px">
+        <div class="done">
+          <span class="ico" data-icon="plane-light"></span>
+          <h1>You chose to remember.</h1>
+          <p class="lede" id="doneLede">Emily’s story is on its way. You are one of 12,409 students who have taken the pledge.</p>
+          <div class="receipt" id="receipt" hidden><span class="tagpill"><i></i>What you made</span><ul id="receiptList"></ul></div>
+          <div class="actions" style="margin-top:8px">
+            <a class="btn paper" href="https://iloveuguys.org/" target="_blank" rel="noopener">Give to the Foundation</a>
+            <a class="btn line-light" href="#export">Export another format</a>
+            <a class="textlink" href="#check" style="margin-left:8px">Check another post</a>
+          </div>
+        </div>
+      </section>
     </div>
-    <div class="next wrap">
-      <a class="btn paper" href="https://iloveuguys.org/" target="_blank" rel="noopener">Give to the I Love U Guys Foundation</a>
-      <button class="btn ghost-light" type="button" data-go="export">Export another format</button>
-      <div class="spacer"></div>
-      <button class="textlink" type="button" data-go="check" style="color:var(--paper)">Check another post</button>
-    </div>
-    <footer class="foot wrap" style="border-top:1px solid #2a2a2a">
-      <a href="https://iloveuguys.org/" target="_blank" rel="noopener">A campaign for the I Love U Guys Foundation · iloveuguys.org</a>
-    </footer>
   </section>
 
+  <footer class="foot">
+    <a href="https://iloveuguys.org/" target="_blank" rel="noopener">Give to the I Love U Guys Foundation · iloveuguys.org</a>
+    <span>choose your response is a student campaign concept for the “I Love U Guys” Foundation.</span>
+  </footer>
+  </main>
   </div><!-- /scroller -->
 
   <!-- share sheet -->
@@ -595,12 +676,18 @@ legend{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:upperc
       </div>
       <label class="pledge"><input type="checkbox" id="pledge" checked> I pledge to name victims, not shooters.</label>
       <input id="linkField" class="caption" style="min-height:0" value="https://iloveuguys.org/ · I’m sharing Emily’s story instead. #nameavictim" readonly hidden aria-label="Link to copy">
-      <button class="btn primary" type="button" id="shareNow"><span class="ico" data-icon="plane-light"></span>Share</button>
+      <button class="btn ink" type="button" id="shareNow"><span class="ico" data-icon="plane-light"></span>Share</button>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
  </div>
+</div>
+
+<div class="viewtoggle" role="group" aria-label="Preview size">
+  <span>Preview</span>
+  <button type="button" id="vDesktop" aria-pressed="true">Desktop</button>
+  <button type="button" id="vMobile" aria-pressed="false">Phone</button>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -742,6 +829,7 @@ function renderPost(){
   if(state.manifesto) add("Manifesto link not shared",true);
   document.getElementById("resultTitle").textContent=runs||state.media?"We blacked it out.":"We didn’t find a name.";
   document.getElementById("resultLede").textContent=runs||state.media?"This post names the shooter. Sharing it gives them the attention they want.":"Check it yourself: tap any word you want blacked out before you share.";
+  updateCount();
 }
 function countRuns(){let r=0,prev=false;for(const w of state.words){if(w.space)continue;if(w.red&&!prev)r++;prev=w.red;}return r;}
 document.getElementById("postText").addEventListener("click",e=>{const t=e.target.closest(".tok[data-i]");if(!t)return;toggleTok(+t.dataset.i);});
@@ -751,11 +839,38 @@ function toggleTok(i){state.words[i].red=!state.words[i].red;renderPost();}
 /* ---------- routing ---------- */
 const screens=[...document.querySelectorAll("[data-screen]")];
 const scroller=document.getElementById("scroller");
-const jump=document.getElementById("jump");
+const NAV={home:"home",check:"check",result:"check",export:"export",print:"print",done:"check"};
+const RAIL=[
+  ["Paste a post or a link","Anything you were about to share."],
+  ["Check it","We black out the shooter’s name, photo and manifesto."],
+  ["Fix what we missed","Tap any word to black it out."],
+  ["Share a story instead","Send Emily’s story, save an image or print flyers."]
+];
+const RAIL_AT={check:0,result:2,export:3,print:3,done:4};
+function renderRail(name){
+  const at=RAIL_AT[name]??0;
+  document.querySelectorAll("[data-rail]").forEach(ol=>{
+    ol.textContent="";
+    RAIL.forEach(([t,d],i)=>{const li=document.createElement("li");li.className=i<at?"done":i===at?"now":"";
+      li.innerHTML='<span class="tick" aria-hidden="true"></span><div><b></b><p></p></div>';
+      li.querySelector("b").textContent=t;li.querySelector("p").textContent=d;
+      if(i<at)li.setAttribute("aria-label",t+", done");else if(i===at)li.setAttribute("aria-current","step");
+      ol.appendChild(li);});
+  });
+}
+let lastCount=-1;
+function updateCount(){
+  const n=countRuns()+(state.media?1:0);
+  document.getElementById("redCount").textContent=n;
+  document.getElementById("countBtn").setAttribute("aria-label",`Your blacked-out post: ${n} ${n===1?"item":"items"} hidden`);
+  if(lastCount!==-1&&n!==lastCount){const b=document.getElementById("countBtn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");}
+  lastCount=n;
+}
 function show(name){
   if(!screens.some(s=>s.dataset.screen===name)) name="home";
   screens.forEach(s=>s.hidden=s.dataset.screen!==name);
-  jump.value=name; closeSheet(true);
+  document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===NAV[name])a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  renderRail(name); closeSheet(true);
   scroller.scrollTo({top:0,behavior:"auto"});
   if(name==="result") renderPost();
   if(name==="export") drawExport();
@@ -764,7 +879,6 @@ function show(name){
 }
 function go(name){ if(location.hash.slice(1)===name) show(name); else location.hash=name; }
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
-jump.addEventListener("change",()=>go(jump.value));
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go);}});
 
 /* ---------- viewport toggle ---------- */
@@ -1016,7 +1130,7 @@ function renderDone(){
 }
 
 /* ---------- boot ---------- */
-parse(EXAMPLES.text);
+parse(EXAMPLES.text); updateCount();
 const start=()=>show(location.hash.slice(1)||"home");
 if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load(font(40,500)),document.fonts.load(font(16,400)),document.fonts.load(font(11,600))]).then(start,start);setTimeout(()=>{},0);}
 start();
