@@ -594,7 +594,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
           <fieldset>
             <legend>Include</legend>
             <label class="toggle"><input type="checkbox" id="incPost" checked> The blacked-out post</label>
-            <label class="toggle"><input type="checkbox" id="incQR" checked> QR code to iloveuguys.org</label>
+            <label class="toggle"><input type="checkbox" id="incQR" checked> QR code to this site</label>
           </fieldset>
           <fieldset>
             <legend>Story color</legend>
@@ -631,7 +631,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
     <div class="bento wb">
       <div class="tile s5">
         <h1>Print the flyer.</h1>
-        <p class="lede">Post “Name the shooter. Now name a victim.” around your campus. Its QR code opens iloveuguys.org.</p>
+        <p class="lede">Post “Name the shooter. Now name a victim.” around your campus. Its QR code opens this site, so anyone who scans it can check a post before they share.</p>
         <div class="controls">
           <fieldset>
             <legend>Paper</legend>
@@ -768,6 +768,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
 const C={ink:"#141414",paper:"#EFEBE3",paper2:"#E5E0D6",slate:"#414141",blue:"#456ABA",stone:"#9A9790"};
 const FONT='Figtree, "Helvetica Neue", Arial, sans-serif';
 const SITE="https://iloveuguys.org/";
+const CAMPAIGN="https://jkwon20241.github.io/chooseyourresponse/";
 
 /* ---------- icons: one definition, drawn as SVG in the page and on canvas in exports ---------- */
 // shape: [type, ...]  p=path(d, fill|null, stroke, width)  r=rect(x,y,w,h,rx,fill,rotDeg,ox,oy)  c=circle(cx,cy,r,fill)
@@ -823,7 +824,7 @@ function qrMatrix(text){
   for(let i=0;i<n;i++){m.push([]);for(let j=0;j<n;j++){let f=fin(i,j,0,0);if(f===null)f=fin(i,j,0,n-7);if(f===null)f=fin(i,j,n-7,0);m[i].push(f!==null?f:rnd()>.52);}}
   return m;
 }
-const QR=qrMatrix(SITE);
+const QR=qrMatrix(CAMPAIGN);
 function drawQR(ctx,x,y,size,bg,fg){
   const n=QR.length,q=2,cell=size/(n+q*2);
   ctx.fillStyle=bg;ctx.fillRect(x,y,size,size);ctx.fillStyle=fg;
@@ -1141,7 +1142,7 @@ function drawCard(ctx,fmt,o){
   if(o.incQR){const qsz=fh-20;drawQR(ctx,U-24-qsz,fy+10,qsz,C.paper,C.ink);
     ctx.fillStyle=C.paper;ctx.font=font(story?17:13,500);ctx.fillText(story?"Remember victims,":"Remember victims, not shooters.",24,fy+(story?fh/2-4:fh/2-2));
     if(story)ctx.fillText("not shooters.",24,fy+fh/2+18);
-    ctx.fillStyle=C.stone;ctx.font=font(story?13:11,400);ctx.fillText(story?"Scan: iloveuguys.org":"Scan for iloveuguys.org",24,fy+(story?fh/2+40:fh/2+15));}
+    ctx.fillStyle=C.stone;ctx.font=font(story?13:11,400);ctx.fillText(story?"Scan to check before you share":"Scan to check before you share",24,fy+(story?fh/2+40:fh/2+15));}
   else{ctx.fillStyle=C.paper;ctx.font=font(story?16:12.5,500);ctx.fillText("Remember victims, not shooters.",24,fy+fh/2+5);
     ctx.fillStyle=C.stone;ctx.font=font(story?13:11,400);ctx.textAlign="right";ctx.fillText("iloveuguys.org",U-24,fy+fh/2+5);ctx.textAlign="left";}
   ctx.restore();
