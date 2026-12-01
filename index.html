@@ -19,7 +19,7 @@
   --ink:#141414; --paper:#EFEBE3; --paper-2:#E5E0D6; --card:#FAF8F4; --slate:#414141; --blue:#456ABA; --stone:#9A9790;
   --raised:#242424; --line-ink:#2E2E2E; --on-ink:#C9C6BF; --on-blue:#E4E9F5;
   --font:"Figtree","GT Walsheim","Helvetica Neue",Arial,sans-serif;
-  --r-tile:20px; --r-card:12px; --gap:12px;
+  --r-tile:24px; --r-card:12px; --gap:20px;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -35,23 +35,11 @@ svg{display:block;max-width:100%}
 /* ---------- device ---------- */
 .viewport{position:fixed;inset:0;display:flex;justify-content:center;align-items:center}
 .device{position:relative;width:100%;height:100%;background:var(--paper);overflow:hidden;container-type:inline-size;container-name:app}
-body.mobile{background:var(--paper-2)}
-body.mobile .viewport{padding:24px 16px 88px}
-body.mobile .device{width:390px;max-width:100%;height:min(844px,100%);border-radius:46px;border:11px solid var(--ink);box-shadow:0 30px 80px rgba(20,20,20,.22)}
 .layer{position:absolute;inset:0;pointer-events:none;z-index:30}
-.viewtoggle{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:50;display:flex;align-items:center;gap:2px;background:var(--card);border-radius:99px;padding:4px;box-shadow:0 12px 30px rgba(20,20,20,.18),0 0 0 1px rgba(20,20,20,.06)}
-.viewtoggle span{color:var(--slate);font-size:13px;font-weight:600;padding:0 8px 0 12px}
-.viewtoggle button{border:0;background:transparent;color:var(--ink);font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;cursor:pointer}
-.viewtoggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-@media (max-width:640px){
-  .viewtoggle{display:none}
-  body.mobile .viewport{padding:0}
-  body.mobile .device{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
-}
 
 /* ---------- shell: sidebar + main ---------- */
 .shell{position:absolute;inset:0;display:grid;grid-template-columns:clamp(248px,20cqi,292px) minmax(0,1fr)}
-.side{background:var(--ink);color:var(--paper);display:flex;flex-direction:column;gap:22px;padding:24px 18px 20px;overflow-y:auto;min-height:0;scrollbar-width:thin}
+.side{background:var(--ink);color:var(--paper);display:flex;flex-direction:column;gap:32px;padding:32px 20px 24px;overflow-y:auto;min-height:0;scrollbar-width:thin}
 .scroller{position:relative;overflow-y:auto;overflow-x:hidden;min-height:0;container-type:inline-size;container-name:main}
 .mtop,.tabbar,.tile.m-only{display:none}
 
@@ -124,9 +112,9 @@ p{margin:0;text-wrap:pretty}
 .textlink{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;font-size:16px;font-weight:600;color:inherit}
 
 /* ---------- bento ---------- */
-.page{max-width:1280px;margin:0 auto;padding:16px}
+.page{max-width:1240px;margin:0 auto;padding:clamp(20px,2.6cqi,40px)}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
-.tile{border-radius:var(--r-tile);padding:clamp(22px,2.8cqi,40px);background:var(--card);min-width:0;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px}
+.tile{border-radius:var(--r-tile);padding:clamp(28px,4cqi,64px);background:var(--card);min-width:0;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:24px}
 .tile.ink{background:var(--ink);color:var(--paper)}
 .tile.blue{background:var(--blue);color:var(--paper)}
 .tile.sand{background:var(--paper-2)}
@@ -174,6 +162,28 @@ p{margin:0;text-wrap:pretty}
 .foot{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding:20px 4px 84px;font-size:14px;color:var(--slate)}
 .foot a{font-weight:700;color:var(--ink);text-decoration:none}
 
+/* home v4: fewer, larger tiles */
+.flow{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.flow li{padding:4px 28px;border-left:1px solid var(--line-ink);display:grid;gap:12px;align-content:start}
+.flow li:first-child{padding-left:0;border-left:0}
+.flow .num{font-size:clamp(44px,4.4cqi,64px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:#7E9BD8}
+.flow p{color:var(--on-ink);font-size:16px}
+.voicegrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 72px;align-items:end}
+.voicegrid q{quotes:none;font-size:clamp(64px,9.4cqi,140px);font-weight:800;letter-spacing:-.06em;line-height:.86}
+.voicegrid .copy{display:grid;gap:18px}
+.split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end}
+.split2 .l{display:grid;gap:18px}
+.figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:20px}
+.figures div{border-top:2px solid var(--ink);padding-top:20px;display:grid;gap:8px;align-content:start}
+.figures b{font-size:clamp(44px,5cqi,72px);font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.figures span{color:var(--slate);font-size:16px;max-width:22em}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:24px 0;border-top:2px solid var(--ink)}
+.plist li:last-child{border-bottom:2px solid var(--ink)}
+.plist p{color:var(--slate);font-size:16px;grid-column:1}
+.plist a{grid-column:2;grid-row:1 / span 2;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;text-decoration:none;font-weight:800;font-size:20px}
+.plist a:hover{background:var(--ink);color:var(--paper)}
+
 /* check */
 .field{display:grid;gap:12px}
 .field label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
@@ -182,8 +192,9 @@ p{margin:0;text-wrap:pretty}
 .examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
 .chip{border:2px solid var(--ink);background:transparent;border-radius:99px;padding:7px 16px;cursor:pointer;font-size:15px;font-weight:700}
 .chip:hover{background:var(--ink);color:var(--paper)}
-.form{display:grid;gap:22px}
-.progress{display:flex;flex-wrap:wrap;gap:8px}
+.form{display:grid;gap:26px}
+.progress{display:none;flex-wrap:wrap;gap:8px}
+.progress.checking{display:flex}
 .step{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border-radius:99px;padding:6px 16px 6px 6px;font-weight:700;font-size:15px;transition:background .2s,color .2s,opacity .2s}
 .step .ico{width:32px;height:32px;background:var(--card);border-radius:50%;padding:4px}
 .checking .step{opacity:.4}
@@ -227,7 +238,7 @@ p{margin:0;text-wrap:pretty}
 .pause-note .ico{width:44px;height:44px}
 
 /* export + print */
-.controls{display:grid;gap:24px}
+.controls{display:grid;gap:34px}
 .stage{background:var(--ink);border-radius:var(--r-tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px 28px;position:sticky;top:16px;min-height:min(78vh,820px)}
 .stage canvas{max-width:100%;max-height:min(66vh,700px);height:auto;width:auto;border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.5);background:var(--paper)}
 .stage .meta{color:var(--on-ink);font-size:14px;font-variant-numeric:tabular-nums;text-align:center}
@@ -271,6 +282,9 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
 .layer.open{pointer-events:auto}
 .layer.open .scrim{opacity:1}
 .layer.open .sheet{opacity:1;transform:translate(-50%,-50%)}
+/* fully hidden when closed, so it can never show through mid-transition */
+.sheet{visibility:hidden;transition:transform .25s,opacity .2s,visibility 0s linear .25s}
+.layer.open .sheet{visibility:visible;transition:transform .25s,opacity .2s,visibility 0s}
 .sheet h2{font-size:32px}
 .sheet .close{position:absolute;right:16px;top:16px;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);font-size:24px;cursor:pointer;line-height:1}
 .mini{background:var(--blue);color:var(--paper);border-radius:16px;padding:20px 22px;display:grid;gap:4px}
@@ -293,15 +307,22 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
 @container main (max-width:1000px){
   .s3{grid-column:span 6}.s4,.s5{grid-column:span 6}.s6,.s7,.s8{grid-column:span 12}
   .r2{grid-row:auto}
-  .home .s4.qtile{grid-column:span 6}
+  .home .s4,.home .s5,.home .s7{grid-column:span 12}
   .wb > .s5,.wb > .s7,.ck > .s5,.ck > .s7{grid-column:span 12}
   .stage{position:static;min-height:0}
   .stage canvas{max-height:520px}
   .cta{grid-template-columns:minmax(0,1fr)}
+  .voicegrid,.split2{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 0}
+  .flow li:nth-child(3){padding-left:0;border-left:0}
 }
 @container main (max-width:620px){
   .s3,.s4,.s5,.s6,.home .s4.qtile{grid-column:span 12}
   .statrow{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:minmax(0,1fr);gap:0}
+  .flow li,.flow li:nth-child(3){padding:20px 0;border-left:0;border-top:1px solid var(--line-ink)}
+  .flow li:first-child{border-top:0;padding-top:4px}
+  .figures{grid-template-columns:minmax(0,1fr);gap:24px}
   .wordmark{font-size:20cqi}
   .radios{gap:6px}
   .radio{padding:10px}
@@ -362,7 +383,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
       <a href="#print" data-nav="print"><span class="no">03</span>Print</a>
     </nav>
     <a class="counter" href="#result" data-countbtn><span class="count" data-count>0</span><span>blacked out<small>in your post</small></span></a>
-    <div><p class="railhead">Your steps</p><ol class="rail" data-rail></ol></div>
+    <div class="railwrap"><p class="railhead">Your steps</p><ol class="rail" data-rail></ol></div>
     <div class="sidefoot">
       <a class="givebtn" href="https://iloveuguys.org/" target="_blank" rel="noopener">Give to the Foundation <span aria-hidden="true">→</span></a>
       <small>A student campaign concept for the “I Love U Guys” Foundation.</small>
@@ -379,7 +400,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
   <!-- 0 · HOME -->
   <section data-screen="home">
     <div class="bento home">
-      <div class="tile s8 r2">
+      <div class="tile s8">
         <span class="tagpill"><i></i>For the “I Love U Guys” Foundation</span>
         <h1 class="wordmark" aria-label="choose your response"><span>choose</span><span>your</span><span>response<b class="stop">.</b></span></h1>
         <p class="lede">Before you share a post about a school shooting, check it. We black out the shooter’s name and face, then hand you a victim’s story to share instead.</p>
@@ -393,41 +414,56 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
         <p class="txt">Police identify <span class="redact">John Doe</span>, 19, as the shooter at Westbrook High.</p>
         <div class="ph push"><span class="ico" data-icon="photo-dark"></span>Photo hidden</div>
       </div>
-      <div class="tile s4 blue qtile">
-        <span class="ico" data-icon="bubble-light"></span>
-        <q>i love u guys.</q>
-        <p class="push">Emily Keyes, 16, texted her parents from her classroom at Platte Canyon High School in 2006.</p>
-      </div>
 
-      <div class="tile s3 ink steptile"><span class="disc"><span class="ico" data-icon="pause"></span></span><span class="num">01</span><h3>Pause</h3><p>Paste the post or link you were about to share.</p></div>
-      <div class="tile s3 ink steptile"><span class="disc"><span class="ico" data-icon="news"></span></span><span class="num">02</span><h3>Black out</h3><p>The shooter’s name, photo and manifesto are hidden.</p></div>
-      <div class="tile s3 ink steptile"><span class="disc"><span class="ico" data-icon="plane"></span></span><span class="num">03</span><h3>Share a story</h3><p>Send a victim’s story to your story or your friends.</p></div>
-      <div class="tile s3 ink steptile"><span class="disc"><span class="ico" data-icon="print"></span></span><span class="num">04</span><h3>Export or print</h3><p>Save an image to post, or print flyers for campus.</p></div>
-
-      <div class="tile s8">
-        <span class="tagpill"><i></i>The Foundation · since 2006</span>
-        <h2>Crisis isn’t a choice. Response is.</h2>
-        <p class="lede">After Emily’s death, her parents started the Foundation so every school, family and first responder would share one plan for a crisis, and for reuniting families after one. Its programs are free for every school.</p>
-        <div class="statrow">
-          <div class="stat"><b>78,000+</b><span>schools, districts, agencies and communities use the programs</span></div>
-          <div class="stat"><b>$0</b><span>for schools, with no email address required</span></div>
-          <div class="stat"><b>2006</b><span>founded after the Platte Canyon shooting</span></div>
+      <section class="tile s12 ink" aria-labelledby="howH">
+        <div class="split2">
+          <div class="l"><span class="tagpill"><i></i>How it works</span><h2 id="howH">Four steps between you and the share button.</h2></div>
+          <p class="lede">Every share decides who gets remembered. The share-check takes ten seconds.</p>
         </div>
-      </div>
-      <div class="tile s4 sand">
-        <span class="label">The Standard Response Protocol</span>
-        <ol class="srplist">
-          <li>Hold <small>in your room</small></li>
-          <li>Secure <small>get inside</small></li>
-          <li>Lockdown <small>locks, lights, out of sight</small></li>
-          <li>Evacuate <small>to a location</small></li>
-          <li>Shelter <small>hazard &amp; safety strategy</small></li>
+        <ol class="flow">
+          <li><span class="num">01</span><h3>Pause</h3><p>Paste the post or link you were about to share.</p></li>
+          <li><span class="num">02</span><h3>Black out</h3><p>The shooter’s name, photo and manifesto are hidden.</p></li>
+          <li><span class="num">03</span><h3>Share a story</h3><p>Send a victim’s story to your story or your friends.</p></li>
+          <li><span class="num">04</span><h3>Export or print</h3><p>Save an image to post, or print flyers for campus.</p></li>
         </ol>
-      </div>
+      </section>
 
-      <article class="tile s4 prog"><span class="ico" data-icon="check"></span><h3>Standard Response Protocol</h3><p>Clear language and actions for students, staff and first responders, for any hazard.</p><a class="push" href="https://iloveuguys.org/" target="_blank" rel="noopener">Learn more →</a></article>
-      <article class="tile s4 prog"><span class="ico" data-icon="link"></span><h3>Standard Reunification Method</h3><p>A proven way to plan, practice and reunite students with parents and guardians after a crisis.</p><a class="push" href="https://iloveuguys.org/" target="_blank" rel="noopener">Learn more →</a></article>
-      <article class="tile s4 prog"><span class="ico" data-icon="bubble"></span><h3>Training &amp; the Briefings</h3><p>Train-the-trainer workshops, livestream seminars and national school-safety symposiums.</p><a class="push" href="https://iloveuguys.org/" target="_blank" rel="noopener">Learn more →</a></article>
+      <section class="tile s12 blue" aria-label="Emily’s words">
+        <div class="voicegrid">
+          <q>i love u guys.</q>
+          <div class="copy">
+            <span class="tagpill"><i></i>A voice</span>
+            <p class="lede">Emily Keyes, 16, texted her parents from her classroom at Platte Canyon High School in 2006. Her three words became a foundation that keeps students safe.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tile s12" aria-labelledby="fdnH">
+        <div class="split2">
+          <div class="l"><span class="tagpill"><i></i>The Foundation · since 2006</span><h2 id="fdnH">Crisis isn’t a choice. Response is.</h2></div>
+          <p class="lede">After Emily’s death, her parents started the Foundation so every school, family and first responder would share one plan for a crisis, and for reuniting families after one.</p>
+        </div>
+        <div class="figures">
+          <div><b>78,000+</b><span>schools, districts, agencies and communities use its programs</span></div>
+          <div><b>$0</b><span>for schools, with no email address required</span></div>
+          <div><b>5</b><span>actions in the Standard Response Protocol</span></div>
+        </div>
+      </section>
+
+      <section class="tile s7 sand" aria-labelledby="progH">
+        <h2 id="progH" style="font-size:clamp(28px,3cqi,40px)">The programs</h2>
+        <ul class="plist">
+          <li><h3>Standard Response Protocol</h3><p>Clear language and actions for any hazard.</p><a href="https://iloveuguys.org/" target="_blank" rel="noopener" aria-label="Learn more about the Standard Response Protocol">→</a></li>
+          <li><h3>Standard Reunification Method</h3><p>Reuniting students with families after a crisis.</p><a href="https://iloveuguys.org/" target="_blank" rel="noopener" aria-label="Learn more about the Standard Reunification Method">→</a></li>
+          <li><h3>Training &amp; the Briefings</h3><p>Workshops, livestreams and national symposiums.</p><a href="https://iloveuguys.org/" target="_blank" rel="noopener" aria-label="Learn more about training">→</a></li>
+        </ul>
+      </section>
+      <section class="tile s5" aria-labelledby="srpH">
+        <h2 id="srpH" style="font-size:clamp(28px,3cqi,40px)">Five actions</h2>
+        <ol class="srplist">
+          <li>Hold</li><li>Secure</li><li>Lockdown</li><li>Evacuate</li><li>Shelter</li>
+        </ol>
+      </section>
 
       <div class="tile s12 ink">
         <div class="cta">
@@ -467,10 +503,6 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
       </div>
       <div class="s5" style="display:grid;gap:var(--gap);align-content:start;min-width:0">
         <div class="tile ink bigstat"><b>12,408</b><p class="lede">students have chosen to share a victim’s story instead.</p></div>
-        <div class="tile sand">
-          <span class="label">What we hide</span>
-          <ul class="why"><li>The shooter’s name, wherever it appears</li><li>Their photo and any video stills</li><li>Links to a manifesto or livestream</li></ul>
-        </div>
         <div class="tile m-only"><p class="railhead" style="margin:0">Your steps</p><ol class="rail" data-rail></ol></div>
       </div>
     </div>
@@ -489,12 +521,10 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
           <div class="media" id="postMedia" hidden><span class="ico" data-icon="photo-dark"></span>Photo hidden</div>
         </article>
         <p class="hint">Missed something? Tap any word to black it out. Tap it again to undo.</p>
-        <div class="pause-note"><span class="ico" data-icon="pause"></span>Pause. Ask who the post makes famous.</div>
       </div>
       <div class="s5" style="display:grid;gap:var(--gap);align-content:start;min-width:0">
         <div class="tile blue qtile">
           <span class="tagpill"><i></i>Instead, share</span>
-          <span class="ico" data-icon="bubble-light"></span>
           <q>i love u guys.</q>
           <p>Emily Keyes, 16, texted her parents during the shooting at Platte Canyon High School in 2006. Her words became a foundation that keeps students safe.</p>
           <div class="actions"><button class="btn paper full-m" type="button" id="openShare"><span class="ico" data-icon="plane"></span>Share her story instead</button></div>
@@ -669,11 +699,6 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
  </div>
 </div>
 
-<div class="viewtoggle" role="group" aria-label="Preview size">
-  <span>Preview</span>
-  <button type="button" id="vDesktop" aria-pressed="true">Desktop</button>
-  <button type="button" id="vMobile" aria-pressed="false">Phone</button>
-</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -858,6 +883,7 @@ function show(name){
   screens.forEach(s=>s.hidden=s.dataset.screen!==name);
   document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===NAV[name])a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   renderRail(name); closeSheet(true);
+  document.querySelector(".railwrap").hidden=name==="home";
   scroller.scrollTo({top:0,behavior:"auto"});
   if(name==="result") renderPost();
   if(name==="export") drawExport();
@@ -867,12 +893,6 @@ function show(name){
 function go(name){ if(location.hash.slice(1)===name) show(name); else location.hash=name; }
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go);}});
-
-/* ---------- viewport toggle ---------- */
-const vD=document.getElementById("vDesktop"),vM=document.getElementById("vMobile");
-function setView(v){document.body.classList.toggle("mobile",v==="mobile");vD.setAttribute("aria-pressed",String(v!=="mobile"));vM.setAttribute("aria-pressed",String(v==="mobile"));try{localStorage.setItem("cyr-view",v);}catch(e){} requestAnimationFrame(()=>{ if(!document.querySelector('[data-screen="export"]').hidden) drawExport(); if(!document.querySelector('[data-screen="print"]').hidden) drawPrint();});}
-vD.addEventListener("click",()=>setView("desktop"));vM.addEventListener("click",()=>setView("mobile"));
-try{const v=localStorage.getItem("cyr-view");if(v)setView(v);}catch(e){}
 
 /* ---------- check flow ---------- */
 const postField=document.getElementById("post"); postField.value=EXAMPLES.text;
