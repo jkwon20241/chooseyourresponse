@@ -203,6 +203,13 @@ p{margin:0;text-wrap:pretty}
 .names button small{display:block;font-size:13px;color:var(--slate)}
 .names button:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .names button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.notdone{gap:14px}
+.notdone h2{font-size:clamp(28px,3cqi,40px);letter-spacing:-.03em}
+.notdone p{color:var(--on-ink);font-size:clamp(16px,1.4cqi,19px);line-height:1.5;max-width:46em}
+.mgroup{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;padding:28px 4px 4px;border-bottom:2px solid var(--ink)}
+.mgroup:first-child{padding-top:4px}
+.mgroup h2{font-size:clamp(28px,3.2cqi,44px);letter-spacing:-.04em;padding-bottom:12px}
+.mgroup span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);padding-bottom:14px}
 .srcnote{margin:4px 4px 0;font-size:14px;color:var(--slate);max-width:52em}
 @container main (max-width:1000px){.memorial .tile{grid-template-columns:minmax(0,1fr)}.mhead{position:static}}
 @container main (max-width:620px){.names{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.names button b{font-size:16px}}
@@ -464,8 +471,8 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
 
       <section class="tile s12" aria-labelledby="sayH">
         <div class="split2">
-          <div class="l"><span class="tagpill"><i></i>Say their names</span><h2 id="sayH"><span class="bigcount" data-victim-total>113</span><br>names to remember instead.</h2></div>
-          <p class="lede">Students, teachers and staff killed in school shootings since 1999. The shooters are never named here.</p>
+          <div class="l"><span class="tagpill"><i></i>Say their names</span><h2 id="sayH"><span class="bigcount" data-victim-total>181</span><br>names to remember instead.</h2></div>
+          <p class="lede">Students, teachers and staff killed at American schools and colleges since 1999. It is not a complete list: many more lives were lost, and many more people were hurt. The shooters are never named here.</p>
         </div>
         <p class="namesflow" id="namesFlow" aria-label="Some of their names"></p>
         <div class="actions"><a class="btn ink" href="#remember">Read all their names <span aria-hidden="true">→</span></a></div>
@@ -674,12 +681,16 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
       <div class="tile s12">
         <div class="split2">
           <div class="l"><span class="tagpill"><i></i>Remember</span><h1>Say their names.</h1></div>
-          <div class="l"><p class="lede"><b data-victim-total>113</b> students, teachers and staff killed in <b data-school-total>11</b> school shootings in the United States. Tap a name to copy a post that remembers them.</p></div>
+          <div class="l"><p class="lede"><b data-victim-total>181</b> students, teachers and staff killed in <b data-school-total>21</b> shootings at American schools, colleges and universities. Tap a name to copy a post that remembers them.</p></div>
         </div>
       </div>
     </div>
+    <div class="tile ink notdone" style="margin-top:var(--gap)">
+      <h2>This list is not complete.</h2>
+      <p>Many more students, teachers and staff have been killed in shootings at schools and campuses than we can show here. Many more were victims, too: people who were wounded, who lost a child, a parent, a friend or a teacher, and who still live with what they saw. Every one of them deserves to be remembered before the person who hurt them.</p>
+    </div>
     <div class="memorial" id="memorial" style="margin-top:var(--gap)"></div>
-    <p class="srcnote">This list is not complete; many more people have been killed in school shootings. Names and ages come from public casualty records for each incident (see the research notes). Shooters are not named.</p>
+    <p class="srcnote">Names, ages and roles come from public casualty records and news reports for each shooting; some ages were not reported. Spellings should be checked against each community’s official memorial. Shooters are not named.</p>
   </section>
 
   <!-- 5 · DONE -->
@@ -911,7 +922,17 @@ const MEMORIAL=[
   {school:"Sandy Hook Elementary School",place:"Newtown, Connecticut",date:"December 14, 2012",names:[["Charlotte Bacon",6],["Daniel Barden",7],["Olivia Engel",6],["Josephine Gay",7],["Dylan Hockley",6],["Madeleine Hsu",6],["Catherine Hubbard",6],["Chase Kowalski",7],["Jesse Lewis",6],["Ana Márquez-Greene",6],["James Mattioli",6],["Grace McDonnell",7],["Emilie Parker",6],["Jack Pinto",6],["Noah Pozner",6],["Caroline Previdi",6],["Jessica Rekos",6],["Avielle Richman",6],["Benjamin Wheeler",6],["Allison Wyatt",6],["Rachel D’Avino",29,"behavior therapist"],["Dawn Hochsprung",47,"principal"],["Anne Marie Murphy",52,"special education teacher"],["Lauren Rousseau",30,"teacher"],["Mary Sherlach",56,"school psychologist"],["Victoria Soto",27,"teacher"]]},
   {school:"West Nickel Mines School",place:"Bart Township, Pennsylvania",date:"October 2, 2006",names:[["Naomi Rose Ebersol",7],["Marian Fisher",13],["Anna Mae Stoltzfus",12],["Lena Miller",7],["Mary Liz Miller",9],["Rosanna King",6,"died of her injuries in 2024"]]},
   {school:"Platte Canyon High School",place:"Bailey, Colorado",date:"September 27, 2006",names:[["Emily Keyes",16]]},
-  {school:"Columbine High School",place:"Littleton, Colorado",date:"April 20, 1999",names:[["Rachel Scott",17],["Daniel Rohrbough",15],["Dave Sanders",47,"teacher"],["Kyle Velasquez",16],["Steven Curnow",14],["Cassie Bernall",17],["Isaiah Shoels",18],["Matthew Kechter",16],["Lauren Townsend",18],["John Tomlin",16],["Kelly Fleming",16],["Daniel Mauser",15],["Corey DePooter",17],["Anne Marie Hochhalter",17,"died of her injuries in 2025"]]}
+  {school:"Columbine High School",place:"Littleton, Colorado",date:"April 20, 1999",names:[["Rachel Scott",17],["Daniel Rohrbough",15],["Dave Sanders",47,"teacher"],["Kyle Velasquez",16],["Steven Curnow",14],["Cassie Bernall",17],["Isaiah Shoels",18],["Matthew Kechter",16],["Lauren Townsend",18],["John Tomlin",16],["Kelly Fleming",16],["Daniel Mauser",15],["Corey DePooter",17],["Anne Marie Hochhalter",17,"died of her injuries in 2025"]]},
+  {k:"college",school:"Brown University",place:"Providence, Rhode Island",date:"December 13, 2025",names:[["Ella Cook",19,"student"],["MukhammadAziz Umurzokov",18,"student"]]},
+  {k:"college",school:"Florida State University",place:"Tallahassee, Florida",date:"April 17, 2025",names:[["Robert Morales",57,"campus dining director"],["Tiru Chabba",45,"campus vendor employee"]]},
+  {k:"college",school:"University of Nevada, Las Vegas",place:"Las Vegas, Nevada",date:"December 6, 2023",names:[["Patricia Navarro-Velez",39,"professor"],["Cha Jan (Jerry) Chang",64,"professor"],["Naoko Takemaru",69,"professor"]]},
+  {k:"college",school:"Michigan State University",place:"East Lansing, Michigan",date:"February 13, 2023",names:[["Arielle Anderson",19,"student"],["Brian Fraser",20,"student"],["Alexandria Verner",20,"student"]]},
+  {k:"college",school:"University of Virginia",place:"Charlottesville, Virginia",date:"November 13, 2022",names:[["Devin Chandler",null,"student"],["Lavel Davis Jr.",20,"student"],["D’Sean Perry",22,"student"]]},
+  {k:"college",school:"UNC Charlotte",place:"Charlotte, North Carolina",date:"April 30, 2019",names:[["Ellis Parlier",19,"student"],["Riley Howell",21,"student"]]},
+  {k:"college",school:"Umpqua Community College",place:"Roseburg, Oregon",date:"October 1, 2015",names:[["Lucero Alcaraz",19],["Treven Anspach",20],["Rebecka Carnes",18],["Quinn Cooper",18],["Kim Saltmarsh Dietz",59],["Lucas Eibel",18],["Jason Johnson",33],["Lawrence Levine",67,"instructor"],["Sarena Moore",43]]},
+  {k:"college",school:"Oikos University",place:"Oakland, California",date:"April 2, 2012",names:[["Tshering Rinzing Bhutia",38],["Doris Chibuko",40],["Sonam Choedon",33],["Grace Eunhae Kim",23],["Katleen Ping",24],["Judith Seymour",53],["Lydia Sim",21]]},
+  {k:"college",school:"Northern Illinois University",place:"DeKalb, Illinois",date:"February 14, 2008",names:[["Catalina Garcia",20],["Julianna Gehant",32],["Ryanne Mace",19],["Daniel Parmenter",20],["Gayle Dubowski",20]]},
+  {k:"college",school:"Virginia Tech",place:"Blacksburg, Virginia",date:"April 16, 2007",names:[["Jamie Bishop",35,"German instructor"],["Jocelyne Couture-Nowak",49,"French instructor"],["Kevin Granata",45,"professor"],["Liviu Librescu",76,"professor"],["G. V. Loganathan",53,"professor"],["Ross Alameddine",20],["Brian Bluhm",25],["Ryan Clark",22],["Austin Cloyd",18],["Daniel Perez Cueva",21],["Matthew Gwaltney",24],["Caitlin Hammaren",19],["Jeremy Herbstritt",27],["Rachael Hill",18],["Emily Hilscher",19],["Jarrett Lane",22],["Matthew La Porte",20],["Henry J. Lee",20],["Partahi Lumbantoruan",34],["Lauren McCain",20],["Daniel O’Neil",22],["Juan Ramon Ortiz",26],["Minal Panchal",26],["Erin Peterson",18],["Michael Pohle Jr.",23],["Julia Pryde",23],["Mary Read",19],["Reema Samaha",18],["Waleed Shaalan",32],["Leslie Sherman",20],["Maxine Turner",22],["Nicole White",20]]}
 ];
 function cityOf(m){return m.place.split(",")[0];}
 function yearOf(m){return m.date.slice(-4);}
@@ -920,31 +941,41 @@ function renderMemorial(){
   document.querySelectorAll("[data-victim-total]").forEach(e=>e.textContent=total);
   document.querySelectorAll("[data-school-total]").forEach(e=>e.textContent=MEMORIAL.length);
   const box=document.getElementById("memorial");box.textContent="";
-  MEMORIAL.forEach(m=>{
-    const t=document.createElement("section");t.className="tile";
-    const h=document.createElement("div");h.className="mhead";
-    const yr=document.createElement("span");yr.className="yr";yr.textContent=`${yearOf(m)} · ${m.names.length} ${m.names.length===1?"life":"lives"}`;
-    const h2=document.createElement("h2");h2.textContent=m.school;
-    const pl=document.createElement("p");pl.textContent=`${m.place} · ${m.date}`;
-    h.append(yr,h2,pl);
-    const ul=document.createElement("ul");ul.className="names";
-    m.names.forEach(([n,age,role])=>{
-      const li=document.createElement("li");const b=document.createElement("button");b.type="button";
-      const nb=document.createElement("b");nb.textContent=n;
-      const sm=document.createElement("small");sm.textContent=role?`${age}, ${role}`:`${age}`;
-      b.append(nb,sm);b.setAttribute("aria-label",`${n}, ${age}${role?", "+role:""}. Copy a post remembering ${n}`);
-      b.addEventListener("click",()=>{
-        const text=`I remember ${n}, ${age}, ${m.school}, ${cityOf(m)}, ${yearOf(m)}. Name the victims, not the shooter. #nameavictim #chooseyourresponse`;
-        try{navigator.clipboard.writeText(text).then(()=>toast(`Copied a post for ${n}`),()=>toast(`I remember ${n}.`));}catch(e){toast(`I remember ${n}.`);}
-      });
-      li.appendChild(b);ul.appendChild(li);});
-    t.append(h,ul);box.appendChild(t);
+  [["school","K–12 schools"],["college","Colleges and universities"]].forEach(([k,label])=>{
+    const group=MEMORIAL.filter(m=>(m.k||"school")===k);
+    const n=group.reduce((a,m)=>a+m.names.length,0);
+    const gh=document.createElement("div");gh.className="mgroup";
+    const h=document.createElement("h2");h.textContent=label;
+    const c=document.createElement("span");c.textContent=`${n} people · ${group.length} shootings`;
+    gh.append(h,c);box.appendChild(gh);
+    group.forEach(m=>box.appendChild(memorialTile(m)));
   });
-  // home teaser: a sample spread across schools
+  // home teaser: newest names first, across schools and colleges
   const flow=document.getElementById("namesFlow");flow.textContent="";
-  const pick=[];MEMORIAL.forEach(m=>m.names.slice(0,3).forEach(x=>pick.push(x[0])));
+  const pick=[];[...MEMORIAL].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).forEach(m=>m.names.slice(0,2).forEach(x=>pick.push(x[0])));
   pick.slice(0,24).forEach((n,i)=>{if(i){const d=document.createElement("i");d.textContent="\u00a0· ";d.setAttribute("aria-hidden","true");flow.appendChild(d);}const sp=document.createElement("span");sp.textContent=n;flow.appendChild(sp);});
-  const more=document.createElement("i");more.textContent=`and ${total-Math.min(24,pick.length)} more`;flow.append(" ",more);
+  const more=document.createElement("i");more.textContent=`and ${total-Math.min(24,pick.length)} more on our list`;flow.append(" ",more);
+}
+function memorialTile(m){
+  const t=document.createElement("section");t.className="tile";
+  const h=document.createElement("div");h.className="mhead";
+  const yr=document.createElement("span");yr.className="yr";yr.textContent=`${yearOf(m)} · ${m.names.length} ${m.names.length===1?"life":"lives"}`;
+  const h2=document.createElement("h2");h2.textContent=m.school;
+  const pl=document.createElement("p");pl.textContent=`${m.place} · ${m.date}`;
+  h.append(yr,h2,pl);
+  const ul=document.createElement("ul");ul.className="names";
+  m.names.forEach(([n,age,role])=>{
+    const detail=[age,role].filter(v=>v!=null&&v!=="").join(", ");
+    const li=document.createElement("li");const b=document.createElement("button");b.type="button";
+    const nb=document.createElement("b");nb.textContent=n;
+    const sm=document.createElement("small");sm.textContent=detail;
+    b.append(nb,sm);b.setAttribute("aria-label",`${n}${detail?", "+detail:""}. Copy a post remembering ${n}`);
+    b.addEventListener("click",()=>{
+      const text=`I remember ${n}${age!=null?", "+age:""}, ${m.school}, ${cityOf(m)}, ${yearOf(m)}. Name the victims, not the shooter. #nameavictim #chooseyourresponse`;
+      try{navigator.clipboard.writeText(text).then(()=>toast(`Copied a post for ${n}`),()=>toast(`I remember ${n}.`));}catch(e){toast(`I remember ${n}.`);}
+    });
+    li.appendChild(b);ul.appendChild(li);});
+  t.append(h,ul);return t;
 }
 const RAIL=[
   ["Paste a post or a link","Anything you were about to share."],
