@@ -442,7 +442,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
       </div>
       <div class="tile s4 sand demo" aria-label="Example: a headline with the shooter’s name blacked out">
         <div class="top"><span class="live"><i></i>Checking a post</span><span class="ico" data-icon="news"></span></div>
-        <p class="txt">Police identify <span class="redact">John Doe</span>, 19, as the shooter at Westbrook High.</p>
+        <p class="txt">Police identify <span class="redact">John Doe</span> as the gunman at Platte Canyon High School.</p>
         <div class="ph push"><span class="ico" data-icon="photo-dark"></span>Photo hidden</div>
       </div>
 
@@ -832,10 +832,10 @@ function drawQR(ctx,x,y,size,bg,fg){
 
 /* ---------- post parsing + redaction ---------- */
 const EXAMPLES={
-  text:"BREAKING: Police identify John Doe, 19, as the shooter at Westbrook High. His photo and manifesto are spreading online.",
-  link:"https://news-site.com/2026/12/police-identify-shooter-westbrook-high"
+  text:"BREAKING: Police identify John Doe as the gunman who took students hostage at Platte Canyon High School in Bailey, Colorado. His photo is spreading online.",
+  link:"https://news-site.com/2006/09/27/gunman-identified-platte-canyon-high-school"
 };
-const STOP=new Set("Police Officials Authorities Sheriff Sheriff's Department County High School University College The A An His Her Their He She They On In At Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July August September October November December News Update BREAKING Breaking Westbrook FBI".split(" "));
+const STOP=new Set("Police Officials Authorities Sheriff Sheriff's Department County High School University College The A An His Her Their He She They On In At Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July August September October November December News Update BREAKING Breaking Platte Canyon Bailey Colorado FBI".split(" "));
 const TRIG_BEFORE=/^(identif(y|ies|ied)|named?|names|suspect|gunman|shooter|attacker|killer|accused|charged|arrested)$/i;
 const TRIG_AFTER=/^(as the (shooter|gunman|suspect|attacker|killer))|^((is|was) the (shooter|gunman|suspect|attacker))|^(who (shot|opened|killed|attacked))/i;
 const state={raw:EXAMPLES.text,kind:"text",domain:"",words:[],media:false,manifesto:false,made:[],pledged:true,shared:""};
@@ -846,7 +846,7 @@ function parse(raw){
   let text=raw;
   if(state.kind==="link"){
     try{state.domain=new URL(raw).hostname.replace(/^www\./,"");}catch(e){state.domain="news site";}
-    text="Police identify \u0000 as the shooter in Tuesday’s school attack. Photos of the shooter are circulating.";
+    text="Police identify \u0000 as the gunman at Platte Canyon High School in Bailey, Colorado. Photos of the gunman are circulating.";
   } else state.domain="";
   const parts=text.split(/(\s+)/); const words=[];
   for(const p of parts){
@@ -952,7 +952,7 @@ function renderMemorial(){
   });
   // home teaser: newest names first, across schools and colleges
   const flow=document.getElementById("namesFlow");flow.textContent="";
-  const pick=[];[...MEMORIAL].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).forEach(m=>m.names.slice(0,2).forEach(x=>pick.push(x[0])));
+  const pick=["Emily Keyes"];[...MEMORIAL].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).forEach(m=>m.names.slice(0,2).forEach(x=>{if(x[0]!=="Emily Keyes")pick.push(x[0]);}));
   pick.slice(0,24).forEach((n,i)=>{if(i){const d=document.createElement("i");d.textContent=", ";d.setAttribute("aria-hidden","true");flow.appendChild(d);}const sp=document.createElement("span");sp.textContent=n;flow.appendChild(sp);});
   const more=document.createElement("i");more.textContent=`and ${total-Math.min(24,pick.length)} more on our list`;flow.append(" ",more);
 }
@@ -1169,7 +1169,9 @@ function drawFlyer(ctx,x,y,w,bw){
   ctx.fillRect(0,238,600,60);
   ctx.fillStyle=blue;ctx.fillRect(0,298,600,371);
   ctx.fillStyle=C.paper;ctx.font=font(69,500);ctx.fillText("Now name",50,348+57);ctx.fillText("a victim.",50,348+57+72);
-  ctx.font=font(24,400);ctx.fillText("Scan to hear",50,568+20);ctx.fillText("their stories.",50,568+20+30);
+  ctx.font=font(30,500);ctx.fillText("Emily Keyes, 16.",50,514+27);
+  ctx.font=font(18,400);ctx.fillText("Platte Canyon High School, 2006",50,552+17);
+  ctx.globalAlpha=.8;ctx.fillText("Scan to hear her story.",50,599+17);ctx.globalAlpha=1;
   drawQR(ctx,413,476,137,C.paper,C.ink);
   ctx.fillStyle=C.ink;ctx.font=font(33,500);ctx.fillText("You choose",50,707+28);ctx.fillText("what you share.",50,707+28+36);
   ctx.font=font(17,400);ctx.fillText("Don’t perpetuate the shooter’s infamy.",50,790+15);
