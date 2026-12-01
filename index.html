@@ -195,7 +195,7 @@ p{margin:0;text-wrap:pretty}
 .mhead{display:grid;gap:8px;position:sticky;top:24px}
 .mhead .yr{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 .mhead h2{font-size:clamp(24px,2.4cqi,32px);letter-spacing:-.03em}
-.mhead p{color:var(--slate);font-size:15px}
+.mhead p{color:var(--slate);font-size:15px;white-space:pre-line}
 .names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));column-gap:24px}
 .names li{border-top:1px solid var(--paper-2)}
 .names button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 0;cursor:pointer;border-radius:4px}
@@ -428,7 +428,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
   </div>
   <div class="page">
 
-  <!-- 0 · HOME -->
+  <!-- 0. HOME -->
   <section data-screen="home">
     <div class="bento home">
       <div class="tile s8">
@@ -480,7 +480,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
 
       <section class="tile s12" aria-labelledby="fdnH">
         <div class="split2">
-          <div class="l"><span class="tagpill"><i></i>The Foundation · since 2006</span><h2 id="fdnH">Crisis isn’t a choice. Response is.</h2></div>
+          <div class="l"><span class="tagpill"><i></i>The Foundation, since 2006</span><h2 id="fdnH">Crisis isn’t a choice. Response is.</h2></div>
           <p class="lede">After Emily’s death, her parents started the Foundation so every school, family and first responder would share one plan for a crisis, and for reuniting families after one.</p>
         </div>
         <div class="figures">
@@ -518,7 +518,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
     </div>
   </section>
 
-  <!-- 1 · SHARE-CHECK -->
+  <!-- 1. SHARE-CHECK -->
   <section data-screen="check" hidden>
     <div class="bento ck">
       <div class="tile s7">
@@ -549,7 +549,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
     </div>
   </section>
 
-  <!-- 2 · RESULT -->
+  <!-- 2. RESULT -->
   <section data-screen="result" hidden>
     <div class="bento ck">
       <div class="tile s7">
@@ -576,7 +576,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
     </div>
   </section>
 
-  <!-- 3 · EXPORT -->
+  <!-- 3. EXPORT -->
   <section data-screen="export" hidden>
     <div class="bento wb">
       <div class="tile s5">
@@ -586,9 +586,9 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
           <fieldset>
             <legend>Format</legend>
             <div class="radios">
-              <label class="radio"><input type="radio" name="fmt" value="post" id="fmtPost" checked><span class="shape"><i style="width:28px;height:35px"></i></span><b>Post</b><small>4:5 · 1080 × 1350</small></label>
-              <label class="radio"><input type="radio" name="fmt" value="story" id="fmtStory"><span class="shape"><i style="width:20px;height:36px"></i></span><b>Story</b><small>9:16 · 1080 × 1920</small></label>
-              <label class="radio"><input type="radio" name="fmt" value="square" id="fmtSquare"><span class="shape"><i style="width:31px;height:31px"></i></span><b>Square</b><small>1:1 · 1080 × 1080</small></label>
+              <label class="radio"><input type="radio" name="fmt" value="post" id="fmtPost" checked><span class="shape"><i style="width:28px;height:35px"></i></span><b>Post</b><small>4:5, 1080 × 1350</small></label>
+              <label class="radio"><input type="radio" name="fmt" value="story" id="fmtStory"><span class="shape"><i style="width:20px;height:36px"></i></span><b>Story</b><small>9:16, 1080 × 1920</small></label>
+              <label class="radio"><input type="radio" name="fmt" value="square" id="fmtSquare"><span class="shape"><i style="width:31px;height:31px"></i></span><b>Square</b><small>1:1, 1080 × 1080</small></label>
             </div>
           </fieldset>
           <fieldset>
@@ -620,13 +620,13 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
       <div class="s7" style="min-width:0">
         <div class="stage">
           <canvas id="exportCanvas" width="540" height="675" aria-label="Preview of the exported image"></canvas>
-          <p class="meta" id="exportMeta">choose-your-response-post.png · 1080 × 1350 px</p>
+          <p class="meta" id="exportMeta">choose-your-response-post.png, 1080 × 1350 px</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4 · PRINT -->
+  <!-- 4. PRINT -->
   <section data-screen="print" hidden>
     <div class="bento wb">
       <div class="tile s5">
@@ -675,7 +675,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
     </div>
   </section>
 
-  <!-- 6 · REMEMBER -->
+  <!-- 6. REMEMBER -->
   <section data-screen="remember" hidden>
     <div class="bento">
       <div class="tile s12">
@@ -693,7 +693,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
     <p class="srcnote">Names, ages and roles come from public casualty records and news reports for each shooting; some ages were not reported. Spellings should be checked against each community’s official memorial. Shooters are not named.</p>
   </section>
 
-  <!-- 5 · DONE -->
+  <!-- 5. DONE -->
   <section data-screen="done" hidden>
     <div class="bento">
       <div class="tile s8 blue done">
@@ -732,7 +732,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
       <button class="close" type="button" data-close aria-label="Close">×</button>
       <h2 id="shareTitle">Share Emily’s story</h2>
-      <div class="mini"><q>i love u guys.</q><small>Emily Keyes, 16 · remember victims, not shooters</small></div>
+      <div class="mini"><q>i love u guys.</q><small>Emily Keyes, 16. Remember victims, not shooters.</small></div>
       <div class="opt-group">
         <h3>Share</h3>
         <div class="tiles">
@@ -750,7 +750,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
         </div>
       </div>
       <label class="pledge"><input type="checkbox" id="pledge" checked> I pledge to name victims, not shooters.</label>
-      <input id="linkField" class="caption" style="min-height:0" value="https://iloveuguys.org/ · I’m sharing Emily’s story instead. #nameavictim" readonly hidden aria-label="Link to copy">
+      <input id="linkField" class="caption" style="min-height:0" value="https://iloveuguys.org/ I’m sharing Emily’s story instead. #nameavictim" readonly hidden aria-label="Link to copy">
       <button class="btn ink" type="button" id="shareNow"><span class="ico" data-icon="plane-light"></span>Share</button>
     </div>
   </div>
@@ -946,22 +946,22 @@ function renderMemorial(){
     const n=group.reduce((a,m)=>a+m.names.length,0);
     const gh=document.createElement("div");gh.className="mgroup";
     const h=document.createElement("h2");h.textContent=label;
-    const c=document.createElement("span");c.textContent=`${n} people · ${group.length} shootings`;
+    const c=document.createElement("span");c.textContent=`${n} people, ${group.length} shootings`;
     gh.append(h,c);box.appendChild(gh);
     group.forEach(m=>box.appendChild(memorialTile(m)));
   });
   // home teaser: newest names first, across schools and colleges
   const flow=document.getElementById("namesFlow");flow.textContent="";
   const pick=[];[...MEMORIAL].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).forEach(m=>m.names.slice(0,2).forEach(x=>pick.push(x[0])));
-  pick.slice(0,24).forEach((n,i)=>{if(i){const d=document.createElement("i");d.textContent="\u00a0· ";d.setAttribute("aria-hidden","true");flow.appendChild(d);}const sp=document.createElement("span");sp.textContent=n;flow.appendChild(sp);});
+  pick.slice(0,24).forEach((n,i)=>{if(i){const d=document.createElement("i");d.textContent=", ";d.setAttribute("aria-hidden","true");flow.appendChild(d);}const sp=document.createElement("span");sp.textContent=n;flow.appendChild(sp);});
   const more=document.createElement("i");more.textContent=`and ${total-Math.min(24,pick.length)} more on our list`;flow.append(" ",more);
 }
 function memorialTile(m){
   const t=document.createElement("section");t.className="tile";
   const h=document.createElement("div");h.className="mhead";
-  const yr=document.createElement("span");yr.className="yr";yr.textContent=`${yearOf(m)} · ${m.names.length} ${m.names.length===1?"life":"lives"}`;
+  const yr=document.createElement("span");yr.className="yr";yr.textContent=`${yearOf(m)}, ${m.names.length} ${m.names.length===1?"life":"lives"}`;
   const h2=document.createElement("h2");h2.textContent=m.school;
-  const pl=document.createElement("p");pl.textContent=`${m.place} · ${m.date}`;
+  const pl=document.createElement("p");pl.textContent=`${m.place}\n${m.date}`;
   h.append(yr,h2,pl);
   const ul=document.createElement("ul");ul.className="names";
   m.names.forEach(([n,age,role])=>{
@@ -1134,7 +1134,7 @@ function drawCard(ctx,fmt,o){
   const qy=iy+iconS+(iconS?(story?10:8):4)+qs*0.8; ctx.fillText("i love u guys.",24,qy);
   const cs=K.cs; ctx.font=font(cs,400); ctx.globalAlpha=.92;
   const room=by+bh-(qy+10)-12; const fit=Math.floor(room/(cs*1.42));
-  if(fit>=1) drawWrapped(ctx,sq?"Emily Keyes, 16 · Platte Canyon High School, 2006":"Emily Keyes, 16, texted her parents during the 2006 shooting at Platte Canyon High School. Her words became a foundation that keeps students safe.",24,qy+10+cs*1.1,U-48,cs*1.42,Math.min(fit,K.capL));
+  if(fit>=1) drawWrapped(ctx,sq?"Emily Keyes, 16, Platte Canyon High School, 2006":"Emily Keyes, 16, texted her parents during the 2006 shooting at Platte Canyon High School. Her words became a foundation that keeps students safe.",24,qy+10+cs*1.1,U-48,cs*1.42,Math.min(fit,K.capL));
   ctx.globalAlpha=1;
   // footer
   const fy=H-fh; ctx.fillStyle=footBg;ctx.fillRect(0,fy,U,fh);
@@ -1151,7 +1151,7 @@ function drawExport(){
   const F=FMT[exp.fmt]; const pv=0.5;
   exportCanvas.width=F.w*pv;exportCanvas.height=F.h*pv;
   const ctx=exportCanvas.getContext("2d");ctx.setTransform(pv,0,0,pv,0,0);drawCard(ctx,exp.fmt,exp);
-  document.getElementById("exportMeta").textContent=`choose-your-response-${F.label}.png · ${F.w} × ${F.h} px`;
+  document.getElementById("exportMeta").textContent=`choose-your-response-${F.label}.png, ${F.w} × ${F.h} px`;
 }
 function setFormat(f){exp.fmt=f;const r=document.querySelector(`input[name="fmt"][value="${f}"]`);if(r)r.checked=true;}
 document.querySelectorAll('input[name="fmt"]').forEach(r=>r.addEventListener("change",()=>{exp.fmt=r.value;drawExport();}));
@@ -1201,7 +1201,7 @@ function drawPrint(){
   rects.forEach(r=>drawFlyer(ctx,r.x*dpi,r.y*dpi,r.w*dpi,prt.ink==="bw"));
   if(prt.crop){ctx.strokeStyle="#000";ctx.lineWidth=0.6;rects.forEach(r=>cropMarks((a,b,c,d)=>{ctx.beginPath();ctx.moveTo(a*dpi,b*dpi);ctx.lineTo(c*dpi,d*dpi);ctx.stroke();},r,0.18,0.06));}
   const per=prt.layout,total=per*prt.sheets;
-  document.getElementById("printMeta").textContent=`${P.name} · ${per===1?"poster, 1 per sheet":"handouts, 4 per sheet"} · ${prt.ink==="bw"?"black & white":"full color"} · ${prt.sheets} ${prt.sheets===1?"sheet":"sheets"}`;
+  document.getElementById("printMeta").textContent=`${P.name}, ${per===1?"poster, 1 per sheet":"handouts, 4 per sheet"}, ${prt.ink==="bw"?"black & white":"full color"}, ${prt.sheets} ${prt.sheets===1?"sheet":"sheets"}`;
   document.getElementById("sheetsNote").textContent=`${total} ${total===1?"flyer":"flyers"}`;
   document.getElementById("sheets").textContent=prt.sheets;
 }
@@ -1244,7 +1244,7 @@ document.getElementById("dlPdf").addEventListener("click",async()=>{
   drawFlyer(fc.getContext("2d"),0,0,fw,prt.ink==="bw");
   const img=fc.toDataURL("image/jpeg",0.92);
   const doc=new window.jspdf.jsPDF({unit:"in",format:[P.w,P.h],orientation:"portrait"});
-  doc.setProperties({title:"Name the shooter. Now name a victim. — flyer",subject:"choose your response · I Love U Guys Foundation"});
+  doc.setProperties({title:"Name the shooter. Now name a victim. — flyer",subject:"choose your response, I Love U Guys Foundation"});
   for(let p=0;p<prt.sheets;p++){
     if(p>0)doc.addPage([P.w,P.h],"portrait");
     rects.forEach(r=>doc.addImage(img,"JPEG",r.x,r.y,r.w,r.h,"flyer","FAST"));
