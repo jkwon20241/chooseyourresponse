@@ -397,6 +397,23 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
   .tbtn .disc{width:56px;height:56px}
   .tbtn .disc .ico{width:30px;height:30px}
 }
+
+/* ---------- one continuous page: no boxes dividing the content ---------- */
+.bento{column-gap:clamp(32px,5cqi,72px);row-gap:0}
+.tile,.tile.ink,.tile.blue,.tile.sand,.tile.flat{background:transparent;color:var(--ink);border-radius:0;overflow:visible;padding:clamp(28px,3.6cqi,52px) 0}
+.tile.ink .lede,.tile.ink .muted,.tile.blue .lede,.tile.blue .muted,.flow p,.steptile p,.notdone p,.qtile p{color:var(--slate)}
+.tile.blue h1,.tile.blue h2,.tile.blue q,.voicegrid q,.qtile q,.flow .num{color:var(--blue)}
+.tagpill,.tile.sand .tagpill,.tile.ink .tagpill,.tile.blue .tagpill{background:transparent;color:var(--ink);padding:0}
+.tile.ink .tagpill i,.tile.blue .tagpill i{background:var(--ink)}
+.tile .btn.paper{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tile .btn.paper:hover{background:#2B2B2B}
+.flow li{border-left:0;padding-left:0}
+.stage{background:transparent;padding:8px 0}
+.stage canvas{box-shadow:0 18px 50px rgba(20,20,20,.18)}
+.stage .meta{color:var(--slate)}
+.field textarea,.caption,.radio,.post{background:var(--card)}
+.post{box-shadow:inset 0 0 0 2px var(--paper-2)}
+@container app (max-width:900px){.page{padding:8px 20px}.tile,.tile.ink,.tile.blue,.tile.sand{padding:22px 0}}
 </style>
 </head>
 <body>
