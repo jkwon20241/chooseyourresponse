@@ -761,14 +761,12 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
     <div class="bento wb">
       <div class="tile s5">
         <h1>Print the flyer.</h1>
-        <p class="lede">The flyer “Name the shooter. Now name a victim.” is meant to be posted around our campuses. Its QR code opens this site, so anyone who scans it can check a post before sharing it.</p>
+        <p class="lede">The flyer “Name the shooter. Now name a victim.” is designed at tabloid size (11 × 17 in) to be posted around our campuses. Its QR code opens this site, so anyone who scans it can check a post before sharing it.</p>
         <div class="controls">
           <fieldset>
             <legend>Paper</legend>
-            <div class="radios">
-              <label class="radio"><input type="radio" name="paper" value="letter" checked><b>Letter</b><small>8.5 × 11 in</small></label>
-              <label class="radio"><input type="radio" name="paper" value="a4"><b>A4</b><small>210 × 297 mm</small></label>
-              <label class="radio"><input type="radio" name="paper" value="tabloid"><b>Tabloid</b><small>11 × 17 in</small></label>
+            <div class="radios" style="grid-template-columns:minmax(0,1fr)">
+              <label class="radio"><input type="radio" name="paper" value="tabloid" checked><b>Tabloid</b><small>11 × 17 in, the flyer’s designed size</small></label>
             </div>
           </fieldset>
           <fieldset>
@@ -1406,27 +1404,28 @@ document.getElementById("incQR").addEventListener("change",e=>{exp.incQR=e.targe
 document.querySelectorAll(".swatch").forEach(b=>b.addEventListener("click",()=>{exp.color=b.dataset.color;document.querySelectorAll(".swatch").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));drawExport();}));
 
 /* ---------- flyer (print product) ---------- */
-// units match the Figma flyer component: 600 × 851
+// units match the Figma flyer component: 600 × 927 (tabloid, 11 × 17)
+const FH=600*17/11;
 function drawFlyer(ctx,x,y,w,bw){
   const s=w/600; const blue=bw?C.slate:C.blue;
   ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.textBaseline="alphabetic";
-  ctx.fillStyle=C.paper;ctx.fillRect(0,0,600,851);
-  ctx.fillStyle=C.ink;ctx.font=font(69,500);ctx.fillText("Name the",50,50+57);ctx.fillText("shooter.",50,50+57+72);
-  ctx.fillRect(0,238,600,60);
-  ctx.fillStyle=blue;ctx.fillRect(0,298,600,371);
-  ctx.fillStyle=C.paper;ctx.font=font(69,500);ctx.fillText("Now name",50,348+57);ctx.fillText("a victim.",50,348+57+72);
-  ctx.font=font(30,500);ctx.fillText("Emily Keyes, 16.",50,514+27);
-  ctx.font=font(18,400);ctx.fillText("Platte Canyon High School, 2006",50,552+17);
-  ctx.globalAlpha=.8;ctx.fillText("Scan to hear her story.",50,599+17);ctx.globalAlpha=1;
-  drawQR(ctx,413,476,137,C.paper,C.ink);
-  ctx.fillStyle=C.ink;ctx.font=font(33,500);ctx.fillText("You choose",50,707+28);ctx.fillText("what you share.",50,707+28+36);
-  ctx.font=font(17,400);ctx.fillText("Don’t perpetuate the shooter’s infamy.",50,790+15);
-  drawIcon(ctx,"tap",476,722,74,bw?{blue:C.slate}:null);
+  ctx.fillStyle=C.paper;ctx.fillRect(0,0,600,FH);
+  ctx.fillStyle=C.ink;ctx.font=font(69,500);ctx.fillText("Name the",50,68+57);ctx.fillText("shooter.",50,68+57+72);
+  ctx.fillRect(0,262,600,60);
+  ctx.fillStyle=blue;ctx.fillRect(0,322,600,408);
+  ctx.fillStyle=C.paper;ctx.font=font(69,500);ctx.fillText("Now name",50,372+57);ctx.fillText("a victim.",50,372+57+72);
+  ctx.font=font(30,500);ctx.fillText("Emily Keyes, 16.",50,554+27);
+  ctx.font=font(18,400);ctx.fillText("Platte Canyon High School, 2006",50,592+17);
+  ctx.globalAlpha=.8;ctx.fillText("Scan to hear her story.",50,639+17);ctx.globalAlpha=1;
+  drawQR(ctx,413,516,137,C.paper,C.ink);
+  ctx.fillStyle=C.ink;ctx.font=font(33,500);ctx.fillText("You choose",50,773+28);ctx.fillText("what you share.",50,773+28+36);
+  ctx.font=font(17,400);ctx.fillText("Don’t perpetuate the shooter’s infamy.",50,856+15);
+  drawIcon(ctx,"tap",476,788,74,bw?{blue:C.slate}:null);
   ctx.restore();
 }
 const PAPER={letter:{w:8.5,h:11,name:"Letter"},a4:{w:8.27,h:11.69,name:"A4"},tabloid:{w:11,h:17,name:"Tabloid"}};
-const prt={paper:"letter",layout:1,ink:"color",crop:true,sheets:1};
-const ASPECT=600/851;
+const prt={paper:"tabloid",layout:1,ink:"color",crop:true,sheets:1};
+const ASPECT=600/FH;
 function sheetLayout(){
   const P=PAPER[prt.paper],m=0.5,g=0.375; const rects=[];
   if(prt.layout===1){const aw=P.w-2*m,ah=P.h-2*m;let w=Math.min(aw,ah*ASPECT),h=w/ASPECT;rects.push({x:(P.w-w)/2,y:(P.h-h)/2,w,h});}
