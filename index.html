@@ -127,6 +127,10 @@ p{margin:0;text-wrap:pretty}
 .wordmark{font-size:clamp(64px,11.4cqi,150px);font-weight:800;letter-spacing:-.065em;line-height:.84;margin:6px 0 10px -.04em}
 .wordmark span{display:block}
 .wordmark .stop{display:inline;color:var(--blue)}
+.herogrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px 72px;align-items:stretch;flex:1}
+.heromain,.demo{display:flex;flex-direction:column;gap:24px;min-width:0}
+.demo{padding-top:4px}
+@container main (max-width:1000px){.herogrid{grid-template-columns:minmax(0,1fr)}.demo .ph{margin-top:0}}
 .demo .top{display:flex;justify-content:space-between;align-items:center}
 .demo .top .ico{width:36px;height:36px}
 .live{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
@@ -431,19 +435,23 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
   <!-- 0. HOME -->
   <section data-screen="home">
     <div class="bento home">
-      <div class="tile s8">
-        <span class="tagpill"><i></i>For the “I Love U Guys” Foundation</span>
-        <h1 class="wordmark" aria-label="choose your response"><span>choose</span><span>your</span><span>response<b class="stop">.</b></span></h1>
-        <p class="lede">Before you share a post about a school shooting, check it. We black out the shooter’s name and face, then hand you a victim’s story to share instead.</p>
-        <div class="actions push">
-          <a class="btn ink" href="#check"><span class="ico" data-icon="plane-light"></span>Start the share-check</a>
-          <a class="btn line" href="https://iloveuguys.org/" target="_blank" rel="noopener">Visit iloveuguys.org</a>
+      <div class="tile s12 hero">
+        <div class="herogrid">
+          <div class="heromain">
+            <span class="tagpill"><i></i>For the “I Love U Guys” Foundation</span>
+            <h1 class="wordmark" aria-label="choose your response"><span>choose</span><span>your</span><span>response<b class="stop">.</b></span></h1>
+            <p class="lede">Before you share a post about a school shooting, check it. We black out the shooter’s name and face, then hand you a victim’s story to share instead.</p>
+            <div class="actions push">
+              <a class="btn ink" href="#check"><span class="ico" data-icon="plane-light"></span>Start the share-check</a>
+              <a class="btn line" href="https://iloveuguys.org/" target="_blank" rel="noopener">Visit iloveuguys.org</a>
+            </div>
+          </div>
+          <div class="demo" aria-label="Example: a headline with the shooter’s name blacked out">
+            <div class="top"><span class="live"><i></i>Checking a post</span><span class="ico" data-icon="news"></span></div>
+            <p class="txt">Police identify <span class="redact">John Doe</span> as the gunman at Platte Canyon High School.</p>
+            <div class="ph push"><span class="ico" data-icon="photo-dark"></span>Photo hidden</div>
+          </div>
         </div>
-      </div>
-      <div class="tile s4 sand demo" aria-label="Example: a headline with the shooter’s name blacked out">
-        <div class="top"><span class="live"><i></i>Checking a post</span><span class="ico" data-icon="news"></span></div>
-        <p class="txt">Police identify <span class="redact">John Doe</span> as the gunman at Platte Canyon High School.</p>
-        <div class="ph push"><span class="ico" data-icon="photo-dark"></span>Photo hidden</div>
       </div>
 
       <section class="tile s12 ink" aria-labelledby="howH">
