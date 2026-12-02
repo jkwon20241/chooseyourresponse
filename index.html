@@ -398,6 +398,85 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
   .tbtn .disc .ico{width:30px;height:30px}
 }
 
+
+/* ---------- rag: balanced headings and short blocks, no stranded words ---------- */
+p,li,small,label,.muted,.srcnote{text-wrap:pretty;hyphens:manual}
+h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
+.notdone p,.srcnote{text-wrap:pretty}
+
+/* ---------- scrolling ---------- */
+.scroller{overscroll-behavior-y:contain;scrollbar-gutter:stable;scroll-padding-top:96px}
+.progress{position:sticky;top:0;height:0;z-index:25;pointer-events:none}
+.progress i{position:absolute;left:0;right:0;top:0;height:3px;background:var(--blue);transform-origin:left;transform:scaleX(0);opacity:0;transition:opacity .2s}
+.progress.on i{opacity:1}
+.totop{position:absolute;right:28px;bottom:28px;z-index:20;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 24px rgba(20,20,20,.2);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--blue)}
+.totop:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+[data-screen].enter{animation:screenIn .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rvable{transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(14px)}
+@container app (max-width:900px){
+  .mtop{transition:transform .25s ease,box-shadow .2s}
+  .scroller.scrolled .mtop{box-shadow:0 1px 0 var(--paper-2)}
+  .scroller.mhide .mtop{transform:translateY(-100%)}
+  .totop{right:16px;bottom:96px;width:46px;height:46px}
+}
+
+/* ---------- how it works: each step opens its screen ---------- */
+.flow a.step{display:grid;gap:12px;align-content:start;text-decoration:none;color:inherit;border-radius:6px}
+.flow a.step .go{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:var(--slate);margin-top:4px}
+.flow a.step .go span{transition:transform .2s}
+.flow a.step:hover h3,.flow a.step:hover .go{color:var(--blue)}
+.flow a.step:hover .go span{transform:translateX(4px)}
+.flow a.step:focus-visible{outline:3px solid var(--blue);outline-offset:6px}
+
+/* ---------- five actions: tap to open ---------- */
+.srplist{interpolate-size:allow-keywords}
+.srplist details{border-top:2px solid var(--ink)}
+.srplist details:last-child{border-bottom:2px solid var(--ink)}
+.srplist summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;font-size:clamp(20px,2cqi,26px);font-weight:800;letter-spacing:-.025em;cursor:pointer}
+.srplist summary::-webkit-details-marker{display:none}
+.srplist summary:hover{color:var(--blue)}
+.srplist summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.srplist .plus{width:20px;height:20px;position:relative;flex:none}
+.srplist .plus::before,.srplist .plus::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:3px;margin-top:-1.5px;background:currentColor;border-radius:2px;transition:transform .25s}
+.srplist .plus::after{transform:rotate(90deg)}
+.srplist details[open] .plus::after{transform:rotate(0deg)}
+.srplist details::details-content{block-size:0;overflow:hidden;transition:block-size .3s ease,content-visibility .3s allow-discrete}
+.srplist details[open]::details-content{block-size:auto}
+.srplist .dir{display:grid;gap:6px;padding:0 2px 18px}
+.srplist .dir b{font-size:18px;font-weight:700;color:var(--blue);letter-spacing:-.01em}
+.srplist .dir p{color:var(--slate);font-size:15px;line-height:1.5}
+.hint{font-size:15px;color:var(--slate)}
+
+/* ---------- names: hover for the school, tap to find them ---------- */
+.namesflow .nm{all:unset;white-space:nowrap;cursor:pointer;position:relative;border-radius:4px;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:3px;text-underline-offset:6px;transition:text-decoration-color .15s,color .15s}
+.namesflow .nm:hover,.namesflow .nm:focus-visible{color:var(--blue);text-decoration-color:currentColor}
+.namesflow .nm:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.namesflow .nm::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;letter-spacing:0;line-height:1.3;padding:7px 11px;border-radius:8px;white-space:nowrap;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .15s,transform .15s;z-index:5}
+.namesflow .nm:hover::after,.namesflow .nm:focus-visible::after{opacity:1;transform:none}
+.names button.flash{animation:flash 2.6s ease}
+@keyframes flash{0%,35%{background:rgba(69,106,186,.18);box-shadow:-10px 0 0 rgba(69,106,186,.18),10px 0 0 rgba(69,106,186,.18)}100%{background:transparent;box-shadow:none}}
+
+/* ---------- remember: search and filter ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mtools{position:sticky;top:0;z-index:12;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;background:var(--paper);padding:16px 0;margin-top:clamp(40px,5cqi,72px);border-bottom:2px solid var(--ink);transition:top .25s ease}
+.msearch{flex:1 1 280px;display:flex;align-items:center;gap:10px;background:var(--card);border-radius:99px;padding:0 18px;min-height:48px;box-shadow:inset 0 0 0 2px var(--paper-2)}
+.msearch:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
+.msearch svg{flex:none;color:var(--slate)}
+.msearch input{all:unset;flex:1;min-width:0;font-size:16px;font-weight:500;padding:12px 0}
+.msearch input::placeholder{color:var(--stone)}
+.mfilter{display:flex;gap:8px}
+.mfilter .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.mcount{font-size:14px;font-weight:600;color:var(--slate);margin-left:auto}
+.mempty{padding:48px 0 8px;display:grid;gap:10px}
+.mempty h2{font-size:clamp(26px,3cqi,36px)}
+.mempty p{color:var(--slate);max-width:36em}
+.names li[hidden]{display:none}
+@container app (max-width:900px){.mtools{top:60px;padding:12px 0}.scroller.mhide .mtools{top:0}.mcount{margin-left:0;width:100%}}
+
 /* ---------- one continuous page: no boxes dividing the content ---------- */
 .page{max-width:1200px;padding:clamp(40px,4.5cqi,72px) clamp(32px,6cqi,96px) clamp(48px,6cqi,96px)}
 .bento{column-gap:clamp(16px,3.6cqi,52px);row-gap:0}
@@ -453,6 +532,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
   </aside>
 
   <div class="scroller" id="scroller">
+  <div class="progress" aria-hidden="true"><i></i></div>
   <div class="mtop">
     <a class="brand" href="#home" aria-label="choose your response, home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#141414"/><rect x="9" y="10" width="15" height="4" rx="2" fill="#EFEBE3"/><rect x="9" y="17.5" width="22" height="6" rx="1.5" fill="#456ABA"/><rect x="9" y="27" width="11" height="4" rx="2" fill="#EFEBE3"/></svg><b>choose your response</b></a>
     <a class="pillcount" href="#result" data-countbtn>Hidden <span class="count" data-count>0</span></a>
@@ -487,10 +567,10 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
           <p class="lede">Every share decides who gets remembered. The share-check takes ten seconds.</p>
         </div>
         <ol class="flow">
-          <li><span class="num">01</span><h3>Pause</h3><p>Paste the post or link you were about to share.</p></li>
-          <li><span class="num">02</span><h3>Black out</h3><p>The shooter’s name, photo and manifesto are hidden.</p></li>
-          <li><span class="num">03</span><h3>Share a story</h3><p>Send a victim’s story to your story or your friends.</p></li>
-          <li><span class="num">04</span><h3>Export or print</h3><p>Save an image to post, or print flyers for campus.</p></li>
+          <li><a class="step" href="#check"><span class="num">01</span><h3>Pause</h3><p>Paste the post or link you were about to share.</p><span class="go">Try it <span aria-hidden="true">→</span></span></a></li>
+          <li><a class="step" href="#result"><span class="num">02</span><h3>Black out</h3><p>The shooter’s name, photo and manifesto are hidden.</p><span class="go">See an example <span aria-hidden="true">→</span></span></a></li>
+          <li><a class="step" href="#result" data-open-share><span class="num">03</span><h3>Share a story</h3><p>Send a victim’s story to your story or your friends.</p><span class="go">Share Emily’s story <span aria-hidden="true">→</span></span></a></li>
+          <li><a class="step" href="#export"><span class="num">04</span><h3>Export or print</h3><p>Save an image to post, or print flyers for campus.</p><span class="go">Make an image <span aria-hidden="true">→</span></span></a></li>
         </ol>
       </section>
 
@@ -519,9 +599,9 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
           <p class="lede">After Emily’s death, her parents started the Foundation so every school, family and first responder would share one plan for a crisis, and for reuniting families after one.</p>
         </div>
         <div class="figures">
-          <div><b>78,000+</b><span>schools, districts, agencies and communities use its programs</span></div>
+          <div><b data-countup="78000" data-suffix="+">78,000+</b><span>schools, districts, agencies and communities use its programs</span></div>
           <div><b>$0</b><span>for schools, with no email address required</span></div>
-          <div><b>5</b><span>actions in the Standard Response Protocol</span></div>
+          <div><b data-countup="5">5</b><span>actions in the Standard Response Protocol</span></div>
         </div>
       </section>
 
@@ -535,9 +615,14 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
       </section>
       <section class="tile s5" aria-labelledby="srpH">
         <h2 id="srpH" style="font-size:clamp(28px,3cqi,40px)">Five actions</h2>
-        <ol class="srplist">
-          <li>Hold</li><li>Secure</li><li>Lockdown</li><li>Evacuate</li><li>Shelter</li>
-        </ol>
+        <p class="hint">Tap an action to see what students and staff do.</p>
+        <div class="srplist" id="srp">
+          <details><summary>Hold<span class="plus" aria-hidden="true"></span></summary><div class="dir"><b>“In your room or area. Clear the halls.”</b><p>Used when the halls need to stay clear, like during a medical emergency in a hallway.</p></div></details>
+          <details><summary>Secure<span class="plus" aria-hidden="true"></span></summary><div class="dir"><b>“Get inside. Lock outside doors.”</b><p>Used when there is a threat or hazard outside the building.</p></div></details>
+          <details><summary>Lockdown<span class="plus" aria-hidden="true"></span></summary><div class="dir"><b>“Locks, lights, out of sight.”</b><p>Used when there is a threat or hazard inside the building.</p></div></details>
+          <details><summary>Evacuate<span class="plus" aria-hidden="true"></span></summary><div class="dir"><b>“To the announced location.”</b><p>Used to move students and staff from one place to another.</p></div></details>
+          <details><summary>Shelter<span class="plus" aria-hidden="true"></span></summary><div class="dir"><b>“State the hazard and safety strategy.”</b><p>Used when people need protection where they are, like during a tornado.</p></div></details>
+        </div>
         <a class="textlink push" href="https://iloveuguys.org/The-Standard-Response-Protocol.html" target="_blank" rel="noopener" style="align-self:flex-start">How each action works <span aria-hidden="true">→</span></a>
       </section>
 
@@ -724,7 +809,17 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
       <h2>This list is not complete.</h2>
       <p>Many more students, teachers and staff have been killed in shootings at schools and campuses than we can show here. Many more were victims, too: people who were wounded, who lost a child, a parent, a friend or a teacher, and who still live with what they saw. Every one of them deserves to be remembered before the person who hurt them.</p>
     </div>
+    <div class="mtools" role="search" aria-label="Find a name">
+      <label class="msearch"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">Search names, schools, places or years</span><input id="mq" type="search" placeholder="Search a name, school, city or year" autocomplete="off" enterkeyhint="search"></label>
+      <div class="mfilter" role="group" aria-label="Show">
+        <button type="button" class="chip" data-mf="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-mf="school" aria-pressed="false">K–12</button>
+        <button type="button" class="chip" data-mf="college" aria-pressed="false">Colleges</button>
+      </div>
+      <span class="mcount" id="mcount" aria-live="polite"></span>
+    </div>
     <div class="memorial" id="memorial" style="margin-top:var(--gap)"></div>
+    <div class="mempty" id="mempty" hidden><h2>No names match that search.</h2><p>Try a first name, a school or a year. This list is not complete: many more lives were lost than we can show here.</p><div><button class="chip" type="button" id="mclear">Clear the search</button></div></div>
     <p class="srcnote">Names, ages and roles come from public casualty records and news reports for each shooting; some ages were not reported. Spellings should be checked against each community’s official memorial. Shooters are not named.</p>
   </section>
 
@@ -790,6 +885,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
     </div>
   </div>
 
+  <button class="totop" type="button" id="totop" aria-label="Back to top" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
  </div>
 </div>
@@ -983,17 +1079,22 @@ function renderMemorial(){
     const gh=document.createElement("div");gh.className="mgroup";
     const h=document.createElement("h2");h.textContent=label;
     const c=document.createElement("span");c.textContent=`${n} people, ${group.length} shootings`;
-    gh.append(h,c);box.appendChild(gh);
+    gh.append(h,c);gh.dataset.k=k;box.appendChild(gh);
     group.forEach(m=>box.appendChild(memorialTile(m)));
   });
   // home teaser: newest names first, across schools and colleges
   const flow=document.getElementById("namesFlow");flow.textContent="";
+  const schoolOf={};MEMORIAL.forEach(m=>m.names.forEach(x=>{schoolOf[x[0]]=m;}));
   const pick=["Emily Keyes"];[...MEMORIAL].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).forEach(m=>m.names.slice(0,2).forEach(x=>{if(x[0]!=="Emily Keyes")pick.push(x[0]);}));
-  pick.slice(0,24).forEach((n,i)=>{if(i){const d=document.createElement("i");d.textContent=", ";d.setAttribute("aria-hidden","true");flow.appendChild(d);}const sp=document.createElement("span");sp.textContent=n;flow.appendChild(sp);});
+  pick.slice(0,24).forEach((n,i)=>{if(i){const d=document.createElement("i");d.textContent=", ";d.setAttribute("aria-hidden","true");flow.appendChild(d);}
+    const m=schoolOf[n];const sp=document.createElement("button");sp.type="button";sp.className="nm";sp.textContent=n;sp.dataset.tip=`${m.school}, ${yearOf(m)}`;
+    sp.setAttribute("aria-label",`${n}, ${m.school}, ${yearOf(m)}. Find on the Remember page`);
+    sp.addEventListener("click",()=>{pendingName=n;go("remember");});flow.appendChild(sp);});
   const more=document.createElement("i");more.textContent=`and ${total-Math.min(24,pick.length)} more on our list`;flow.append(" ",more);
 }
 function memorialTile(m){
-  const t=document.createElement("section");t.className="tile";
+  const t=document.createElement("section");t.className="tile";t.dataset.k=m.k||"school";
+  t.dataset.q=[m.school,m.place,m.date].join(" ").toLowerCase();
   const h=document.createElement("div");h.className="mhead";
   const yr=document.createElement("span");yr.className="yr";yr.textContent=`${yearOf(m)}, ${m.names.length} ${m.names.length===1?"life":"lives"}`;
   const h2=document.createElement("h2");h2.textContent=m.school;
@@ -1002,7 +1103,7 @@ function memorialTile(m){
   const ul=document.createElement("ul");ul.className="names";
   m.names.forEach(([n,age,role])=>{
     const detail=[age,role].filter(v=>v!=null&&v!=="").join(", ");
-    const li=document.createElement("li");const b=document.createElement("button");b.type="button";
+    const li=document.createElement("li");const b=document.createElement("button");b.type="button";b.dataset.name=n;li.dataset.q=n.toLowerCase();
     const nb=document.createElement("b");nb.textContent=n;
     const sm=document.createElement("small");sm.textContent=detail;
     b.append(nb,sm);b.setAttribute("aria-label",`${n}${detail?", "+detail:""}. Copy a post remembering ${n}`);
@@ -1047,11 +1148,104 @@ function show(name){
   document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===NAV[name])a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   renderRail(name); closeSheet(true);
   document.querySelector(".railwrap").hidden=name==="home"||name==="remember";
-  scroller.scrollTo({top:0,behavior:"auto"});
+  scroller.scrollTo({top:0,behavior:"instant"});
+  const sec=screens.find(s=>s.dataset.screen===name);sec.classList.remove("enter");void sec.offsetWidth;sec.classList.add("enter");
   if(name==="result") renderPost();
   if(name==="export") drawExport();
   if(name==="print") drawPrint();
   if(name==="done") renderDone();
+  rag(document.getElementById("device"));
+  prepReveal(sec); prepCountup(sec); onScroll();
+  if(name==="remember"&&pendingName){const n=pendingName;pendingName=null;requestAnimationFrame(()=>focusName(n));}
+  if(pendingShare&&name==="result"){pendingShare=false;setTimeout(()=>document.getElementById("openShare").click(),250);}
+}
+
+/* ---------- rag: tie short words and names so lines don't end on them ---------- */
+const SKIP_RAG=new Set(["SCRIPT","STYLE","TEXTAREA","INPUT","svg","CANVAS","OPTION"]);
+const SHORT=/(?<=^|[\s(“"])(a|an|the|to|of|in|on|at|by|or|and|as|is|it|we|i|you|our|her|his|its|for|no|not|so|if|be|do|my|up|one|two|was|has|can|who)\s+(?=\S)/gi;
+function ragText(t){
+  return t.replace(/Emily\s+Keyes/g,"Emily Keyes").replace(/I\s+Love\s+U\s+Guys/g,"I Love U Guys").replace(/Platte\s+Canyon/g,"Platte Canyon")
+    .replace(/,\s+(\d{1,2})\b/g,", $1").replace(/(\d[\d,]*(?:\.\d+)?[%+]?)\s+(?=[a-z])/g,"$1 ").replace(SHORT,(m,b)=>b+" ");
+}
+function rag(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
+    for(let e=n.parentElement;e&&e!==root;e=e.parentElement){if(SKIP_RAG.has(e.tagName)||e.classList.contains("post-text"))return NodeFilter.FILTER_REJECT;}
+    return n.textContent.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{const v=ragText(n.textContent);if(v!==n.textContent)n.textContent=v;});
+  // widows: keep the last two words of a short-ending block together
+  root.querySelectorAll("p,li,h1,h2,h3,small,.lede,.hint").forEach(el=>{
+    if(el.closest(".post-text,.namesflow"))return;
+    const words=el.textContent.trim().split(/\s+/);if(words.length<4)return;
+    const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last=null;while(tw.nextNode()){if(tw.currentNode.textContent.trim())last=tw.currentNode;}
+    if(!last)return;const tx=last.textContent.replace(/\s+$/,"");const i=tx.search(/\s\S+$/);
+    if(i>0&&tx.length-i<=10)last.textContent=tx.slice(0,i)+" "+tx.slice(i+1)+last.textContent.slice(tx.length);
+  });
+}
+
+/* ---------- scrolling ---------- */
+const REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const progress=document.querySelector(".progress"),progI=progress.querySelector("i"),totop=document.getElementById("totop");
+let lastY=0,ticking=false;
+function onScroll(){
+  ticking=false;const y=scroller.scrollTop,max=scroller.scrollHeight-scroller.clientHeight;
+  progress.classList.toggle("on",max>scroller.clientHeight*.6&&y>4);progI.style.transform=`scaleX(${max>0?Math.min(1,y/max):0})`;
+  const vis=y>scroller.clientHeight*1.2;totop.classList.toggle("on",vis);totop.tabIndex=vis?0:-1;
+  scroller.classList.toggle("scrolled",y>8);
+  if(Math.abs(y-lastY)>6){scroller.classList.toggle("mhide",y>lastY&&y>140&&!document.activeElement.closest?.(".mtools"));lastY=y;}
+  if(y<=4)scroller.classList.remove("mhide");
+}
+scroller.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+totop.addEventListener("click",()=>{scroller.scrollTo({top:0,behavior:REDUCE?"instant":"smooth"});const h=document.querySelector("[data-screen]:not([hidden]) h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true});}});
+const revealIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("rv");revealIO.unobserve(e.target);}}),{root:scroller,rootMargin:"0px 0px -6% 0px"}):null;
+function prepReveal(sec){
+  if(REDUCE||!revealIO)return;
+  const fold=scroller.getBoundingClientRect().bottom;
+  sec.querySelectorAll(".bento > *, .memorial > *, .notdone, .mtools, .mempty, .srcnote").forEach(el=>{
+    if(el.classList.contains("mtools"))return;
+    el.classList.add("rvable");
+    if(el.getBoundingClientRect().top>fold-40){el.classList.add("rv");revealIO.observe(el);}else el.classList.remove("rv");
+  });
+}
+const fmt=n=>n.toLocaleString("en-US");
+const countIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;countIO.unobserve(e.target);
+  const el=e.target,to=+el.dataset.countup,suf=el.dataset.suffix||"",t0=performance.now(),dur=1300;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=fmt(v)+suf;if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);
+}),{root:scroller,threshold:.6}):null;
+function prepCountup(sec){
+  sec.querySelectorAll("[data-countup]").forEach(el=>{const fin=fmt(+el.dataset.countup)+(el.dataset.suffix||"");
+    if(REDUCE||!countIO||el.dataset.done){el.textContent=fin;return;}
+    el.dataset.done="1";el.textContent="0"+(el.dataset.suffix||"");countIO.observe(el);});
+}
+
+/* ---------- interactive bits ---------- */
+let pendingName=null,pendingShare=false;
+document.querySelectorAll("[data-open-share]").forEach(a=>a.addEventListener("click",()=>{pendingShare=true;if(location.hash==="#result"){pendingShare=false;document.getElementById("openShare").click();}}));
+const mq=document.getElementById("mq"),mcount=document.getElementById("mcount"),mempty=document.getElementById("mempty");
+let mf="all";
+function filterMemorial(){
+  const q=mq.value.trim().toLowerCase().replace(/\s+/g," ");let shown=0,total=0;
+  const box=document.getElementById("memorial");
+  box.querySelectorAll("section.tile").forEach(t=>{
+    const kindOk=mf==="all"||t.dataset.k===mf;const placeHit=!q||t.dataset.q.includes(q);
+    let any=false;
+    t.querySelectorAll(".names li").forEach(li=>{total++;const hit=kindOk&&(placeHit||li.dataset.q.includes(q));li.hidden=!hit;if(hit){any=true;shown++;}});
+    t.hidden=!any;
+  });
+  box.querySelectorAll(".mgroup").forEach(g=>{g.hidden=![...box.querySelectorAll(`section.tile[data-k="${g.dataset.k}"]`)].some(t=>!t.hidden);});
+  mcount.textContent=shown===total?`${total} names`:`Showing ${shown} of ${total} names`;
+  mempty.hidden=shown>0;
+}
+mq.addEventListener("input",filterMemorial);
+mq.addEventListener("keydown",e=>{if(e.key==="Escape"){mq.value="";filterMemorial();}});
+document.querySelectorAll("[data-mf]").forEach(b=>b.addEventListener("click",()=>{mf=b.dataset.mf;document.querySelectorAll("[data-mf]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));filterMemorial();}));
+document.getElementById("mclear").addEventListener("click",()=>{mq.value="";mf="all";document.querySelectorAll("[data-mf]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.mf==="all")));filterMemorial();mq.focus();});
+function focusName(n){
+  mq.value="";mf="all";document.querySelectorAll("[data-mf]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.mf==="all")));filterMemorial();
+  const b=[...document.querySelectorAll("#memorial .names button")].find(x=>x.dataset.name===n);if(!b)return;
+  const t=b.closest("section.tile");if(t)t.classList.remove("rv");
+  b.scrollIntoView({block:"center",behavior:REDUCE?"instant":"smooth"});
+  b.classList.remove("flash");void b.offsetWidth;b.classList.add("flash");b.focus({preventScroll:true});
 }
 function go(name){ if(location.hash.slice(1)===name) show(name); else location.hash=name; }
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
@@ -1302,7 +1496,7 @@ function renderDone(){
 }
 
 /* ---------- boot ---------- */
-parse(EXAMPLES.text); updateCount(); renderMemorial();
+parse(EXAMPLES.text); updateCount(); renderMemorial(); filterMemorial();
 const start=()=>show(location.hash.slice(1)||"home");
 if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load(font(40,500)),document.fonts.load(font(16,400)),document.fonts.load(font(11,600))]).then(start,start);setTimeout(()=>{},0);}
 start();
