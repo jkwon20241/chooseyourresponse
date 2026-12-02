@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 /* choose your response, site v3.
-   Layout: a dark sidebar (brand, numbered nav, the blacked-out counter, the step rail) beside a bento grid of tiles.
+   Layout: a dark sidebar (brand, numbered nav and the blacked-out counter) beside a bento grid of tiles.
    On phones the sidebar becomes a bottom tab bar. Visual language stays close to Affix (heavy tight type, rounded
    surfaces, pills) in the campaign's own newsprint / ink / blue, with a square redaction bar as the signature mark. */
 :root{
@@ -59,19 +59,6 @@ svg{display:block;max-width:100%}
 .counter small{display:block;font-weight:500;color:var(--on-blue);font-size:14px}
 .bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bump{40%{transform:scale(1.06)}}
-.side .railhead{color:var(--on-ink)}
-.side .rail{gap:0}
-.side .rail li{background:transparent;border-radius:0;border-top:1px solid var(--line-ink);padding:12px 6px;grid-template-columns:22px minmax(0,1fr);gap:12px}
-.side .rail li:last-child{border-bottom:1px solid var(--line-ink)}
-.side .rail .tick{width:20px;height:20px;border-color:#5A5A5A}
-.side .rail b{font-size:15px;color:var(--on-ink);font-weight:600}
-.side .rail p{display:none}
-.side .rail li.now{box-shadow:none;background:transparent}
-.side .rail li.now b{color:var(--paper);font-weight:800}
-.side .rail li.now p{display:block;color:var(--on-ink);font-size:13px}
-.side .rail li.now .tick{border-color:var(--paper)}
-.side .rail li.done .tick{background:var(--blue);border-color:var(--blue)}
-.side .rail li.done b{color:var(--on-ink);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--stone)}
 .sidefoot{margin-top:auto;display:grid;gap:10px}
 .givebtn{display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:12px 16px;border-radius:12px;border:2px solid var(--paper)}
 .givebtn:hover{background:var(--paper);color:var(--ink)}
@@ -240,17 +227,6 @@ p{margin:0;text-wrap:pretty}
 .why li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.4}
 .why li::before{content:"";width:18px;height:8px;border-radius:2px;background:var(--ink);margin-top:8px}
 
-/* rail (sidebar on desktop, tile on phones) */
-.rail{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.rail li{background:var(--paper-2);border-radius:var(--r-card);padding:16px 18px;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start}
-.rail .tick{width:24px;height:24px;border-radius:50%;border:2px solid var(--stone);margin-top:1px;display:grid;place-items:center}
-.rail b{display:block;font-size:16px}
-.rail p{font-size:14px;color:var(--slate);margin-top:2px}
-.rail li.now{background:var(--card);box-shadow:inset 0 0 0 2px var(--ink)}
-.rail li.now .tick{border-color:var(--ink)}
-.rail li.done .tick{background:var(--ink);border-color:var(--ink)}
-.rail li.done .tick::after{content:"";width:9px;height:5px;border-left:2.5px solid var(--paper);border-bottom:2.5px solid var(--paper);transform:translateY(-1px) rotate(-45deg)}
-.railhead{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px 6px}
 
 /* result */
 .tally{display:flex;flex-wrap:wrap;gap:8px}
@@ -403,12 +379,6 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
 
 [hidden]{display:none!important}
 /* phone steps list: lines, not boxes */
-.tile.m-only .rail{gap:0}
-.tile.m-only .rail li{background:transparent;box-shadow:none;border-radius:0;border-top:1px solid var(--paper-2);padding:14px 2px}
-.tile.m-only .rail li:last-child{border-bottom:1px solid var(--paper-2)}
-.tile.m-only .rail li.now b{font-weight:800}
-.tile.m-only .rail li.done b{color:var(--slate);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--stone)}
-.tile.m-only .rail li.done .tick{background:var(--blue);border-color:var(--blue)}
 /* ---------- rag: balanced headings and short blocks, no stranded words ---------- */
 p,li,small,label,.muted,.srcnote{text-wrap:pretty;hyphens:manual}
 h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
@@ -534,7 +504,6 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
       <a href="#remember" data-nav="remember"><span class="no">04</span>Remember</a>
     </nav>
     <a class="counter" href="#result" data-countbtn><span class="count" data-count>0</span><span>blacked out<small>in your post</small></span></a>
-    <div class="railwrap"><p class="railhead">Your steps</p><ol class="rail" data-rail></ol></div>
     <div class="sidefoot">
       <a class="givebtn" href="https://www.coloradogives.org/donate/Iloveuguys" target="_blank" rel="noopener">Give to the Foundation <span aria-hidden="true">→</span></a>
       <small>A student campaign concept for the “I Love U Guys” Foundation.</small>
@@ -674,7 +643,6 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
       </div>
       <div class="s5" style="display:grid;gap:var(--gap);align-content:start;min-width:0">
         <div class="tile ink bigstat"><b>12,408</b><p class="lede">students have chosen to share a victim’s story instead.</p></div>
-        <div class="tile m-only"><p class="railhead" style="margin:0">Your steps</p><ol class="rail" data-rail></ol></div>
       </div>
     </div>
   </section>
@@ -701,7 +669,6 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
           <div class="actions"><button class="btn paper full-m" type="button" id="openShare"><span class="ico" data-icon="plane"></span>Share her story instead</button></div>
           <button class="textlink" type="button" id="postAnyway" style="align-self:flex-start;color:var(--slate)">Post the original anyway</button>
         </div>
-        <div class="tile m-only"><p class="railhead" style="margin:0">Your steps</p><ol class="rail" data-rail></ol></div>
       </div>
     </div>
   </section>
@@ -1127,24 +1094,6 @@ function memorialTile(m){
     li.appendChild(b);ul.appendChild(li);});
   t.append(h,ul);return t;
 }
-const RAIL=[
-  ["Paste a post or a link","Anything you intended to share."],
-  ["Check it","The tool blacks out the shooter’s name, photo and manifesto."],
-  ["Correct what it missed","Tap any word to black it out."],
-  ["Share a story instead","Send Emily’s story, save an image or print flyers."]
-];
-const RAIL_AT={check:0,result:2,export:3,print:3,done:4};
-function renderRail(name){
-  const at=RAIL_AT[name]??0;
-  document.querySelectorAll("[data-rail]").forEach(ol=>{
-    ol.textContent="";
-    RAIL.forEach(([t,d],i)=>{const li=document.createElement("li");li.className=i<at?"done":i===at?"now":"";
-      li.innerHTML='<span class="tick" aria-hidden="true"></span><div><b></b><p></p></div>';
-      li.querySelector("b").textContent=t;li.querySelector("p").textContent=d;
-      if(i<at)li.setAttribute("aria-label",t+", done");else if(i===at)li.setAttribute("aria-current","step");
-      ol.appendChild(li);});
-  });
-}
 let lastCount=-1;
 function updateCount(){
   const n=countRuns()+(state.media?1:0);
@@ -1159,8 +1108,7 @@ function show(name){
   if(!screens.some(s=>s.dataset.screen===name)) name="home";
   screens.forEach(s=>s.hidden=s.dataset.screen!==name);
   document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===NAV[name])a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
-  renderRail(name); closeSheet(true);
-  document.querySelector(".railwrap").hidden=name==="home"||name==="remember";
+  closeSheet(true);
   scroller.scrollTo({top:0,behavior:"instant"});
   const sec=screens.find(s=>s.dataset.screen===name);sec.classList.remove("enter");void sec.offsetWidth;sec.classList.add("enter");
   if(name==="result") renderPost();
