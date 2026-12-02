@@ -399,8 +399,18 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
 }
 
 /* ---------- one continuous page: no boxes dividing the content ---------- */
-.bento{column-gap:clamp(32px,5cqi,72px);row-gap:0}
-.tile,.tile.ink,.tile.blue,.tile.sand,.tile.flat{background:transparent;color:var(--ink);border-radius:0;overflow:visible;padding:clamp(28px,3.6cqi,52px) 0}
+.page{max-width:1200px;padding:clamp(40px,4.5cqi,72px) clamp(32px,6cqi,96px) clamp(48px,6cqi,96px)}
+.bento{column-gap:clamp(16px,3.6cqi,52px);row-gap:0}
+.tile,.tile.ink,.tile.blue,.tile.sand,.tile.flat{background:transparent;color:var(--ink);border-radius:0;overflow:visible;padding:clamp(48px,6.5cqi,104px) 0;gap:32px}
+.bento > .tile:first-child,.bento > .tile.s12:first-child{padding-top:clamp(8px,1.5cqi,24px)}
+.herogrid{gap:48px clamp(48px,8cqi,120px)}
+.lede{line-height:1.55}
+.plist li{padding:30px 0}
+.flow{gap:40px 0}
+.flow li{padding-right:clamp(16px,2.4cqi,36px)}
+.memorial{gap:clamp(56px,6cqi,96px)}
+.memorial .tile{padding:0}
+.mgroup{padding-top:clamp(56px,6cqi,96px)}
 .tile.ink .lede,.tile.ink .muted,.tile.blue .lede,.tile.blue .muted,.flow p,.steptile p,.notdone p,.qtile p{color:var(--slate)}
 .tile.blue h1,.tile.blue h2,.tile.blue q,.voicegrid q,.qtile q,.flow .num{color:var(--blue)}
 .tagpill,.tile.sand .tagpill,.tile.ink .tagpill,.tile.blue .tagpill{background:transparent;color:var(--ink);padding:0}
@@ -413,7 +423,7 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
 .stage .meta{color:var(--slate)}
 .field textarea,.caption,.radio,.post{background:var(--card)}
 .post{box-shadow:inset 0 0 0 2px var(--paper-2)}
-@container app (max-width:900px){.page{padding:8px 20px}.tile,.tile.ink,.tile.blue,.tile.sand{padding:22px 0}}
+@container app (max-width:900px){.page{padding:16px 24px 40px}.bento{column-gap:0}.tile,.tile.ink,.tile.blue,.tile.sand{padding:40px 0;gap:24px}.bento > .tile:first-child{padding-top:8px}.memorial{gap:48px}}
 </style>
 </head>
 <body>
