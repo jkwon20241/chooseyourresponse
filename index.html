@@ -190,9 +190,10 @@ p{margin:0;text-wrap:pretty}
 .plist a:hover{background:var(--ink);color:var(--paper)}
 
 /* remember */
-.namesflow{font-size:clamp(24px,2.7cqi,38px);font-weight:800;letter-spacing:-.03em;line-height:1.32;max-width:30em}
+.namesflow{font-size:clamp(20px,1.9cqi,27px);font-weight:700;letter-spacing:-.015em;line-height:1.75;max-width:36em;margin-top:clamp(8px,1.5cqi,24px)}
 .namesflow span,.namesflow .nmw{white-space:nowrap}
 .namesflow i{font-style:normal;color:var(--stone);font-weight:500}
+.namesflow .more{display:block;margin-top:.9em;font-size:.72em;letter-spacing:0;line-height:1.4}
 .bigcount{font-size:clamp(64px,8cqi,120px);font-weight:800;letter-spacing:-.06em;line-height:.85;font-variant-numeric:tabular-nums}
 .memorial{display:grid;gap:var(--gap)}
 .memorial .tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px;align-items:start}
@@ -1094,7 +1095,7 @@ function renderMemorial(){
   const flow=document.getElementById("namesFlow");flow.textContent="";
   const schoolOf={};MEMORIAL.forEach(m=>m.names.forEach(x=>{schoolOf[x[0]]=m;}));
   const pick=["Emily Keyes"];[...MEMORIAL].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).forEach(m=>m.names.slice(0,2).forEach(x=>{if(x[0]!=="Emily Keyes")pick.push(x[0]);}));
-  const shown=pick.slice(0,24);
+  const shown=pick.slice(0,12);
   shown.forEach((n,i)=>{
     // name and its comma stay together, so no line ever starts with a comma
     const w=document.createElement("span");w.className="nmw";
@@ -1103,7 +1104,7 @@ function renderMemorial(){
     sp.addEventListener("click",()=>{pendingName=n;go("remember");});w.appendChild(sp);
     if(i<shown.length-1){const d=document.createElement("i");d.textContent=",";d.setAttribute("aria-hidden","true");w.appendChild(d);}
     flow.append(w," ");});
-  const more=document.createElement("i");more.textContent=`and ${total-Math.min(24,pick.length)} more on this list`;flow.append(more);
+  const more=document.createElement("i");more.className="more";more.textContent=`and ${total-shown.length} more on this list`;flow.append(more);
 }
 function memorialTile(m){
   const t=document.createElement("section");t.className="tile";t.dataset.k=m.k||"school";
