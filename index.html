@@ -191,7 +191,7 @@ p{margin:0;text-wrap:pretty}
 
 /* remember */
 .namesflow{font-size:clamp(24px,2.7cqi,38px);font-weight:800;letter-spacing:-.03em;line-height:1.32;max-width:30em}
-.namesflow span{white-space:nowrap}
+.namesflow span,.namesflow .nmw{white-space:nowrap}
 .namesflow i{font-style:normal;color:var(--stone);font-weight:500}
 .bigcount{font-size:clamp(64px,8cqi,120px);font-weight:800;letter-spacing:-.06em;line-height:.85;font-variant-numeric:tabular-nums}
 .memorial{display:grid;gap:var(--gap)}
@@ -1094,11 +1094,16 @@ function renderMemorial(){
   const flow=document.getElementById("namesFlow");flow.textContent="";
   const schoolOf={};MEMORIAL.forEach(m=>m.names.forEach(x=>{schoolOf[x[0]]=m;}));
   const pick=["Emily Keyes"];[...MEMORIAL].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).forEach(m=>m.names.slice(0,2).forEach(x=>{if(x[0]!=="Emily Keyes")pick.push(x[0]);}));
-  pick.slice(0,24).forEach((n,i)=>{if(i){const d=document.createElement("i");d.textContent=", ";d.setAttribute("aria-hidden","true");flow.appendChild(d);}
+  const shown=pick.slice(0,24);
+  shown.forEach((n,i)=>{
+    // name and its comma stay together, so no line ever starts with a comma
+    const w=document.createElement("span");w.className="nmw";
     const m=schoolOf[n];const sp=document.createElement("button");sp.type="button";sp.className="nm";sp.textContent=n;sp.dataset.tip=`${m.school}, ${yearOf(m)}`;
     sp.setAttribute("aria-label",`${n}, ${m.school}, ${yearOf(m)}. Find on the Remember page`);
-    sp.addEventListener("click",()=>{pendingName=n;go("remember");});flow.appendChild(sp);});
-  const more=document.createElement("i");more.textContent=`and ${total-Math.min(24,pick.length)} more on our list`;flow.append(" ",more);
+    sp.addEventListener("click",()=>{pendingName=n;go("remember");});w.appendChild(sp);
+    if(i<shown.length-1){const d=document.createElement("i");d.textContent=",";d.setAttribute("aria-hidden","true");w.appendChild(d);}
+    flow.append(w," ");});
+  const more=document.createElement("i");more.textContent=`and ${total-Math.min(24,pick.length)} more on our list`;flow.append(more);
 }
 function memorialTile(m){
   const t=document.createElement("section");t.className="tile";t.dataset.k=m.k||"school";
