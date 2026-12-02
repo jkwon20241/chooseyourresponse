@@ -74,12 +74,6 @@ p{margin:0;text-wrap:pretty}
 .muted{color:var(--slate)}
 .tile.ink .lede,.tile.ink .muted{color:var(--on-ink)}
 .tile.blue .lede,.tile.blue .muted{color:var(--on-blue)}
-.tagpill{display:inline-flex;align-items:center;gap:10px;width:fit-content;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px 7px 12px;border-radius:99px;background:var(--paper);color:var(--ink)}
-.tagpill i{display:inline-block;width:18px;height:8px;border-radius:2px;background:var(--ink)}
-.tile.sand .tagpill{background:var(--card)}
-.tile.ink .tagpill{background:var(--raised);color:var(--paper)}
-.tile.ink .tagpill i,.tile.blue .tagpill i{background:var(--paper)}
-.tile.blue .tagpill{background:rgba(255,255,255,.14);color:var(--paper)}
 .label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .ico{display:inline-block;flex:none}
 .ico svg{width:100%;height:100%}
@@ -472,8 +466,6 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 .mgroup{padding-top:clamp(56px,6cqi,96px)}
 .tile.ink .lede,.tile.ink .muted,.tile.blue .lede,.tile.blue .muted,.flow p,.steptile p,.notdone p,.qtile p{color:var(--slate)}
 .tile.blue h1,.tile.blue h2,.tile.blue q,.voicegrid q,.qtile q,.flow .num{color:var(--blue)}
-.tagpill,.tile.sand .tagpill,.tile.ink .tagpill,.tile.blue .tagpill{background:transparent;color:var(--ink);padding:0}
-.tile.ink .tagpill i,.tile.blue .tagpill i{background:var(--ink)}
 .tile .btn.paper{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .tile .btn.paper:hover{background:#2B2B2B}
 .flow li{border-left:0;padding-left:0}
@@ -530,7 +522,6 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
       <div class="tile s12 hero">
         <div class="herogrid">
           <div class="heromain">
-            <span class="tagpill"><i></i>For the “I Love U Guys” Foundation</span>
             <h1 class="wordmark" aria-label="choose your response"><span>choose</span><span>your</span><span>response<b class="stop">.</b></span></h1>
             <p class="lede">This share-check rests on one premise: a post about a school shooting deserves a pause. Rather than amplify the shooter, we black out the name and face, then share a victim’s story in its place.</p>
             <div class="actions push">
@@ -548,7 +539,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 
       <section class="tile s12 ink" aria-labelledby="howH">
         <div class="split2">
-          <div class="l"><span class="tagpill"><i></i>How it works</span><h2 id="howH">Four steps before anything is shared.</h2></div>
+          <div class="l"><h2 id="howH">Four steps before anything is shared.</h2></div>
           <p class="lede">Every share we make decides who is remembered. For that reason, the check asks only four steps and roughly ten seconds of us.</p>
         </div>
         <ol class="flow">
@@ -563,7 +554,6 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
         <div class="voicegrid">
           <q>i love u guys.</q>
           <div class="copy">
-            <span class="tagpill"><i></i>A voice</span>
             <p class="lede">In 2006, sixteen-year-old Emily Keyes texted her parents from her classroom at Platte Canyon High School. Her three words later became the name of a foundation that now helps keep students safe.</p>
           </div>
         </div>
@@ -571,7 +561,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 
       <section class="tile s12" aria-labelledby="sayH">
         <div class="split2">
-          <div class="l"><span class="tagpill"><i></i>Remember their names</span><h2 id="sayH" class="sayh"><span class="bigcount saynum" data-victim-total>181</span> <span class="sayl">names to</span> <span class="sayl">remember instead.</span></h2></div>
+          <div class="l"><h2 id="sayH" class="sayh"><span class="bigcount saynum" data-victim-total>181</span> <span class="sayl">names to</span> <span class="sayl">remember instead.</span></h2></div>
           <p class="lede">These are students, teachers and staff killed at American schools and colleges since 1999. The list is not complete; many more lives were lost, and many more people were hurt. Here, we deliberately leave the shooters unnamed.</p>
         </div>
         <p class="namesflow" id="namesFlow" aria-label="Some of their names"></p>
@@ -580,7 +570,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 
       <section class="tile s12" aria-labelledby="fdnH">
         <div class="split2">
-          <div class="l"><span class="tagpill"><i></i>The Foundation, since 2006</span><h2 id="fdnH">Crisis isn’t a choice. Response is.</h2></div>
+          <div class="l"><h2 id="fdnH">Crisis isn’t a choice. Response is.</h2></div>
           <p class="lede">After Emily’s death, her parents founded the organization with a clear purpose: that every school, family and first responder would share one plan for a crisis, and for reuniting families afterward.</p>
         </div>
         <div class="figures">
@@ -669,7 +659,6 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
       </div>
       <div class="s5" style="display:grid;gap:var(--gap);align-content:start;min-width:0">
         <div class="tile blue qtile">
-          <span class="tagpill"><i></i>Instead, share</span>
           <q>i love u guys.</q>
           <p>In 2006, Emily Keyes, 16, texted her parents during the shooting at Platte Canyon High School. Her words became the name of a foundation that now helps keep students safe.</p>
           <div class="actions"><button class="btn paper full-m" type="button" id="openShare"><span class="ico" data-icon="plane"></span>Share her story instead</button></div>
@@ -781,7 +770,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
     <div class="bento">
       <div class="tile s12">
         <div class="split2">
-          <div class="l"><span class="tagpill"><i></i>In memory</span><h1>Remember their names.</h1></div>
+          <div class="l"><h1>Remember their names.</h1></div>
           <div class="l"><p class="lede">This page names <b data-victim-total>181</b> students, teachers and staff killed in <b data-school-total>21</b> shootings at American schools, colleges and universities. Tap any name to copy a post that remembers them.</p></div>
         </div>
       </div>
@@ -811,7 +800,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
         <span class="ico big" data-icon="plane-light"></span>
         <h1>You chose to remember.</h1>
         <p class="lede" id="doneLede">Emily’s story is on its way. You are one of 12,409 students who have taken the pledge.</p>
-        <div class="receipt" id="receipt" hidden><span class="tagpill"><i></i>What you made</span><ul id="receiptList"></ul></div>
+        <div class="receipt" id="receipt" hidden><ul id="receiptList"></ul></div>
       </div>
       <div class="s4" style="display:grid;gap:var(--gap);align-content:start;min-width:0">
         <a class="tile ink" href="https://www.coloradogives.org/donate/Iloveuguys" target="_blank" rel="noopener" style="text-decoration:none"><span class="label" style="color:var(--on-ink)">Next</span><h3>Give to the I Love U Guys Foundation →</h3></a>
