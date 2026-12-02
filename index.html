@@ -304,6 +304,23 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
 .tbtn .disc{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .tbtn .disc .ico{width:34px;height:34px}
 .tbtn small{display:block;color:var(--slate);font-weight:500;font-size:12px;margin-top:-6px}
+.cx{display:grid;gap:clamp(20px,2.4cqi,32px);margin-top:clamp(8px,2cqi,28px);max-width:46em}
+.cx-count{font-size:14px;font-weight:700;color:var(--stone);font-variant-numeric:tabular-nums}
+.cx-post{font-size:clamp(24px,2.7cqi,38px);font-weight:600;line-height:1.3;letter-spacing:-.008em;max-width:22em;text-wrap:pretty}
+.cx-post .bar{display:inline-block;width:3.6em;height:.8em;background:var(--ink);border-radius:2px;vertical-align:-.06em}
+.cx-post,.cx-note{animation:cxIn .45s ease both}
+@keyframes cxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cx [data-cx][aria-pressed="false"]{opacity:.32}
+.cx [data-cx]:disabled{cursor:default}
+.cx .btn[data-cx][aria-pressed="true"]{opacity:1;filter:none}
+.cx .btn[data-cx][aria-pressed="true"]::before{content:"✓";font-weight:700}
+.cx-note{font-size:clamp(17px,1.5cqi,20px);line-height:1.6;color:var(--ink);max-width:36em}
+.cx-note b{color:var(--blue)}
+#postAnyway{position:relative}
+#postAnyway::after{content:"";position:absolute;left:0;bottom:-7px;height:3px;width:calc(var(--p,0) * 100%);background:var(--ink);border-radius:2px}
+#postAnyway.holding{cursor:progress}
+.pc{color:var(--blue);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.cx-post,.cx-note{animation:none}}
 .pledge{display:flex;gap:12px;align-items:center;font-weight:700;cursor:pointer}
 .pledge input{width:22px;height:22px;accent-color:var(--ink)}
 .toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:99px;font-size:15px;font-weight:600;opacity:0;transition:.25s;z-index:40;pointer-events:none;max-width:calc(100% - 32px)}
@@ -550,6 +567,20 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
         </ol>
       </section>
 
+      <section class="tile s12" aria-labelledby="cxH" id="choose">
+        <div class="split2">
+          <div class="l"><h2 id="cxH">Three posts. Your response.</h2></div>
+          <p class="lede">Each post below is the kind that circulates after a school shooting. For each one, we decide what travels further.</p>
+        </div>
+        <div class="cx" id="cx">
+          <p class="cx-count" id="cxCount" aria-live="polite">Post 1 of 3</p>
+          <p class="cx-post" id="cxPost"></p>
+          <div class="actions" id="cxActions"><button class="btn line" type="button" data-cx="repost">Repost it as it is</button><button class="btn ink" type="button" data-cx="story">Share a victim’s story</button></div>
+          <p class="cx-note" id="cxNote" aria-live="polite" hidden></p>
+          <div class="actions" id="cxMore" hidden><button class="textlink" type="button" id="cxNext">Next post <span aria-hidden="true">→</span></button></div>
+        </div>
+      </section>
+
       <section class="tile s12 blue" aria-label="Emily’s words">
         <div class="voicegrid">
           <q>i love u guys.</q>
@@ -638,7 +669,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
         </form>
       </div>
       <div class="s5" style="display:grid;gap:var(--gap);align-content:start;min-width:0">
-        <div class="tile ink bigstat"><b>12,408</b><p class="lede">students have chosen to share a victim’s story instead.</p></div>
+        <div class="tile ink bigstat"><b id="pledgeStat">12,408</b><p class="lede">students have chosen to share a victim’s story instead.</p></div>
       </div>
     </div>
   </section>
@@ -662,7 +693,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
           <q>i love u guys.</q>
           <p>In 2006, Emily Keyes, 16, texted her parents during the shooting at Platte Canyon High School. Her words became the name of a foundation that now helps keep students safe.</p>
           <div class="actions"><button class="btn paper full-m" type="button" id="openShare"><span class="ico" data-icon="plane"></span>Share her story instead</button></div>
-          <button class="textlink" type="button" id="postAnyway" style="align-self:flex-start;color:var(--slate)">Post the original anyway</button>
+          <button class="textlink" type="button" id="postAnyway" style="align-self:flex-start;color:var(--slate)" aria-describedby="holdHint">Hold to post the original anyway</button><span id="holdHint" hidden>Press and hold for two seconds to post the original. Releasing early keeps it unshared.</span>
         </div>
       </div>
     </div>
@@ -1223,7 +1254,6 @@ document.getElementById("checkForm").addEventListener("submit",async e=>{
   parse(v); go("result");
 });
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-document.getElementById("postAnyway").addEventListener("click",()=>{toast("Paused. Your original post was not shared.");go("check");});
 
 /* ---------- share sheet ---------- */
 const layer=document.getElementById("shareLayer");
@@ -1448,7 +1478,12 @@ document.getElementById("dlPdf").addEventListener("click",async()=>{
 /* ---------- done ---------- */
 function renderDone(){
   const l=document.getElementById("doneLede");
-  l.textContent=(state.shared&&state.shared!=="Share"?`Emily’s story is on its way to ${state.shared}. `:"Emily’s story is on its way. ")+(state.pledged?"You are one of 12,409 students who have taken the pledge.":"Thank you for pausing before sharing.");
+  const base=12408,n=base+(state.pledged?1:0);
+  l.textContent=state.shared&&state.shared!=="Share"?`Emily’s story is on its way to ${state.shared}. `:"Emily’s story is on its way. ";
+  if(state.pledged){l.append("You are one of ");const b=document.createElement("b");b.className="pc";b.textContent=fmt(base);l.append(b," students who have taken the pledge.");
+    if(REDUCE)b.textContent=fmt(n);else setTimeout(()=>{b.textContent=fmt(n);b.animate([{transform:"translateY(.4em)",opacity:0},{transform:"none",opacity:1}],{duration:420,easing:"ease-out"});},650);}
+  else l.append("Thank you for pausing before sharing.");
+  const ps=document.getElementById("pledgeStat");if(ps)ps.textContent=fmt(n);
   const r=document.getElementById("receipt"),ul=document.getElementById("receiptList");ul.textContent="";
   state.made.forEach(m=>{const li=document.createElement("li");li.textContent=m;ul.appendChild(li);});r.hidden=!state.made.length;
 }
@@ -1459,6 +1494,58 @@ const start=()=>show(location.hash.slice(1)||"home");
 if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load(font(40,500)),document.fonts.load(font(16,400)),document.fonts.load(font(11,600))]).then(start,start);setTimeout(()=>{},0);}
 start();
 window.addEventListener("resize",()=>{if(!document.querySelector('[data-screen="print"]').hidden)drawPrint();});
+/* choose a response: three posts */
+(function(){
+  const box=document.getElementById("cx");if(!box)return;
+  const BAR='<span class="bar" role="img" aria-label="name blacked out"></span>';
+  const POSTS=[
+    {post:`BREAKING: ${BAR} has been identified as the gunman at Platte Canyon High School. His photo is spreading online.`,good:"story",
+     repost:"Reposting carries the attacker’s name and face further, which is the very notoriety such attacks seek. Researchers have argued that this attention may encourage imitation (Lankford and Madfis, 2018).",
+     story:"Rather than the attacker, we kept attention on <b>Emily Keyes, 16</b>, and on the classmates who survived that day."},
+    {post:`Leaked: the attacker’s full manifesto. Read it before it is taken down.`,good:"story",
+     repost:"Circulating a manifesto completes the message its author intended to send. For this reason, the No Notoriety campaign asks media not to publish such material.",
+     story:"Declining to circulate the manifesto denies it the audience it was written for. Instead, <b>a victim’s story</b> reached that audience."},
+    {post:`Students at Platte Canyon share memories of the classmate they lost, and of the words she sent home: “i love u guys.”`,good:"either",
+     repost:"This post already centers the person who was lost, so sharing it as it is honors her as well. <b>Not every post needs changing</b>; the check is about noticing the difference.",
+     story:"This post already centers the person who was lost; both responses honor her. <b>Not every post needs changing</b>; the check is about noticing the difference."}
+  ];
+  const cnt=document.getElementById("cxCount"),post=document.getElementById("cxPost"),note=document.getElementById("cxNote"),more=document.getElementById("cxMore"),next=document.getElementById("cxNext"),acts=document.getElementById("cxActions");
+  const btns=[...acts.querySelectorAll("[data-cx]")];
+  let i=0,score=0;
+  const replay=el=>{el.style.animation="none";void el.offsetWidth;el.style.animation="";};
+  function render(){
+    if(i>=POSTS.length){cnt.textContent="All three posts";post.textContent=`We centered the victims in ${score} of ${POSTS.length} posts.`;replay(post);
+      note.textContent="Every share decides who is remembered. The share-check applies the same pause to any post or link.";note.hidden=false;replay(note);
+      acts.hidden=true;more.hidden=false;next.innerHTML='Start again <span aria-hidden="true">↺</span>';
+      if(!document.getElementById("cxGo")){const a=document.createElement("a");a.className="btn ink";a.href="#check";a.id="cxGo";a.innerHTML='Try the share-check <span aria-hidden="true">→</span>';more.prepend(a);}
+      return;}
+    const P=POSTS[i];cnt.textContent=`Post ${i+1} of ${POSTS.length}`;post.innerHTML=P.post;replay(post);
+    note.hidden=true;more.hidden=true;acts.hidden=false;
+    btns.forEach(b=>{b.disabled=false;b.removeAttribute("aria-pressed");});
+  }
+  btns.forEach(b=>b.addEventListener("click",()=>{const P=POSTS[i],k=b.dataset.cx;
+    if(P.good==="either"||P.good===k)score++;
+    btns.forEach(x=>{x.disabled=true;x.setAttribute("aria-pressed",x===b?"true":"false");});
+    note.innerHTML=P[k];note.hidden=false;replay(note);
+    next.innerHTML=i<POSTS.length-1?'Next post <span aria-hidden="true">→</span>':'See the result <span aria-hidden="true">→</span>';more.hidden=false;next.focus({preventScroll:true});}));
+  next.addEventListener("click",()=>{if(i>=POSTS.length){i=0;score=0;const g=document.getElementById("cxGo");if(g)g.remove();next.innerHTML='Next post <span aria-hidden="true">→</span>';}else i++;render();});
+  render();
+})();
+/* hold to post the original: a deliberate pause */
+(function(){
+  const b=document.getElementById("postAnyway");if(!b)return;
+  const label=b.textContent,DUR=2000;let raf=0,t0=0,timer=0;
+  const reset=()=>{cancelAnimationFrame(raf);clearTimeout(timer);t0=0;b.style.setProperty("--p",0);b.textContent=label;b.classList.remove("holding");};
+  const tick=now=>{if(!t0)return;b.style.setProperty("--p",Math.min(1,(performance.now()-t0)/DUR));raf=requestAnimationFrame(tick);};
+  const finish=()=>{reset();toast("The original was posted, along with the shooter’s name and photograph.");go("check");};
+  const start=e=>{if(t0)return;e.preventDefault();t0=performance.now();b.classList.add("holding");b.textContent="Keep holding to post the original";raf=requestAnimationFrame(tick);timer=setTimeout(finish,DUR);};
+  const cancel=()=>{if(!t0)return;reset();toast("Paused. The original post was not shared.");};
+  b.addEventListener("pointerdown",start);["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,cancel));
+  b.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat)start(e);});
+  b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")cancel();});
+  b.addEventListener("click",e=>e.preventDefault());
+  b.addEventListener("contextmenu",e=>e.preventDefault());
+})();
 /* four steps: shrink each column to its longest line so step 04 ends flush with the right edge */
 (function fitFlow(){
   const fl=document.querySelector(".flow");if(!fl)return;
