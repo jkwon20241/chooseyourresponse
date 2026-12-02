@@ -399,6 +399,14 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
 }
 
 
+[hidden]{display:none!important}
+/* phone steps list: lines, not boxes */
+.tile.m-only .rail{gap:0}
+.tile.m-only .rail li{background:transparent;box-shadow:none;border-radius:0;border-top:1px solid var(--paper-2);padding:14px 2px}
+.tile.m-only .rail li:last-child{border-bottom:1px solid var(--paper-2)}
+.tile.m-only .rail li.now b{font-weight:800}
+.tile.m-only .rail li.done b{color:var(--slate);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--stone)}
+.tile.m-only .rail li.done .tick{background:var(--blue);border-color:var(--blue)}
 /* ---------- rag: balanced headings and short blocks, no stranded words ---------- */
 p,li,small,label,.muted,.srcnote{text-wrap:pretty;hyphens:manual}
 h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
@@ -689,7 +697,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
           <q>i love u guys.</q>
           <p>Emily Keyes, 16, texted her parents during the shooting at Platte Canyon High School in 2006. Her words became a foundation that keeps students safe.</p>
           <div class="actions"><button class="btn paper full-m" type="button" id="openShare"><span class="ico" data-icon="plane"></span>Share her story instead</button></div>
-          <button class="textlink" type="button" id="postAnyway" style="align-self:flex-start;color:var(--on-blue)">Post the original anyway</button>
+          <button class="textlink" type="button" id="postAnyway" style="align-self:flex-start;color:var(--slate)">Post the original anyway</button>
         </div>
         <div class="tile m-only"><p class="railhead" style="margin:0">Your steps</p><ol class="rail" data-rail></ol></div>
       </div>
@@ -1201,7 +1209,7 @@ const revealIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.
 function prepReveal(sec){
   if(REDUCE||!revealIO)return;
   const fold=scroller.getBoundingClientRect().bottom;
-  sec.querySelectorAll(".bento > *, .memorial > *, .notdone, .mtools, .mempty, .srcnote").forEach(el=>{
+  sec.querySelectorAll(".bento > *").forEach(el=>{
     if(el.classList.contains("mtools"))return;
     el.classList.add("rvable");
     if(el.getBoundingClientRect().top>fold-40){el.classList.add("rv");revealIO.observe(el);}else el.classList.remove("rv");
@@ -1244,7 +1252,8 @@ function focusName(n){
   mq.value="";mf="all";document.querySelectorAll("[data-mf]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.mf==="all")));filterMemorial();
   const b=[...document.querySelectorAll("#memorial .names button")].find(x=>x.dataset.name===n);if(!b)return;
   const t=b.closest("section.tile");if(t)t.classList.remove("rv");
-  b.scrollIntoView({block:"center",behavior:REDUCE?"instant":"smooth"});
+  const top=b.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop-scroller.clientHeight/2+b.offsetHeight/2;
+  scroller.scrollTo({top:Math.max(0,top),behavior:REDUCE?"instant":"smooth"});
   b.classList.remove("flash");void b.offsetWidth;b.classList.add("flash");b.focus({preventScroll:true});
 }
 function go(name){ if(location.hash.slice(1)===name) show(name); else location.hash=name; }
