@@ -500,12 +500,137 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 .field textarea,.caption,.radio,.post{background:var(--card)}
 .post{box-shadow:inset 0 0 0 2px var(--paper-2)}
 @container app (max-width:900px){.page{padding:16px 24px 40px}.bento{column-gap:0}.tile,.tile.ink,.tile.blue,.tile.sand{padding:40px 0;gap:24px}.bento > .tile:first-child{padding-top:8px}.memorial{gap:48px}}
+
+/* ===================== v5: atypical, moving, human ===================== */
+.page{--pad:calc((100cqi - min(100cqi,1200px)) / 2 + clamp(32px,6cqi,96px))}
+@container app (max-width:900px){.page{--pad:24px}}
+
+/* redaction you can see happen: name found -> struck out -> blacked out */
+.rd{position:relative;display:inline-block;white-space:nowrap;border-radius:3px;padding:0 .06em;transition:background-color .3s}
+.rd-g{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;font-weight:600;letter-spacing:0}
+.st-raw .rd{background:rgba(69,106,186,.2)}
+.rd::before{content:"";position:absolute;left:-.08em;right:-.08em;top:52%;height:.12em;margin-top:-.06em;background:var(--ink);border-radius:1px;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.2,1);z-index:1}
+.rd::after{content:"";position:absolute;left:-.06em;right:-.06em;top:.08em;bottom:.02em;background:var(--ink);border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.6,0,.2,1);z-index:2}
+.st-strike .rd::before,.st-bar .rd::before{transform:scaleX(1)}
+.st-bar .rd::after{transform:scaleX(1)}
+.st-raw .rd::after,.st-raw .rd::before{transition-duration:.2s}
+.rd-tag{position:absolute;left:0;bottom:calc(100% + .3em);font-family:var(--font);font-size:max(12px,.4em);font-weight:700;letter-spacing:0;line-height:1;color:var(--blue);white-space:nowrap;z-index:3}
+.st-bar .rd-tag{color:var(--ink)}
+.demo p.txt{padding-top:1.1em}
+.demo .ph{position:relative;overflow:hidden;transition:background .4s,color .4s}
+.demo .ph-a,.demo .ph-b{display:flex;align-items:center;gap:10px}
+.demo .ph-a{display:none}
+.demo.st-raw .ph,.demo.st-strike .ph{background:repeating-linear-gradient(135deg,var(--paper-2) 0 12px,#DAD4C8 12px 24px);color:var(--slate)}
+.demo.st-raw .ph-a,.demo.st-strike .ph-a{display:flex}.demo.st-raw .ph-b,.demo.st-strike .ph-b{display:none}
+.demo.st-strike .ph::after{content:"";position:absolute;left:-4%;right:-4%;top:50%;height:3px;background:var(--ink);transform:rotate(-8deg)}
+
+/* intro: the same redaction, once per visit */
+.intro{position:absolute;inset:0;z-index:60;background:var(--paper);display:grid;align-content:center;padding:clamp(24px,8vw,140px);transition:transform .8s cubic-bezier(.7,0,.2,1);cursor:pointer}
+.intro.out{transform:translateY(-100%)}
+.intro-in{display:grid;gap:clamp(24px,3vw,44px);font-size:clamp(34px,5.6vw,92px)}
+.intro-line{font-weight:700;letter-spacing:-.012em;line-height:1.1;max-width:13em}
+.intro-after{font-size:clamp(17px,1.6vw,24px);font-weight:500;line-height:1.5;color:var(--slate);max-width:26em;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.intro.st-bar .intro-after{opacity:1;transform:none}
+.intro-skip{position:absolute;right:clamp(20px,4vw,48px);bottom:clamp(20px,4vw,40px);font-size:14px;font-weight:600;color:var(--stone)}
+
+/* hero: the wordmark breaks the margins and drifts apart as we scroll */
+.wordmark.wm2{font-size:clamp(64px,12.6cqi,190px);line-height:.9;letter-spacing:-.015em;margin:0 0 clamp(40px,5cqi,80px)}
+.wm2 span{display:block;will-change:transform}
+.wm2 .w1{margin-left:calc(var(--pad) * -.55);transform:translateX(calc(var(--p,0) * -9cqi))}
+.wm2 .w2{margin-left:26%;transform:translateX(calc(var(--p,0) * 6cqi))}
+.wm2 .w3{text-align:right;margin-right:calc(var(--pad) * -1 + .14em);transform:translateX(calc(var(--p,0) * 12cqi))}
+.wm2 .stop{display:inline}
+.hero .herogrid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+@container main (min-width:1001px){.hero .demo{margin-top:clamp(40px,7cqi,120px);margin-right:calc(var(--pad) * -.4)}}
+@container main (max-width:1000px){.hero .herogrid{grid-template-columns:minmax(0,1fr)}}
+@container main (max-width:620px){.wordmark.wm2{font-size:16.5cqi}.wm2 .w2{margin-left:18%}}
+
+/* four steps arrive one after another, then settle aligned */
+.flow[data-sp] li{--q:clamp(0,(var(--p,1) * 2.4 - var(--k,0)) * 2.5,1);opacity:var(--q);transform:translateY(calc((1 - var(--q)) * 56px))}
+
+/* Emily's words: oversized, revealed word by word */
+.voice .voicegrid{grid-template-columns:minmax(0,1fr);gap:clamp(28px,3cqi,48px)}
+.voice .voicegrid q{font-size:clamp(72px,13.5cqi,210px);line-height:.92;letter-spacing:-.015em;margin-right:calc(var(--pad) * -1)}
+.voice .voiceq .qmark{font-size:clamp(140px,20cqi,320px);transform:translateY(calc((1 - var(--p,1)) * 40px)) scale(calc(.7 + var(--p,1) * .3));transform-origin:left bottom}
+.voice .copy{margin-left:auto;width:min(100%,30em)}
+@container main (min-width:1001px){.voice .copy{margin-right:calc(var(--pad) * -.35)}}
+[data-words] .wd{--q:clamp(0,(var(--p,1) * 1.7 - var(--k,0)) * 4,1);opacity:calc(.14 + var(--q) * .86);transition:opacity .15s linear}
+
+/* people: a pinned row that moves sideways while we scroll down */
+.tile.people{padding-block:0}
+.pin{position:relative;margin-inline:calc(50% - 50cqi)}
+.pin-stick{display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,4.4cqi,64px);padding:clamp(56px,6.5cqi,104px) var(--pad);overflow:hidden}
+.pin.pinned .pin-stick{position:sticky;top:0;height:var(--sh,100vh);padding-block:clamp(28px,3.4cqi,56px)}
+.ptrack{list-style:none;margin:0;padding:0;display:flex;gap:clamp(56px,7cqi,128px);align-items:flex-start;will-change:transform}
+.pin.pinned .ptrack{transform:translateX(calc(var(--p,0) * var(--travel,0px) * -1))}
+.ptrack li{flex:none}
+.ptrack li:nth-child(even){margin-top:clamp(36px,5cqi,88px)}
+.pp{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:12px;border-radius:6px}
+.pp .age{font-size:clamp(40px,4.4cqi,64px);font-weight:700;letter-spacing:-.01em;line-height:.95;color:var(--blue);font-variant-numeric:tabular-nums}
+.pp .nm2{font-size:clamp(34px,4.4cqi,68px);font-weight:700;letter-spacing:-.012em;line-height:1.02;white-space:nowrap}
+.pp .meta{font-size:15px;line-height:1.5;color:var(--slate);max-width:19em}
+.pp:hover .nm2{color:var(--blue)}
+.pp:focus-visible{outline:3px solid var(--blue);outline-offset:6px}
+.pp-more .nm2{color:var(--stone)}
+.pin-foot{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+.pin-bar{flex:1 1 160px;max-width:320px;height:3px;background:var(--paper-2);border-radius:2px;overflow:hidden}
+.pin-bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,0))}
+.pin:not(.pinned) .ptrack{overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding:4px var(--pad) 12px;scroll-padding-inline:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+.pin:not(.pinned) .ptrack::-webkit-scrollbar{display:none}
+.pin:not(.pinned) .ptrack li{scroll-snap-align:start}
+@container main (max-width:620px){.pp .nm2{font-size:34px;white-space:normal;max-width:8em}.ptrack li:nth-child(even){margin-top:0}.ptrack{gap:44px}}
+
+/* figures step down instead of sitting in one row */
+@container main (min-width:1001px){.figures{align-items:start}.figures > div:nth-child(2){margin-top:clamp(40px,6cqi,96px)}.figures > div:nth-child(3){margin-top:clamp(80px,12cqi,192px)}}
+
+/* a strip of type that slides with the scroll, edge to edge */
+.tile.strip{padding-block:clamp(24px,4cqi,56px);gap:0}
+.strip-row{margin:0 calc(50% - 50cqi);white-space:nowrap;font-size:clamp(56px,9.5cqi,150px);font-weight:700;letter-spacing:-.015em;line-height:1.05;display:flex;gap:.6em;will-change:transform}
+.strip-row.r1{color:var(--paper-2);-webkit-text-stroke:0;transform:translateX(calc(var(--p,.5) * -42cqi))}
+.strip-row.r2{color:var(--blue);transform:translateX(calc(-60cqi + var(--p,.5) * 42cqi))}
+.strip-row.r1{color:#D8D2C6}
+
+/* closing call: the words fill in and a paper plane crosses the page */
+.endcta{padding-block:clamp(120px,15cqi,240px)!important}
+.endcta .flight{position:absolute;top:0;left:calc(50% - 50cqi);width:100cqi;height:100%;overflow:visible;pointer-events:none}
+.endcta .flyer{position:absolute;left:0;top:0;width:60px;height:60px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:0}
+.endcta .cta{position:relative;z-index:1}
+.endcta h2{font-size:clamp(40px,5.4cqi,80px)}
+
+/* result: before and after the check */
+.ba{display:flex;flex-wrap:wrap;gap:8px}
+.ba .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.post-text .tok.red{position:relative;background-color:rgba(69,106,186,.18);background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-position:left center;background-size:100% 100%;transition:background-size .5s cubic-bezier(.6,0,.2,1)}
+.post-text .tok.red:hover{background-image:linear-gradient(var(--slate),var(--slate))}
+.post-text .tok.red::before{content:attr(data-scr);position:absolute;left:1px;top:0;color:var(--ink);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.84em;line-height:1.72;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s .5s}
+.post-text .tok.red::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:.12em;margin-top:-.06em;background:var(--ink);transform:scaleX(1);transform-origin:left;opacity:0;transition:transform .4s cubic-bezier(.6,0,.2,1),opacity .1s .55s}
+.post.is-before .post-text .tok.red{background-size:0% 100%}
+.post.is-before .post-text .tok.red::before,.post.is-before .post-text .tok.red::after{opacity:1;transition-delay:0s}
+.post.is-before:not(.is-struck) .post-text .tok.red::after{transform:scaleX(0)}
+.media .m-a,.media .m-b{display:flex;align-items:center;gap:10px}
+.media .m-a{display:none}
+.media{position:relative;overflow:hidden;transition:background .4s,color .4s}
+.post.is-before .media{background:repeating-linear-gradient(135deg,var(--paper-2) 0 14px,#DAD4C8 14px 28px);color:var(--slate)}
+.post.is-before .media .m-a{display:flex}.post.is-before .media .m-b{display:none}
+.post.is-before.is-struck .media::after{content:"";position:absolute;left:-4%;right:-4%;top:50%;height:3px;background:var(--ink);transform:rotate(-6deg)}
+
+/* the exercise's redaction draws in too */
+.cx-post .bar{background-color:rgba(69,106,186,.2);background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-position:left center;animation:barIn 1s .35s cubic-bezier(.6,0,.2,1) both}
+@keyframes barIn{from{background-size:0 100%}to{background-size:100% 100%}}
+@media (prefers-reduced-motion:reduce){.cx-post .bar{animation:none;background-size:100% 100%}}
 </style>
 </head>
 <body>
 
 <div class="viewport">
  <div class="device" id="device">
+  <div class="intro rdscope st-raw" id="intro" aria-hidden="true" hidden>
+    <div class="intro-in">
+      <p class="intro-line">Police identify <span class="rd" data-shape="4 3"><span class="rd-g">Xxxx Xxx</span><span class="rd-tag">name found</span></span> as the gunman.</p>
+      <p class="intro-after">Before anything is shared, we can choose who is remembered.</p>
+    </div>
+    <span class="intro-skip">Tap to skip</span>
+  </div>
   <div class="shell">
 
   <aside class="side" aria-label="Site">
@@ -539,19 +664,19 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   <section data-screen="home">
     <div class="bento home">
       <div class="tile s12 hero">
+        <h1 class="wordmark wm2" aria-label="choose your response" data-sp="exit"><span class="w1">choose</span><span class="w2">your</span><span class="w3">response<b class="stop">.</b></span></h1>
         <div class="herogrid">
           <div class="heromain">
-            <h1 class="wordmark" aria-label="choose your response"><span>choose</span><span>your</span><span>response<b class="stop">.</b></span></h1>
             <p class="lede">This share-check rests on one premise: a post about a school shooting deserves a pause. Rather than amplify the shooter, we black out the name and face, then share a victim’s story in its place.</p>
-            <div class="actions push">
+            <div class="actions">
               <a class="btn ink" href="#check"><span class="ico" data-icon="plane-light"></span>Start the share-check</a>
               <a class="btn line" href="https://iloveuguys.org/" target="_blank" rel="noopener">Visit iloveuguys.org</a>
             </div>
           </div>
-          <div class="demo" aria-label="Example: a headline with the shooter’s name blacked out">
-            <div class="top"><span class="live"><i></i>Checking a post</span><span class="ico" data-icon="news"></span></div>
-            <p class="txt">Police identify <span class="redact">John Doe</span> as the gunman at Platte Canyon High School.</p>
-            <div class="ph push"><span class="ico" data-icon="photo-dark"></span>Photo hidden</div>
+          <div class="demo rdscope st-bar" data-rd="loop" role="img" aria-label="Example: a headline in which the shooter’s name is struck out, then blacked out">
+            <div class="top" aria-hidden="true"><span class="live"><i></i>Checking a post</span><span class="ico" data-icon="news"></span></div>
+            <p class="txt" aria-hidden="true">Police identify <span class="rd" data-shape="4 3"><span class="rd-g">Xxxx Xxx</span><span class="rd-tag">blacked out</span></span> as the gunman at Platte Canyon High School.</p>
+            <div class="ph" aria-hidden="true"><span class="ph-a"><span class="ico" data-icon="photo-dark"></span>Photo of the gunman</span><span class="ph-b"><span class="ico" data-icon="photo-dark"></span>Photo hidden</span></div>
           </div>
         </div>
       </div>
@@ -561,11 +686,11 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
           <div class="l"><h2 id="howH">Four steps before anything is shared.</h2></div>
           <p class="lede">Every share we make decides who is remembered. For that reason, the check asks only four steps and roughly ten seconds of us.</p>
         </div>
-        <ol class="flow">
-          <li><a class="step" href="#check"><span class="num">01</span><h3>Pause</h3><p>Paste the post or link you intended to share.</p><span class="go">Try the check <span aria-hidden="true">→</span></span></a></li>
-          <li><a class="step" href="#result"><span class="num">02</span><h3>Black out</h3><p>The shooter’s name, photograph and manifesto are hidden from view.</p><span class="go">View an example <span aria-hidden="true">→</span></span></a></li>
-          <li><a class="step" href="#result" data-open-share><span class="num">03</span><h3>Share a story</h3><p>Send a victim’s story to your own story or to friends instead.</p><span class="go">Share Emily’s story <span aria-hidden="true">→</span></span></a></li>
-          <li><a class="step" href="#export"><span class="num">04</span><h3>Export or print</h3><p>Save an image to post, or print flyers for your campus.</p><span class="go">Create an image <span aria-hidden="true">→</span></span></a></li>
+        <ol class="flow" data-sp="enter">
+          <li style="--k:0"><a class="step" href="#check"><span class="num">01</span><h3>Pause</h3><p>Paste the post or link you intended to share.</p><span class="go">Try the check <span aria-hidden="true">→</span></span></a></li>
+          <li style="--k:0.25"><a class="step" href="#result"><span class="num">02</span><h3>Black out</h3><p>The shooter’s name, photograph and manifesto are hidden from view.</p><span class="go">View an example <span aria-hidden="true">→</span></span></a></li>
+          <li style="--k:0.5"><a class="step" href="#result" data-open-share><span class="num">03</span><h3>Share a story</h3><p>Send a victim’s story to your own story or to friends instead.</p><span class="go">Share Emily’s story <span aria-hidden="true">→</span></span></a></li>
+          <li style="--k:0.75"><a class="step" href="#export"><span class="num">04</span><h3>Export or print</h3><p>Save an image to post, or print flyers for your campus.</p><span class="go">Create an image <span aria-hidden="true">→</span></span></a></li>
         </ol>
       </section>
 
@@ -583,22 +708,26 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
         </div>
       </section>
 
-      <section class="tile s12 blue" aria-label="Emily’s words">
-        <div class="voicegrid">
-          <div class="voiceq"><span class="qmark" aria-hidden="true">“</span><q>i love u guys.</q></div>
+      <section class="tile s12 blue voice" aria-label="Emily’s words">
+        <div class="voicegrid" data-sp="enter">
+          <div class="voiceq"><span class="qmark" aria-hidden="true">“</span><q data-words>i love u guys.</q></div>
           <div class="copy">
             <p class="lede">In 2006, sixteen-year-old Emily Keyes texted her parents from her classroom at Platte Canyon High School. Her three words later became the name of a foundation that now helps keep students safe.</p>
           </div>
         </div>
       </section>
 
-      <section class="tile s12" aria-labelledby="sayH">
-        <div class="split2">
-          <div class="l"><h2 id="sayH" class="sayh"><span class="bigcount saynum" data-victim-total>181</span> <span class="sayl">names to</span> <span class="sayl">remember instead.</span></h2></div>
-          <p class="lede">These are students, teachers and staff killed at American schools and colleges since 1999. The list is not complete; many more lives were lost, and many more people were hurt. Here, we deliberately leave the shooters unnamed.</p>
+      <section class="tile s12 people" aria-labelledby="sayH">
+        <div class="pin" id="pin" data-sp="pin">
+          <div class="pin-stick">
+            <div class="split2">
+              <div class="l"><h2 id="sayH" class="sayh"><span class="bigcount saynum" data-victim-total>181</span> <span class="sayl">names to</span> <span class="sayl">remember instead.</span></h2></div>
+              <p class="lede">Each name belonged to a person: a classmate, a teacher, a coach, someone’s child. These are students, teachers and staff killed at American schools and colleges since 1999. The list is not complete; many more lives were lost, and many more people were hurt. Here, we deliberately leave the shooters unnamed.</p>
+            </div>
+            <ol class="ptrack" id="ptrack" aria-label="Some of their names"></ol>
+            <div class="pin-foot"><a class="btn ink" href="#remember">Read all their names <span aria-hidden="true">→</span></a><span class="pin-bar" aria-hidden="true"><i></i></span></div>
+          </div>
         </div>
-        <p class="namesflow" id="namesFlow" aria-label="Some of their names"></p>
-        <div class="actions"><a class="btn ink" href="#remember">Read all their names <span aria-hidden="true">→</span></a></div>
       </section>
 
       <section class="tile s12" aria-labelledby="fdnH">
@@ -634,9 +763,16 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
         <a class="textlink push" href="https://iloveuguys.org/The-Standard-Response-Protocol.html" target="_blank" rel="noopener" style="align-self:flex-start">How each action works <span aria-hidden="true">→</span></a>
       </section>
 
-      <div class="tile s12 ink">
-        <div class="cta">
-          <h2>Crisis isn’t a choice. What you share is.</h2>
+      <div class="tile s12 strip" aria-hidden="true" data-sp>
+        <p class="strip-row r1"><span>name the victims, not the shooter.</span><span>name the victims, not the shooter.</span><span>name the victims, not the shooter.</span></p>
+        <p class="strip-row r2"><span>choose your response.</span><span>choose your response.</span><span>choose your response.</span><span>choose your response.</span></p>
+      </div>
+
+      <div class="tile s12 ink endcta" data-sp>
+        <svg class="flight" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="flightClip"><rect id="flightRect" x="-100" y="-100" width="0" height="700"/></clipPath></defs><path id="flightPath" clip-path="url(#flightClip)" d="M-60 470 C 180 470, 260 300, 470 330 S 820 170, 1060 40" fill="none" stroke="#456ABA" stroke-width="2.5" stroke-dasharray="1 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+        <span class="flyer ico" data-icon="plane" aria-hidden="true"></span>
+        <div class="cta" data-sp="enter">
+          <h2 data-words>Crisis isn’t a choice. What you share is.</h2>
           <div class="right">
             <p class="lede">Researchers have argued that denying shooters notoriety may deter those who would imitate them (Lankford and Madfis, 2018). Rather than perpetuate that infamy, we can choose to share a victim’s story.</p>
             <a class="btn paper" href="#check">Before you share, check →</a>
@@ -683,10 +819,11 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
         <h1 id="resultTitle">The post is blacked out.</h1>
         <p class="lede" id="resultLede">This post names the shooter, and sharing it would grant them the attention they sought.</p>
         <div class="tally" id="tally"></div>
-        <article class="post" aria-label="Your post, blacked out">
+        <div class="ba" role="group" aria-label="Compare the post"><button class="chip" type="button" data-ba="before" aria-pressed="false">Before the check</button><button class="chip" type="button" data-ba="after" aria-pressed="true">After the check</button></div>
+        <article class="post" id="postBox" aria-label="Your post, blacked out">
           <div class="src"><span id="postSrc">your post</span><span class="ico" data-icon="news"></span></div>
           <p class="post-text" id="postText"></p>
-          <div class="media" id="postMedia" hidden><span class="ico" data-icon="photo-dark"></span>Photo hidden</div>
+          <div class="media" id="postMedia" hidden><span class="m-a"><span class="ico" data-icon="photo-dark"></span>Photo of the gunman</span><span class="m-b"><span class="ico" data-icon="photo-dark"></span>Photo hidden</span></div>
         </article>
         <p class="hint">If the check missed something, tap any word to black it out; tap it again to undo.</p>
       </div>
@@ -1016,7 +1153,7 @@ function renderPost(){
     if(w.space){box.appendChild(document.createTextNode(w.space));return;}
     if(w.lead) box.appendChild(document.createTextNode(w.lead));
     const s=document.createElement("span"); s.className="tok"+(w.red?" red":"")+(w.fixed?" fixed":"");
-    s.textContent=w.core;
+    s.textContent=w.core; if(w.red) s.dataset.scr=scrambleLike(w.core);
     if(w.fixed){s.setAttribute("aria-label","name hidden");}
     else{ s.tabIndex=0; s.setAttribute("role","button"); s.setAttribute("aria-pressed",String(w.red)); s.dataset.i=i;
       s.setAttribute("aria-label",w.red?"Hidden word. Press to show":"Word "+w.core+". Press to black out"); }
@@ -1085,20 +1222,24 @@ function renderMemorial(){
     gh.append(h,c);gh.dataset.k=k;box.appendChild(gh);
     group.forEach(m=>box.appendChild(memorialTile(m)));
   });
-  // home teaser: newest names first, across schools and colleges
-  const flow=document.getElementById("namesFlow");flow.textContent="";
-  const schoolOf={};MEMORIAL.forEach(m=>m.names.forEach(x=>{schoolOf[x[0]]=m;}));
-  const pick=["Emily Keyes"];[...MEMORIAL].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).forEach(m=>m.names.slice(0,2).forEach(x=>{if(x[0]!=="Emily Keyes")pick.push(x[0]);}));
-  const shown=pick.slice(0,12);
-  shown.forEach((n,i)=>{
-    // name and its comma stay together, so no line ever starts with a comma
-    const w=document.createElement("span");w.className="nmw";
-    const m=schoolOf[n];const sp=document.createElement("button");sp.type="button";sp.className="nm";sp.textContent=n;sp.dataset.tip=`${m.school}, ${yearOf(m)}`;
-    sp.setAttribute("aria-label",`${n}, ${m.school}, ${yearOf(m)}. Find on the Remember page`);
-    sp.addEventListener("click",()=>{pendingName=n;go("remember");});w.appendChild(sp);
-    if(i<shown.length-1){const d=document.createElement("i");d.textContent=",";d.setAttribute("aria-hidden","true");w.appendChild(d);}
-    flow.append(w," ");});
-  const more=document.createElement("i");more.className="more";more.textContent=`and ${total-shown.length} more on this list`;flow.append(more);
+  // home: a row of people, with their ages and schools
+  const track=document.getElementById("ptrack");track.textContent="";
+  const recOf={};MEMORIAL.forEach(m=>m.names.forEach(x=>{recOf[x[0]]={m,age:x[1],role:x[2]};}));
+  const PEOPLE=["Emily Keyes","Mason Schermerhorn","Cristina Irimie","Evelyn Dieckhaus","Mike Hill","Irma Garcia","Tate Myre","Aaron Feis","Ella Cook","Daniel Barden","Liviu Librescu","Dave Sanders","Rachel Scott"];
+  let shownN=0;
+  PEOPLE.forEach(n=>{const r=recOf[n];if(!r)return;shownN++;
+    const li=document.createElement("li");const b=document.createElement("button");b.type="button";b.className="pp";
+    const a=document.createElement("span");a.className="age";a.textContent=r.age!=null?r.age:"";
+    const nm=document.createElement("span");nm.className="nm2";nm.textContent=n;
+    const mt=document.createElement("span");mt.className="meta";mt.textContent=`${r.role?r.role.charAt(0).toUpperCase()+r.role.slice(1)+", ":""}${r.m.school}, ${yearOf(r.m)}`;
+    b.append(a,nm,mt);b.setAttribute("aria-label",`${n}${r.age!=null?", "+r.age:""}, ${r.m.school}, ${yearOf(r.m)}. Find on the Remember page`);
+    b.addEventListener("click",()=>{pendingName=n;go("remember");});li.appendChild(b);track.appendChild(li);});
+  const last=document.createElement("li");last.className="pp-more";
+  const lb=document.createElement("a");lb.href="#remember";lb.className="pp";
+  const la=document.createElement("span");la.className="age";la.textContent=total-shownN;
+  const ln=document.createElement("span");ln.className="nm2";ln.textContent="more names";
+  const lm=document.createElement("span");lm.className="meta";lm.textContent="Read every name on the Remember page";
+  lb.append(la,ln,lm);last.appendChild(lb);track.appendChild(last);
 }
 function memorialTile(m){
   const t=document.createElement("section");t.className="tile";t.dataset.k=m.k||"school";
@@ -1145,6 +1286,7 @@ function show(name){
   if(name==="done") renderDone();
   rag(document.getElementById("device"));
   prepReveal(sec); prepCountup(sec); onScroll();
+  if(window.__v5)window.__v5.enter(name,sec);
   if(name==="remember"&&pendingName){const n=pendingName;pendingName=null;requestAnimationFrame(()=>focusName(n));}
   if(pendingShare&&name==="result"){pendingShare=false;setTimeout(()=>document.getElementById("openShare").click(),250);}
 }
@@ -1547,6 +1689,108 @@ window.addEventListener("resize",()=>{if(!document.querySelector('[data-screen="
   b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")cancel();});
   b.addEventListener("click",e=>e.preventDefault());
   b.addEventListener("contextmenu",e=>e.preventDefault());
+})();
+
+/* ---------- v5: redaction before/after, scroll-driven motion, pinned and swiped scrolling ---------- */
+function scrambleLike(w){const U="BCDFGHJKLMNPRSTVWXZ",L="abcdeghkmnoprstuvwxz";let o="";for(const ch of w){o+=/[A-Z]/.test(ch)?U[Math.random()*U.length|0]:/[a-z]/.test(ch)?L[Math.random()*L.length|0]:ch;}return o;}
+(function(){
+  const R=REDUCE;
+  const shapeTxt=sh=>sh.split(" ").map(n=>"X"+"x".repeat(Math.max(0,+n-1))).join(" ");
+  /* one redaction cycle: name found (scrambling) -> struck out -> blacked out */
+  function rdRun(scope,{loop,hold,onDone}){
+    const rds=[...scope.querySelectorAll(".rd")];let t=0,iv=0,alive=true;
+    const scr=()=>rds.forEach(r=>{r.querySelector(".rd-g").textContent=scrambleLike(shapeTxt(r.dataset.shape));});
+    const set=(st,label)=>{scope.classList.remove("st-raw","st-strike","st-bar");scope.classList.add("st-"+st);rds.forEach(r=>{const g=r.querySelector(".rd-tag");if(g)g.textContent=label;});};
+    if(R){scr();set("bar","blacked out");onDone&&onDone();return{stop(){}};}
+    const step=()=>{if(!alive)return;set("raw","name found");scr();clearInterval(iv);iv=setInterval(scr,80);
+      t=setTimeout(()=>{clearInterval(iv);set("strike","struck out");
+        t=setTimeout(()=>{set("bar","blacked out");
+          t=setTimeout(()=>{if(loop)step();else onDone&&onDone();},hold);},700);},1300);};
+    step();
+    return{stop(){alive=false;clearTimeout(t);clearInterval(iv);}};
+  }
+  /* hero demo loops while the home screen is open */
+  const demo=document.querySelector('.demo[data-rd="loop"]');let demoRun=null;
+  /* intro: once per visit */
+  const intro=document.getElementById("intro");
+  let seen=false;try{seen=sessionStorage.getItem("cyr-intro")==="1";}catch(e){}
+  if(intro&&!seen&&!R){
+    intro.hidden=false;let done=false,run;
+    const finish=()=>{if(done)return;done=true;run&&run.stop();try{sessionStorage.setItem("cyr-intro","1");}catch(e){}
+      intro.classList.add("out");setTimeout(()=>{intro.remove();},850);};
+    run=rdRun(intro,{loop:false,hold:1100,onDone:finish});
+    intro.addEventListener("pointerdown",finish);
+    window.addEventListener("keydown",finish,{once:true});
+  } else if(intro){intro.remove();}
+
+  /* words that fade in with scroll */
+  document.querySelectorAll("[data-words]").forEach(el=>{
+    const words=el.textContent.trim().split(/\s+/);el.textContent="";
+    words.forEach((w,i)=>{const sp=document.createElement("span");sp.className="wd";sp.style.setProperty("--k",(i/words.length).toFixed(3));sp.textContent=w;el.append(sp,i<words.length-1?" ":"");});
+  });
+
+  /* scroll engine: each [data-sp] gets --p from 0 to 1 */
+  let SP=[];const pin=document.getElementById("pin"),track=document.getElementById("ptrack");
+  const plane=document.querySelector(".endcta .flyer"),fpath=document.getElementById("flightPath"),frect=document.getElementById("flightRect"),fsvg=document.querySelector(".endcta .flight");
+  let flen=0;try{flen=fpath.getTotalLength();}catch(e){}
+  function fly(p){
+    if(!plane||!flen)return;const tile=plane.parentElement;const tr=tile.getBoundingClientRect(),sr=fsvg.getBoundingClientRect();
+    const sx=sr.width/1000,sy=sr.height/500,L=Math.max(.001,Math.min(flen-.5,p*flen));
+    const a=fpath.getPointAtLength(L),b=fpath.getPointAtLength(Math.min(flen,L+.6));
+    const x=sr.left-tr.left+a.x*sx,y=sr.top-tr.top+a.y*sy;const ang=Math.atan2((b.y-a.y)*sy,(b.x-a.x)*sx)*180/Math.PI;
+    plane.style.transform=`translate(${(x-30).toFixed(1)}px,${(y-30).toFixed(1)}px) rotate(${(ang+46).toFixed(1)}deg)`;
+    plane.style.opacity=p>.02?1:0;frect.setAttribute("width",(a.x+100).toFixed(1));
+  }
+  function layoutPin(){
+    if(!pin)return;const H=scroller.clientHeight;scroller.style.setProperty("--sh",H+"px");
+    const can=!R&&scroller.clientWidth>=760&&H>=560;
+    pin.classList.toggle("pinned",can);
+    if(can){const stick=pin.firstElementChild;const cs=getComputedStyle(stick);
+      const inner=stick.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+      const travel=Math.max(0,track.scrollWidth-inner);track.style.setProperty("--travel",travel+"px");
+      pin.style.height=(H+travel*.8+H*.2)+"px";}
+    else{pin.style.height="";track.style.removeProperty("--travel");}
+  }
+  function tick(){
+    const sr=scroller.getBoundingClientRect(),H=scroller.clientHeight,left=scroller.scrollHeight-H-scroller.scrollTop;
+    const f=(m,t,h)=>m==="enter"?(H-t)/(H*.7):(H-t)/(H+h);
+    for(const el of SP){const r=el.getBoundingClientRect();if(!r.height)continue;const t=r.top-sr.top,h=r.height,m=el.dataset.sp||"through";let p;
+      if(m==="enter"||m==="through"){const end=f(m,t-left,h);p=f(m,t,h);if(end>0&&end<1)p=p/end;}
+      if(m==="enter")p=R?1:p;
+      else if(m==="exit")p=R?0:-t/Math.max(1,h*.9);
+      else if(m==="pin")p=el.classList.contains("pinned")?-t/Math.max(1,h-H):el._swipe||0;
+      else if(m!=="through")p=0;
+      p=Math.min(1,Math.max(0,p));
+      if(el._p!==p){el._p=p;el.style.setProperty("--p",p.toFixed(4));if(el.classList.contains("endcta"))fly(p);}
+    }
+  }
+  let tk=false;scroller.addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;tick();});}},{passive:true});
+  if(track)track.addEventListener("scroll",()=>{const mx=track.scrollWidth-track.clientWidth;pin._swipe=mx>0?track.scrollLeft/mx:0;tick();},{passive:true});
+  window.addEventListener("resize",()=>{layoutPin();SP.forEach(e=>e._p=-1);tick();});
+  if("ResizeObserver" in window)new ResizeObserver(()=>{layoutPin();SP.forEach(e=>e._p=-1);tick();}).observe(scroller);
+
+  /* result: show the post before the check, then strike and black out the name */
+  const box=document.getElementById("postBox");let baT=[],baIv=0;
+  const scrTok=()=>box.querySelectorAll(".tok.red").forEach(t=>{t.dataset.scr=scrambleLike(t.textContent);});
+  function setBA(mode,animate){
+    baT.forEach(clearTimeout);baT=[];clearInterval(baIv);
+    document.querySelectorAll("[data-ba]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ba===mode)));
+    if(mode==="before"){box.classList.add("is-before");box.classList.remove("is-struck");if(!R)baIv=setInterval(scrTok,90);return;}
+    if(!animate||R){box.classList.remove("is-before","is-struck");return;}
+    box.classList.add("is-struck");baT.push(setTimeout(()=>box.classList.remove("is-before","is-struck"),520));
+  }
+  document.querySelectorAll("[data-ba]").forEach(b=>b.addEventListener("click",()=>setBA(b.dataset.ba,true)));
+
+  window.__v5={enter(name,sec){
+    SP=[...sec.querySelectorAll("[data-sp]")];SP.forEach(e=>e._p=-1);
+    if(demoRun){demoRun.stop();demoRun=null;}
+    if(name==="home"&&demo)demoRun=rdRun(demo,{loop:true,hold:2600});
+    if(name==="result"){if(R){setBA("after");}else{setBA("before");baT.push(setTimeout(()=>setBA("after",true),1400));}}
+    else{baT.forEach(clearTimeout);clearInterval(baIv);}
+    requestAnimationFrame(()=>{layoutPin();tick();});
+  }};
+  const cur=screens.find(s=>!s.hidden);if(cur)window.__v5.enter(cur.dataset.screen,cur);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layoutPin();SP.forEach(e=>e._p=-1);tick();});
 })();
 })();
 </script>
