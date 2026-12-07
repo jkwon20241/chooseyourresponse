@@ -18,7 +18,7 @@
 :root{
   --ink:#141414; --paper:#EFEBE3; --paper-2:#E5E0D6; --card:#FAF8F4; --slate:#414141; --blue:#456ABA; --stone:#9A9790;
   --raised:#242424; --line-ink:#2E2E2E; --on-ink:#C9C6BF; --on-blue:#E4E9F5;
-  --font:"Figtree","GT Walsheim","Helvetica Neue",Arial,sans-serif;
+  --font:"GT Walsheim Trial","GT Walsheim","Figtree","Helvetica Neue",Arial,sans-serif;
   --r-tile:24px; --r-card:12px; --gap:20px;
   color-scheme:light;
 }
@@ -507,7 +507,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 
 /* redaction you can see happen: name found -> struck out -> blacked out */
 .rd{position:relative;display:inline-block;white-space:nowrap;border-radius:3px;padding:0 .06em;transition:background-color .3s}
-.rd-g{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;font-weight:600;letter-spacing:0}
+.rd-g{font-family:var(--font);font-size:.86em;font-weight:600;letter-spacing:0}
 .st-raw .rd{background:rgba(69,106,186,.2)}
 .rd::before{content:"";position:absolute;left:-.08em;right:-.08em;top:52%;height:.12em;margin-top:-.06em;background:var(--ink);border-radius:1px;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.2,1);z-index:1}
 .rd::after{content:"";position:absolute;left:-.06em;right:-.06em;top:.08em;bottom:.02em;background:var(--ink);border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.6,0,.2,1);z-index:2}
@@ -536,9 +536,9 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 /* hero: the wordmark breaks the margins and drifts apart as we scroll */
 .wordmark.wm2{font-size:clamp(64px,12.6cqi,190px);line-height:.9;letter-spacing:-.015em;margin:0 0 clamp(40px,5cqi,80px)}
 .wm2 span{display:block;will-change:transform}
-.wm2 .w1{margin-left:calc(var(--pad) * -.55);transform:translateX(calc(var(--p,0) * -9cqi))}
+.wm2 .w1{margin-left:-.025em;transform:translateX(calc(var(--p,0) * -9cqi))}
 .wm2 .w2{margin-left:26%;transform:translateX(calc(var(--p,0) * 6cqi))}
-.wm2 .w3{text-align:right;margin-right:calc(var(--pad) * -1 + .14em);transform:translateX(calc(var(--p,0) * 12cqi))}
+.wm2 .w3{text-align:right;margin-right:-.055em;transform:translateX(calc(var(--p,0) * 12cqi))}
 .wm2 .stop{display:inline}
 .hero .herogrid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
 @container main (min-width:1001px){.hero .demo{margin-top:clamp(40px,7cqi,120px);margin-right:calc(var(--pad) * -.4)}}
@@ -581,7 +581,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 @container main (max-width:620px){.pp .nm2{font-size:34px;white-space:normal;max-width:8em}.ptrack li:nth-child(even){margin-top:0}.ptrack{gap:44px}}
 
 /* figures step down instead of sitting in one row */
-@container main (min-width:1001px){.figures{align-items:start}.figures > div:nth-child(2){margin-top:clamp(40px,6cqi,96px)}.figures > div:nth-child(3){margin-top:clamp(80px,12cqi,192px)}}
+.figures{align-items:start}
 
 /* a strip of type that slides with the scroll, edge to edge */
 .tile.strip{padding-block:clamp(24px,4cqi,56px);gap:0}
@@ -602,7 +602,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 .ba .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .post-text .tok.red{position:relative;background-color:rgba(69,106,186,.18);background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-position:left center;background-size:100% 100%;transition:background-size .5s cubic-bezier(.6,0,.2,1)}
 .post-text .tok.red:hover{background-image:linear-gradient(var(--slate),var(--slate))}
-.post-text .tok.red::before{content:attr(data-scr);position:absolute;left:1px;top:0;color:var(--ink);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.84em;line-height:1.72;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s .5s}
+.post-text .tok.red::before{content:attr(data-scr);position:absolute;left:1px;top:0;color:var(--ink);font-family:var(--font);font-size:.84em;line-height:1.72;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s .5s}
 .post-text .tok.red::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:.12em;margin-top:-.06em;background:var(--ink);transform:scaleX(1);transform-origin:left;opacity:0;transition:transform .4s cubic-bezier(.6,0,.2,1),opacity .1s .55s}
 .post.is-before .post-text .tok.red{background-size:0% 100%}
 .post.is-before .post-text .tok.red::before,.post.is-before .post-text .tok.red::after{opacity:1;transition-delay:0s}
@@ -618,6 +618,48 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 .cx-post .bar{background-color:rgba(69,106,186,.2);background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-position:left center;animation:barIn 1s .35s cubic-bezier(.6,0,.2,1) both}
 @keyframes barIn{from{background-size:0 100%}to{background-size:100% 100%}}
 @media (prefers-reduced-motion:reduce){.cx-post .bar{animation:none;background-size:100% 100%}}
+
+/* ===================== v6: the same language on every page ===================== */
+/* display headings: staggered lines that break the margins and drift apart on scroll */
+.tile.dhead{padding-bottom:clamp(8px,1.5cqi,24px)}
+.disp{font-size:clamp(56px,9cqi,140px);line-height:.92;letter-spacing:-.015em;margin:0;text-wrap:initial}
+.disp span{display:block;white-space:nowrap;will-change:transform}
+.disp .d1{margin-left:-.025em;transform:translateX(calc(var(--p,0) * -8cqi))}
+.disp .d2{margin-left:22%;transform:translateX(calc(var(--p,0) * 5cqi))}
+.disp .dr{text-align:right;margin-right:-.055em;transform:translateX(calc(var(--p,0) * 10cqi))}
+.disp .stop{color:var(--blue)}
+@container main (max-width:620px){.disp{font-size:clamp(44px,13cqi,72px)}.disp span{white-space:normal}.disp .d1{margin-left:0}}
+/* tools: the second column steps down instead of lining up */
+@container main (min-width:1001px){.ck > .s5{margin-top:clamp(48px,7cqi,128px)}.dn > .s4{margin-top:clamp(48px,7cqi,128px)}}
+.qtile .voiceq .qmark{font-size:clamp(96px,9cqi,140px);height:.5em;margin-bottom:8px}
+.ck .bigstat b{font-size:clamp(64px,7.4cqi,112px)}
+/* export and print: the preview leans like a sheet of paper and breaks the right margin */
+@container main (min-width:1001px){.wb > .s7 .stage{margin-right:calc(var(--pad) * -.55)}}
+.stage canvas{transform:rotate(-1.6deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.stage:hover canvas{transform:none}
+[data-screen].enter .stage canvas{animation:dropIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dropIn{from{opacity:0;transform:translateY(48px) rotate(-6deg)}to{opacity:1;transform:rotate(-1.6deg)}}
+/* remember: the year hangs in the margin, names arrive as each school comes into view */
+.mlede .lede{margin-left:auto;max-width:36em}
+.mhead .bigyr{display:block;font-size:clamp(56px,7cqi,112px);font-weight:700;letter-spacing:-.015em;line-height:.9;color:#CFC8BA;margin:0 0 8px calc(var(--pad) * -.45);font-variant-numeric:tabular-nums}
+@container main (max-width:1000px){.mhead .bigyr{margin-left:0}}
+.memorial .tile[data-sp] .names li{--q:clamp(0,(var(--p,1) * 2.2 - var(--k,0)) * 3,1);opacity:calc(.08 + var(--q) * .92);transform:translateY(calc((1 - var(--q)) * 16px))}
+/* done: the plane flies in and lands beside the heading */
+.donehead{position:relative}
+.doneplane{position:absolute;right:calc(var(--pad) * -.2);top:clamp(-8px,-1cqi,0px);width:clamp(64px,7cqi,104px);height:clamp(64px,7cqi,104px);animation:fly 1.6s .15s cubic-bezier(.3,.7,.2,1) both}
+@keyframes fly{from{transform:translate(-70cqi,180px) rotate(28deg);opacity:0}25%{opacity:1}to{transform:none;opacity:1}}
+.done .ico.big{display:none}
+@media (prefers-reduced-motion:reduce){.stage canvas{transform:none}}
+
+/* v7: user fixes */
+.hero .herogrid{grid-template-columns:minmax(0,1fr)}
+.hero .heromain{max-width:44em}
+.voice .voicegrid{gap:clamp(56px,7cqi,112px)}
+.qtile .voiceq q{display:block;margin-bottom:clamp(20px,2.4cqi,36px)}
+.strip-row{font-size:clamp(30px,4.2cqi,64px);line-height:1.2;gap:1em}
+.strip-row.r1{color:var(--slate)}
+.tile.strip{gap:clamp(4px,.6cqi,10px)}
+.mtools{justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -672,11 +714,6 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
               <a class="btn ink" href="#check"><span class="ico" data-icon="plane-light"></span>Start the share-check</a>
               <a class="btn line" href="https://iloveuguys.org/" target="_blank" rel="noopener">Visit iloveuguys.org</a>
             </div>
-          </div>
-          <div class="demo rdscope st-bar" data-rd="loop" role="img" aria-label="Example: a headline in which the shooter’s name is struck out, then blacked out">
-            <div class="top" aria-hidden="true"><span class="live"><i></i>Checking a post</span><span class="ico" data-icon="news"></span></div>
-            <p class="txt" aria-hidden="true">Police identify <span class="rd" data-shape="4 3"><span class="rd-g">Xxxx Xxx</span><span class="rd-tag">blacked out</span></span> as the gunman at Platte Canyon High School.</p>
-            <div class="ph" aria-hidden="true"><span class="ph-a"><span class="ico" data-icon="photo-dark"></span>Photo of the gunman</span><span class="ph-b"><span class="ico" data-icon="photo-dark"></span>Photo hidden</span></div>
           </div>
         </div>
       </div>
@@ -785,8 +822,8 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   <!-- 1. SHARE-CHECK -->
   <section data-screen="check" hidden>
     <div class="bento ck">
+      <div class="tile s12 dhead"><h1 class="disp" data-sp="exit"><span class="d1">Before you share,</span><span class="dr">check<b class="stop">.</b></span></h1></div>
       <div class="tile s7">
-        <h1>Before you share, check.</h1>
         <p class="lede">Paste a post or link below. The check blacks out the shooter’s name and face so that, together, we can share a victim’s story in its place.</p>
         <form class="form" id="checkForm" novalidate>
           <div class="field">
@@ -815,8 +852,8 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   <!-- 2. RESULT -->
   <section data-screen="result" hidden>
     <div class="bento ck">
+      <div class="tile s12 dhead"><h1 class="disp" id="resultTitle" data-sp="exit"><span class="d1">The post is</span><span class="dr">blacked out<b class="stop">.</b></span></h1></div>
       <div class="tile s7">
-        <h1 id="resultTitle">The post is blacked out.</h1>
         <p class="lede" id="resultLede">This post names the shooter, and sharing it would grant them the attention they sought.</p>
         <div class="tally" id="tally"></div>
         <div class="ba" role="group" aria-label="Compare the post"><button class="chip" type="button" data-ba="before" aria-pressed="false">Before the check</button><button class="chip" type="button" data-ba="after" aria-pressed="true">After the check</button></div>
@@ -829,7 +866,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
       </div>
       <div class="s5" style="display:grid;gap:var(--gap);align-content:start;min-width:0">
         <div class="tile blue qtile">
-          <q>i love u guys.</q>
+          <div class="voiceq"><span class="qmark" aria-hidden="true">“</span><q>i love u guys.</q></div>
           <p>In 2006, Emily Keyes, 16, texted her parents during the shooting at Platte Canyon High School. Her words became the name of a foundation that now helps keep students safe.</p>
           <div class="actions"><button class="btn paper full-m" type="button" id="openShare"><span class="ico" data-icon="plane"></span>Share her story instead</button></div>
           <button class="textlink" type="button" id="postAnyway" style="align-self:flex-start;color:var(--slate)" aria-describedby="holdHint">Hold to post the original anyway</button><span id="holdHint" hidden>Press and hold for two seconds to post the original. Releasing early keeps it unshared.</span>
@@ -841,8 +878,8 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   <!-- 3. EXPORT -->
   <section data-screen="export" hidden>
     <div class="bento wb">
+      <div class="tile s12 dhead"><h1 class="disp" data-sp="exit"><span class="d1">Export</span><span class="dr">the outcome<b class="stop">.</b></span></h1></div>
       <div class="tile s5">
-        <h1>Export the outcome.</h1>
         <p class="lede">Save the blacked-out post, paired with Emily’s story, as an image you can post on any platform.</p>
         <div class="controls">
           <fieldset>
@@ -891,8 +928,8 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   <!-- 4. PRINT -->
   <section data-screen="print" hidden>
     <div class="bento wb">
+      <div class="tile s12 dhead"><h1 class="disp" data-sp="exit"><span class="d1">Print</span><span class="dr">the flyer<b class="stop">.</b></span></h1></div>
       <div class="tile s5">
-        <h1>Print the flyer.</h1>
         <p class="lede">The flyer “name the shooter. now name a victim.” is designed at tabloid size (11 × 17 in) to be posted around our campuses. Its QR code opens this site, so anyone who scans it can check a post before sharing it.</p>
         <div class="controls">
           <fieldset>
@@ -938,19 +975,15 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   <!-- 6. REMEMBER -->
   <section data-screen="remember" hidden>
     <div class="bento">
-      <div class="tile s12">
-        <div class="split2">
-          <div class="l"><h1>Remember their names.</h1></div>
-          <div class="l"><p class="lede">This page names <b data-victim-total>181</b> students, teachers and staff killed in <b data-school-total>21</b> shootings at American schools, colleges and universities. Tap any name to copy a post that remembers them.</p></div>
-        </div>
-      </div>
+      <div class="tile s12 dhead"><h1 class="disp" data-sp="exit"><span class="d1">Remember</span><span class="d2">their</span><span class="dr">names<b class="stop">.</b></span></h1></div>
+      <div class="tile s12 mlede"><p class="lede">This page names <b data-victim-total>181</b> students, teachers and staff killed in <b data-school-total>21</b> shootings at American schools, colleges and universities. Tap any name to copy a post that remembers them.</p></div>
     </div>
     <div class="tile ink notdone" style="margin-top:var(--gap)">
       <h2>This list is not complete.</h2>
       <p>Many more students, teachers and staff have been killed in shootings at schools and campuses than we can show here. Many more were victims, too: people who were wounded, who lost a child, a parent, a friend or a teacher, and who still live with what they saw. Ultimately, every one of them deserves to be remembered before the person who hurt them.</p>
     </div>
-    <div class="mtools" role="search" aria-label="Find a name">
-      <label class="msearch"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr">Search names, schools, places or years</span><input id="mq" type="search" placeholder="Search a name, school, city or year" autocomplete="off" enterkeyhint="search"></label>
+    <div class="mtools" role="group" aria-label="Filter the names">
+      <input id="mq" type="hidden" value="">
       <div class="mfilter" role="group" aria-label="Show">
         <button type="button" class="chip" data-mf="all" aria-pressed="true">All</button>
         <button type="button" class="chip" data-mf="school" aria-pressed="false">K–12</button>
@@ -959,16 +992,15 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
       <span class="mcount" id="mcount" aria-live="polite"></span>
     </div>
     <div class="memorial" id="memorial" style="margin-top:var(--gap)"></div>
-    <div class="mempty" id="mempty" hidden><h2>No names match that search.</h2><p>Try a first name, a school or a year. This list is not complete: many more lives were lost than we can show here.</p><div><button class="chip" type="button" id="mclear">Clear the search</button></div></div>
+    <div class="mempty" id="mempty" hidden><h2>No names match this filter.</h2><p>This list is not complete: many more lives were lost than we can show here.</p><div><button class="chip" type="button" id="mclear">Show all names</button></div></div>
     <p class="srcnote">We drew names, ages and roles from public casualty records and news reports for each shooting; some ages were not reported. Spellings should be checked against each community’s official memorial. Shooters are deliberately not named.</p>
   </section>
 
   <!-- 5. DONE -->
   <section data-screen="done" hidden>
-    <div class="bento">
+    <div class="bento dn">
+      <div class="tile s12 dhead donehead"><span class="ico doneplane" data-icon="plane" aria-hidden="true"></span><h1 class="disp" data-sp="exit"><span class="d1">You chose</span><span class="dr">to remember<b class="stop">.</b></span></h1></div>
       <div class="tile s8 blue done">
-        <span class="ico big" data-icon="plane-light"></span>
-        <h1>You chose to remember.</h1>
         <p class="lede" id="doneLede">Emily’s story is on its way. You are one of 12,409 students who have taken the pledge.</p>
         <div class="receipt" id="receipt" hidden><ul id="receiptList"></ul></div>
       </div>
@@ -1037,7 +1069,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 (function(){
 "use strict";
 const C={ink:"#141414",paper:"#EFEBE3",paper2:"#E5E0D6",slate:"#414141",blue:"#456ABA",stone:"#9A9790"};
-const FONT='Figtree, "Helvetica Neue", Arial, sans-serif';
+const FONT='"GT Walsheim Trial", "GT Walsheim", Figtree, "Helvetica Neue", Arial, sans-serif';
 const SITE="https://iloveuguys.org/";
 const CAMPAIGN="https://jkwon20241.github.io/chooseyourresponse/";
 
@@ -1169,7 +1201,7 @@ function renderPost(){
   if(runs) add(runs===1?"1 name blacked out":runs+" names blacked out");
   if(state.media) add("Photo hidden");
   if(state.manifesto) add("Manifesto link not shared",true);
-  document.getElementById("resultTitle").textContent=runs||state.media?"The post is blacked out.":"No name was found.";
+  document.getElementById("resultTitle").innerHTML=runs||state.media?'<span class="d1">The post is</span><span class="dr">blacked out<b class="stop">.</b></span>':'<span class="d1">No name</span><span class="dr">was found<b class="stop">.</b></span>';
   document.getElementById("resultLede").textContent=runs||state.media?"This post names the shooter, and sharing it would grant them the attention they sought.":"Please read it closely nonetheless: tap any word you would like blacked out before you share.";
   updateCount();
 }
@@ -1244,7 +1276,9 @@ function renderMemorial(){
 function memorialTile(m){
   const t=document.createElement("section");t.className="tile";t.dataset.k=m.k||"school";
   t.dataset.q=[m.school,m.place,m.date].join(" ").toLowerCase();
+  t.dataset.sp="enter";
   const h=document.createElement("div");h.className="mhead";
+  const by=document.createElement("span");by.className="bigyr";by.setAttribute("aria-hidden","true");by.textContent=yearOf(m);h.appendChild(by);
   const yr=document.createElement("span");yr.className="yr";yr.textContent=`${yearOf(m)}, ${m.names.length} ${m.names.length===1?"life":"lives"}`;
   const h2=document.createElement("h2");h2.textContent=m.school;
   const pl=document.createElement("p");pl.textContent=`${m.place}\n${m.date}`;
@@ -1252,7 +1286,7 @@ function memorialTile(m){
   const ul=document.createElement("ul");ul.className="names";
   m.names.forEach(([n,age,role])=>{
     const detail=[age,role].filter(v=>v!=null&&v!=="").join(", ");
-    const li=document.createElement("li");const b=document.createElement("button");b.type="button";b.dataset.name=n;li.dataset.q=n.toLowerCase();
+    const li=document.createElement("li");li.style.setProperty("--k",Math.min(ul.children.length*.035,.7).toFixed(3));const b=document.createElement("button");b.type="button";b.dataset.name=n;li.dataset.q=n.toLowerCase();
     const nb=document.createElement("b");nb.textContent=n;
     const sm=document.createElement("small");sm.textContent=detail;
     b.append(nb,sm);b.setAttribute("aria-label",`${n}${detail?", "+detail:""}. Copy a post remembering ${n}`);
