@@ -1317,19 +1317,26 @@ function updateCount(){
   });
   lastCount=n;
 }
+/* the share-check and its result are one page: #check opens at the form, #result at "The post is blacked out." */
+const GROUP={check:["check","result"],result:["check","result"]};
 function show(name){
   if(!screens.some(s=>s.dataset.screen===name)) name="home";
-  screens.forEach(s=>s.hidden=s.dataset.screen!==name);
+  const vis=GROUP[name]||[name];
+  const same=vis.every(v=>!screens.find(s=>s.dataset.screen===v).hidden);
+  screens.forEach(s=>s.hidden=!vis.includes(s.dataset.screen));
   document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===NAV[name])a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   closeSheet(true);
-  scroller.scrollTo({top:0,behavior:"instant"});
-  const sec=screens.find(s=>s.dataset.screen===name);sec.classList.remove("enter");void sec.offsetWidth;sec.classList.add("enter");
-  if(name==="result") renderPost();
+  const sec=screens.find(s=>s.dataset.screen===name);
+  const toSec=()=>scroller.scrollTo({top:Math.max(0,sec.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop-24),behavior:same&&!REDUCE?"smooth":"instant"});
+  if(name==="result"){if(!same)scroller.scrollTo({top:0,behavior:"instant"});requestAnimationFrame(()=>requestAnimationFrame(toSec));}
+  else scroller.scrollTo({top:0,behavior:"instant"});
+  if(!same)vis.forEach(v=>{const x=screens.find(s=>s.dataset.screen===v);x.classList.remove("enter");void x.offsetWidth;x.classList.add("enter");});
+  if(GROUP[name]) renderPost();
   if(name==="export") drawExport();
   if(name==="print") drawPrint();
   if(name==="done") renderDone();
   rag(document.getElementById("device"));
-  prepReveal(sec); prepCountup(sec); onScroll();
+  vis.forEach(v=>{const x=screens.find(s=>s.dataset.screen===v);prepReveal(x);prepCountup(x);}); onScroll();
   if(window.__v5)window.__v5.enter(name,sec);
   if(name==="remember"&&pendingName){const n=pendingName;pendingName=null;requestAnimationFrame(()=>focusName(n));}
   if(pendingShare&&name==="result"){pendingShare=false;setTimeout(()=>document.getElementById("openShare").click(),250);}
@@ -1842,10 +1849,11 @@ function scrambleLike(w){const U="BCDFGHJKLMNPRSTVWXZ",L="abcdeghkmnoprstuvwxz";
   document.querySelectorAll("[data-ba]").forEach(b=>b.addEventListener("click",()=>setBA(b.dataset.ba,true)));
 
   window.__v5={enter(name,sec){if(name==="remember"&&window.__fitLede){setTimeout(window.__fitLede,60);setTimeout(window.__fitLede,450);}
-    SP=[...sec.querySelectorAll("[data-sp]")];SP.forEach(e=>e._p=-1);
+    SP=[...document.querySelectorAll("[data-screen]:not([hidden]) [data-sp]")];SP.forEach(e=>e._p=-1);
     if(demoRun){demoRun.stop();demoRun=null;}
     if(name==="home"&&demo)demoRun=rdRun(demo,{loop:true,hold:2600});
     if(name==="result"){if(R){setBA("after");}else{setBA("before");baT.push(setTimeout(()=>setBA("after",true),1400));}}
+    else if(name==="check"){setBA("after");}
     else{baT.forEach(clearTimeout);clearInterval(baIv);}
     requestAnimationFrame(()=>{layoutPin();tick();});
   }};
