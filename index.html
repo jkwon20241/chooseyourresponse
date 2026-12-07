@@ -641,7 +641,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 [data-screen].enter .stage canvas{animation:dropIn .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes dropIn{from{opacity:0;transform:translateY(48px) rotate(-6deg)}to{opacity:1;transform:rotate(-1.6deg)}}
 /* remember: the year hangs in the margin, names arrive as each school comes into view */
-.mlede .lede{margin-left:auto;max-width:36em}
+.mlede .lede{margin-left:auto;max-width:36em;text-wrap:pretty}
 .mhead .bigyr{display:block;font-size:clamp(56px,7cqi,112px);font-weight:700;letter-spacing:-.015em;line-height:.9;color:#CFC8BA;margin:0 0 8px -.045em;font-variant-numeric:tabular-nums}
 .memorial .tile[data-sp] .names li{--q:clamp(0,(var(--p,1) * 2.2 - var(--k,0)) * 3,1);opacity:calc(.08 + var(--q) * .92);transform:translateY(calc((1 - var(--q)) * 16px))}
 /* done: the plane flies in and lands beside the heading */
@@ -1836,7 +1836,7 @@ function scrambleLike(w){const U="BCDFGHJKLMNPRSTVWXZ",L="abcdeghkmnoprstuvwxz";
   }
   document.querySelectorAll("[data-ba]").forEach(b=>b.addEventListener("click",()=>setBA(b.dataset.ba,true)));
 
-  window.__v5={enter(name,sec){
+  window.__v5={enter(name,sec){if(name==="remember"&&window.__fitLede){setTimeout(window.__fitLede,60);setTimeout(window.__fitLede,450);}
     SP=[...sec.querySelectorAll("[data-sp]")];SP.forEach(e=>e._p=-1);
     if(demoRun){demoRun.stop();demoRun=null;}
     if(name==="home"&&demo)demoRun=rdRun(demo,{loop:true,hold:2600});
@@ -1847,6 +1847,25 @@ function scrambleLike(w){const U="BCDFGHJKLMNPRSTVWXZ",L="abcdeghkmnoprstuvwxz";
   const cur=screens.find(s=>!s.hidden);if(cur)window.__v5.enter(cur.dataset.screen,cur);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layoutPin();SP.forEach(e=>e._p=-1);tick();});
 })();
+})();
+
+/* Remember lede: shrink the box to its longest line so the text ends exactly under the end of "names." */
+(function(){
+  const L=document.querySelector(".mlede .lede"); if(!L) return;
+  function fit(){
+    if(!L.offsetParent) return;
+    L.style.width="";
+    const P=L.parentElement,pc=getComputedStyle(P),pw=P.clientWidth-parseFloat(pc.paddingLeft)-parseFloat(pc.paddingRight);
+    if(L.getBoundingClientRect().width>=pw-2) return;
+    for(let i=0;i<3;i++){
+      const left=L.getBoundingClientRect().left, rg=document.createRange(); rg.selectNodeContents(L);
+      const w=Math.max(...[...rg.getClientRects()].map(r=>r.right))-left;
+      if(!isFinite(w)||w<=0) return; L.style.width=Math.ceil(w+1)+"px";
+    }
+  }
+  window.__fitLede=fit;
+  addEventListener("resize",()=>{clearTimeout(fit._t);fit._t=setTimeout(fit,120);});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
 </body>
