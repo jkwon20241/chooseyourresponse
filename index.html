@@ -665,6 +665,11 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 .tawrap.masked .tamirror{visibility:visible}
 .tawrap.masked textarea{color:transparent;caret-color:var(--ink)}
 .tamirror .bar{background:var(--ink);color:transparent;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* home: every right-hand paragraph shares the split2 column (50% + 32px to the right edge) */
+@container main (min-width:1001px){
+  .voice .copy{margin-left:calc(50% + 32px);margin-right:0;width:auto}
+  .endcta .cta{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px}
+}
 </style>
 </head>
 <body>
