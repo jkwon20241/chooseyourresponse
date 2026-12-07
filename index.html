@@ -625,7 +625,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 .disp{font-size:clamp(56px,9cqi,140px);line-height:.92;letter-spacing:-.015em;margin:0;text-wrap:initial}
 .disp span{display:block;white-space:nowrap;will-change:transform}
 .disp .d1{margin-left:-.025em;transform:translateX(calc(var(--p,0) * -8cqi))}
-.disp .d2{margin-left:22%;transform:translateX(calc(var(--p,0) * 5cqi))}
+.disp .d2{margin-left:max(0px,calc(50% - .3em));transform:translateX(calc(var(--p,0) * 5cqi))}
 .disp .dr{text-align:right;margin-right:-.055em;transform:translateX(calc(var(--p,0) * 10cqi))}
 .disp .stop{color:var(--blue)}
 @container main (max-width:620px){.disp{font-size:clamp(44px,13cqi,72px)}.disp span{white-space:normal}.disp .d1{margin-left:0}}
@@ -641,8 +641,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 @keyframes dropIn{from{opacity:0;transform:translateY(48px) rotate(-6deg)}to{opacity:1;transform:rotate(-1.6deg)}}
 /* remember: the year hangs in the margin, names arrive as each school comes into view */
 .mlede .lede{margin-left:auto;max-width:36em}
-.mhead .bigyr{display:block;font-size:clamp(56px,7cqi,112px);font-weight:700;letter-spacing:-.015em;line-height:.9;color:#CFC8BA;margin:0 0 8px calc(var(--pad) * -.45);font-variant-numeric:tabular-nums}
-@container main (max-width:1000px){.mhead .bigyr{margin-left:0}}
+.mhead .bigyr{display:block;font-size:clamp(56px,7cqi,112px);font-weight:700;letter-spacing:-.015em;line-height:.9;color:#CFC8BA;margin:0 0 8px -.045em;font-variant-numeric:tabular-nums}
 .memorial .tile[data-sp] .names li{--q:clamp(0,(var(--p,1) * 2.2 - var(--k,0)) * 3,1);opacity:calc(.08 + var(--q) * .92);transform:translateY(calc((1 - var(--q)) * 16px))}
 /* done: the plane flies in and lands beside the heading */
 .donehead{position:relative}
@@ -660,6 +659,11 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 .strip-row.r1{color:var(--slate)}
 .tile.strip{gap:clamp(4px,.6cqi,10px)}
 .mtools{justify-content:flex-start}
+.tawrap{position:relative}
+.tamirror{position:absolute;inset:0;pointer-events:none;border:2px solid transparent;border-radius:var(--r-card);padding:18px;font-size:19px;line-height:1.45;font-weight:500;white-space:pre-wrap;overflow-wrap:break-word;overflow:hidden;color:var(--ink);visibility:hidden}
+.tawrap.masked .tamirror{visibility:visible}
+.tawrap.masked textarea{color:transparent;caret-color:var(--ink)}
+.tamirror .bar{background:var(--ink);color:transparent;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 </style>
 </head>
 <body>
@@ -828,7 +832,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
         <form class="form" id="checkForm" novalidate>
           <div class="field">
             <label for="post">Post or link</label>
-            <textarea id="post" spellcheck="false"></textarea>
+            <div class="tawrap"><textarea id="post" spellcheck="false"></textarea><div class="tamirror" id="postMirror" aria-hidden="true"></div></div>
             <div class="examples"><span class="muted">Try:</span>
               <button class="chip" type="button" data-example="text">A headline</button>
               <button class="chip" type="button" data-example="link">A news link</button>
@@ -928,7 +932,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   <!-- 4. PRINT -->
   <section data-screen="print" hidden>
     <div class="bento wb">
-      <div class="tile s12 dhead"><h1 class="disp" data-sp="exit"><span class="d1">Print</span><span class="dr">the flyer<b class="stop">.</b></span></h1></div>
+      <div class="tile s12 dhead"><h1 class="disp" data-sp="exit"><span class="d1">Print and post</span><span class="dr">the flyer<b class="stop">.</b></span></h1></div>
       <div class="tile s5">
         <p class="lede">The flyer “name the shooter. now name a victim.” is designed at tabloid size (11 × 17 in) to be posted around our campuses. Its QR code opens this site, so anyone who scans it can check a post before sharing it.</p>
         <div class="controls">
@@ -1419,7 +1423,23 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b
 
 /* ---------- check flow ---------- */
 const postField=document.getElementById("post"); postField.value=EXAMPLES.text;
-document.querySelectorAll("[data-example]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.example;postField.value=k==="clear"?"":EXAMPLES[k];postField.focus();}));
+/* keep any detected shooter name blacked out while it sits in the input */
+const postMirror=document.getElementById("postMirror");
+function maskPost(){
+  const raw=postField.value; const wrap=postField.parentElement;
+  const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  if(!raw.trim()||/^\s*https?:\/\/\S+\s*$/i.test(raw)){wrap.classList.remove("masked");postMirror.textContent="";return;}
+  const keep={...state}; parse(raw); const words=state.words; Object.assign(state,keep);
+  if(!words.some(w=>w.red)){wrap.classList.remove("masked");postMirror.textContent="";return;}
+  let h=esc(raw.match(/^\s*/)[0]);
+  for(const w of words){ if(w.space){h+=esc(w.space);continue;} h+=esc(w.lead)+(w.red?'<span class="bar">'+esc(w.core)+'</span>':esc(w.core))+esc(w.trail); }
+  h+=esc(raw.match(/\s*$/)[0])+"\n";
+  postMirror.innerHTML=h; wrap.classList.add("masked"); postMirror.scrollTop=postField.scrollTop;
+}
+postField.addEventListener("input",maskPost);
+postField.addEventListener("scroll",()=>{postMirror.scrollTop=postField.scrollTop;});
+maskPost();
+document.querySelectorAll("[data-example]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.example;postField.value=k==="clear"?"":EXAMPLES[k];maskPost();postField.focus();}));
 document.getElementById("checkForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const v=postField.value.trim();
