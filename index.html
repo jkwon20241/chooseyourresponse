@@ -156,6 +156,8 @@ p{margin:0;text-wrap:pretty}
 .voicegrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 72px;align-items:end}
 .voicegrid q{quotes:none;font-size:clamp(60px,8.6cqi,128px);font-weight:700;letter-spacing:-.015em;line-height:1}
 .voicegrid .copy{display:grid;gap:18px}
+.voiceq{display:grid;justify-items:start}
+.voiceq .qmark{display:block;color:var(--blue);font-size:clamp(120px,15cqi,220px);font-weight:700;line-height:1;height:.5em;overflow:hidden;margin:0 0 clamp(8px,1cqi,16px) -.04em}
 .split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end}
 .split2 .l{display:grid;gap:18px}
 .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:20px}
@@ -491,7 +493,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 .flow a.step{display:flex;flex-direction:column;align-items:flex-start;gap:14px;height:100%;padding:0}
 .flow a.step .go{margin-top:auto;padding-top:14px}
 @container main (min-width:1001px){.tile[aria-labelledby="progH"]{padding-right:clamp(40px,6cqi,96px)}}
-@container main (min-width:1001px){.flow{grid-template-columns:repeat(4,auto);justify-content:space-between;column-gap:clamp(40px,5cqi,80px)}.flow li{padding-right:0;max-width:17em}}
+@container main (min-width:1001px){.flow{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(40px,5cqi,80px)}.flow li{padding-right:0}}
 .stage{background:transparent;padding:8px 0}
 .stage canvas{box-shadow:0 18px 50px rgba(20,20,20,.18)}
 .stage .meta{color:var(--slate)}
@@ -583,7 +585,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 
       <section class="tile s12 blue" aria-label="Emily’s words">
         <div class="voicegrid">
-          <q>i love u guys.</q>
+          <div class="voiceq"><span class="qmark" aria-hidden="true">“</span><q>i love u guys.</q></div>
           <div class="copy">
             <p class="lede">In 2006, sixteen-year-old Emily Keyes texted her parents from her classroom at Platte Canyon High School. Her three words later became the name of a foundation that now helps keep students safe.</p>
           </div>
@@ -1545,19 +1547,6 @@ window.addEventListener("resize",()=>{if(!document.querySelector('[data-screen="
   b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")cancel();});
   b.addEventListener("click",e=>e.preventDefault());
   b.addEventListener("contextmenu",e=>e.preventDefault());
-})();
-/* four steps: shrink each column to its longest line so step 04 ends flush with the right edge */
-(function fitFlow(){
-  const fl=document.querySelector(".flow");if(!fl)return;
-  const rg=document.createRange();
-  const fit=()=>{const lis=[...fl.children];lis.forEach(li=>li.style.width="");
-    if(getComputedStyle(fl).justifyContent!=="space-between")return;
-    lis.forEach(li=>{const l=li.getBoundingClientRect().left;let r=0;
-      li.querySelectorAll(".num,h3,p,.go").forEach(e=>{rg.selectNodeContents(e);for(const b of rg.getClientRects())r=Math.max(r,b.right);});
-      if(r>l)li.style.width=Math.ceil(r-l+1)+"px";});};
-  let raf=0;const q=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fit);};
-  new ResizeObserver(q).observe(fl.parentElement);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(q);q();
 })();
 })();
 </script>
