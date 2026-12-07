@@ -756,7 +756,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
     <div class="bento wb">
       <div class="tile s5">
         <h1>Print the flyer.</h1>
-        <p class="lede">The flyer “Name the shooter. Now name a victim.” is designed at tabloid size (11 × 17 in) to be posted around our campuses. Its QR code opens this site, so anyone who scans it can check a post before sharing it.</p>
+        <p class="lede">The flyer “name the shooter. now name a victim.” is designed at tabloid size (11 × 17 in) to be posted around our campuses. Its QR code opens this site, so anyone who scans it can check a post before sharing it.</p>
         <div class="controls">
           <fieldset>
             <legend>Paper</legend>
@@ -1385,17 +1385,17 @@ function drawFlyer(ctx,x,y,w,bw){
   const s=w/600; const blue=bw?C.slate:C.blue;
   ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.textBaseline="alphabetic";
   ctx.fillStyle=C.paper;ctx.fillRect(0,0,600,FH);
-  ctx.fillStyle=C.ink;ctx.font=font(69,500);ctx.fillText("Name the",50,68+57);ctx.fillText("shooter.",50,68+57+72);
+  ctx.fillStyle=C.ink;ctx.font=font(68,700);ctx.fillText("name the",50,68+56);ctx.fillText("shooter.",50,68+56+70.7);
   ctx.fillRect(0,262,600,60);
   ctx.fillStyle=blue;ctx.fillRect(0,322,600,408);
-  ctx.fillStyle=C.paper;ctx.font=font(69,500);ctx.fillText("Now name",50,372+57);ctx.fillText("a victim.",50,372+57+72);
-  ctx.font=font(30,500);ctx.fillText("Emily Keyes, 16.",50,554+27);
-  ctx.font=font(18,400);ctx.fillText("Platte Canyon High School, 2006",50,592+17);
-  ctx.globalAlpha=.8;ctx.fillText("Scan to hear her story.",50,639+17);ctx.globalAlpha=1;
-  drawQR(ctx,413,516,137,C.paper,C.ink);
-  ctx.fillStyle=C.ink;ctx.font=font(33,500);ctx.fillText("You choose",50,773+28);ctx.fillText("what you share.",50,773+28+36);
+  ctx.fillStyle=C.paper;ctx.font=font(68,700);ctx.fillText("now name",50,372+56);ctx.fillText("a victim.",50,372+56+70.7);
+  ctx.font=font(30,500);ctx.fillText("Emily Keyes, 16.",50,552+28);
+  ctx.font=font(18,400);ctx.fillText("Platte Canyon High School, 2006",50,590+17);
+  ctx.globalAlpha=.8;ctx.fillText("Scan to hear her story.",50,635+17);ctx.globalAlpha=1;
+  drawQR(ctx,413,522,137,C.paper,C.ink);
+  ctx.fillStyle=C.ink;ctx.font=font(32,700);ctx.fillText("you choose",50,774+27);ctx.fillText("what you share.",50,774+27+35.2);
   ctx.font=font(17,400);ctx.fillText("Don’t perpetuate the shooter’s infamy.",50,856+15);
-  drawIcon(ctx,"tap",476,788,74,bw?{blue:C.slate}:null);
+  drawIcon(ctx,"tap",476,789,74,bw?{blue:C.slate}:null);
   ctx.restore();
 }
 const PAPER={letter:{w:8.5,h:11,name:"Letter"},a4:{w:8.27,h:11.69,name:"A4"},tabloid:{w:11,h:17,name:"Tabloid"}};
@@ -1466,7 +1466,7 @@ document.getElementById("dlPdf").addEventListener("click",async()=>{
   drawFlyer(fc.getContext("2d"),0,0,fw,prt.ink==="bw");
   const img=fc.toDataURL("image/jpeg",0.92);
   const doc=new window.jspdf.jsPDF({unit:"in",format:[P.w,P.h],orientation:"portrait"});
-  doc.setProperties({title:"Name the shooter. Now name a victim. — flyer",subject:"choose your response, I Love U Guys Foundation"});
+  doc.setProperties({title:"name the shooter. now name a victim. — flyer",subject:"choose your response, I Love U Guys Foundation"});
   for(let p=0;p<prt.sheets;p++){
     if(p>0)doc.addPage([P.w,P.h],"portrait");
     rects.forEach(r=>doc.addImage(img,"JPEG",r.x,r.y,r.w,r.h,"flyer","FAST"));
