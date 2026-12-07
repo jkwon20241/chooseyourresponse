@@ -697,7 +697,6 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
       <a href="#print" data-nav="print"><span class="no">03</span>Print</a>
       <a href="#remember" data-nav="remember"><span class="no">04</span>Remember</a>
     </nav>
-    <a class="counter" href="#result" data-countbtn><span class="count" data-count>0</span><span>blacked out<small>in your post</small></span></a>
     <div class="sidefoot">
       <a class="givebtn" href="https://www.coloradogives.org/donate/Iloveuguys" target="_blank" rel="noopener">Give to the Foundation <span aria-hidden="true">→</span></a>
       <small>A student campaign concept for the “I Love U Guys” Foundation.</small>
@@ -708,7 +707,6 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   <div class="progress" aria-hidden="true"><i></i></div>
   <div class="mtop">
     <a class="brand" href="#home" aria-label="choose your response, home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#141414"/><rect x="9" y="10" width="15" height="4" rx="2" fill="#EFEBE3"/><rect x="9" y="17.5" width="22" height="6" rx="1.5" fill="#456ABA"/><rect x="9" y="27" width="11" height="4" rx="2" fill="#EFEBE3"/></svg><b>choose your response</b></a>
-    <a class="pillcount" href="#result" data-countbtn>Hidden <span class="count" data-count>0</span></a>
   </div>
   <div class="page">
 
@@ -832,7 +830,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   <!-- 1. SHARE-CHECK -->
   <section data-screen="check" hidden>
     <div class="bento ck">
-      <div class="tile s12 dhead"><h1 class="disp" data-sp="exit"><span class="d1">Before you share,</span><span class="dr">check<b class="stop">.</b></span></h1></div>
+      <div class="tile s12 dhead"><h1 class="disp" data-sp="exit"><span class="d1">before you share,</span><span class="dr">check<b class="stop">.</b></span></h1></div>
       <div class="tile s7">
         <p class="lede">Paste a post or link below. The check blacks out the shooter’s name and face so that, together, we can share a victim’s story in its place.</p>
         <form class="form" id="checkForm" novalidate>
@@ -862,10 +860,9 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   <!-- 2. RESULT -->
   <section data-screen="result" hidden>
     <div class="bento ck">
-      <div class="tile s12 dhead"><h1 class="disp" id="resultTitle" data-sp="exit"><span class="d1">The post is</span><span class="dr">blacked out<b class="stop">.</b></span></h1></div>
+      <div class="tile s12 dhead"><h1 class="disp" id="resultTitle" data-sp="exit"><span class="d1">the post is</span><span class="dr">blacked out<b class="stop">.</b></span></h1></div>
       <div class="tile s7">
         <p class="lede" id="resultLede">This post names the shooter, and sharing it would grant them the attention they sought.</p>
-        <div class="tally" id="tally"></div>
         <div class="ba" role="group" aria-label="Compare the post"><button class="chip" type="button" data-ba="before" aria-pressed="false">Before the check</button><button class="chip" type="button" data-ba="after" aria-pressed="true">After the check</button></div>
         <article class="post" id="postBox" aria-label="Your post, blacked out">
           <div class="src"><span id="postSrc">your post</span><span class="ico" data-icon="news"></span></div>
@@ -888,7 +885,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   <!-- 3. EXPORT -->
   <section data-screen="export" hidden>
     <div class="bento wb">
-      <div class="tile s12 dhead"><h1 class="disp" data-sp="exit"><span class="d1">Export</span><span class="dr">the outcome<b class="stop">.</b></span></h1></div>
+      <div class="tile s12 dhead"><h1 class="disp" data-sp="exit"><span class="d1">export</span><span class="dr">the outcome<b class="stop">.</b></span></h1></div>
       <div class="tile s5">
         <p class="lede">Save the blacked-out post, paired with Emily’s story, as an image you can post on any platform.</p>
         <div class="controls">
@@ -938,7 +935,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   <!-- 4. PRINT -->
   <section data-screen="print" hidden>
     <div class="bento wb">
-      <div class="tile s12 dhead"><h1 class="disp" data-sp="exit"><span class="d1">Print and post</span><span class="dr">the flyer<b class="stop">.</b></span></h1></div>
+      <div class="tile s12 dhead"><h1 class="disp" data-sp="exit"><span class="d1">print and post</span><span class="dr">the flyer<b class="stop">.</b></span></h1></div>
       <div class="tile s5">
         <p class="lede">The flyer “name the shooter. now name a victim.” is designed at tabloid size (11 × 17 in) to be posted around our campuses. Its QR code opens this site, so anyone who scans it can check a post before sharing it.</p>
         <div class="controls">
@@ -985,7 +982,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   <!-- 6. REMEMBER -->
   <section data-screen="remember" hidden>
     <div class="bento">
-      <div class="tile s12 dhead"><h1 class="disp" data-sp="exit"><span class="d1">Remember</span><span class="d2">their</span><span class="dr">names<b class="stop">.</b></span></h1></div>
+      <div class="tile s12 dhead"><h1 class="disp" data-sp="exit"><span class="d1">remember</span><span class="d2">their</span><span class="dr">names<b class="stop">.</b></span></h1></div>
       <div class="tile s12 mlede"><p class="lede">This page names <b data-victim-total>181</b> students, teachers and staff killed in <b data-school-total>21</b> shootings at American schools, colleges and universities. Tap any name to copy a post that remembers them.</p></div>
     </div>
     <div class="tile ink notdone" style="margin-top:var(--gap)">
@@ -1009,7 +1006,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   <!-- 5. DONE -->
   <section data-screen="done" hidden>
     <div class="bento dn">
-      <div class="tile s12 dhead donehead"><span class="ico doneplane" data-icon="plane" aria-hidden="true"></span><h1 class="disp" data-sp="exit"><span class="d1">You chose</span><span class="dr">to remember<b class="stop">.</b></span></h1></div>
+      <div class="tile s12 dhead donehead"><span class="ico doneplane" data-icon="plane" aria-hidden="true"></span><h1 class="disp" data-sp="exit"><span class="d1">you chose</span><span class="dr">to remember<b class="stop">.</b></span></h1></div>
       <div class="tile s8 blue done">
         <p class="lede" id="doneLede">Emily’s story is on its way. You are one of 12,409 students who have taken the pledge.</p>
         <div class="receipt" id="receipt" hidden><ul id="receiptList"></ul></div>
@@ -1206,12 +1203,7 @@ function renderPost(){
   document.getElementById("postMedia").hidden=!state.media;
   const n=state.words.filter(w=>w.red).length;
   const runs=countRuns();
-  const tally=document.getElementById("tally"); tally.textContent="";
-  const add=(t,soft)=>{const e=document.createElement("span");e.className="tag"+(soft?" soft":"");e.textContent=t;tally.appendChild(e);};
-  if(runs) add(runs===1?"1 name blacked out":runs+" names blacked out");
-  if(state.media) add("Photo hidden");
-  if(state.manifesto) add("Manifesto link not shared",true);
-  document.getElementById("resultTitle").innerHTML=runs||state.media?'<span class="d1">The post is</span><span class="dr">blacked out<b class="stop">.</b></span>':'<span class="d1">No name</span><span class="dr">was found<b class="stop">.</b></span>';
+  document.getElementById("resultTitle").innerHTML=runs||state.media?'<span class="d1">the post is</span><span class="dr">blacked out<b class="stop">.</b></span>':'<span class="d1">no name</span><span class="dr">was found<b class="stop">.</b></span>';
   document.getElementById("resultLede").textContent=runs||state.media?"This post names the shooter, and sharing it would grant them the attention they sought.":"Please read it closely nonetheless: tap any word you would like blacked out before you share.";
   updateCount();
 }
