@@ -319,9 +319,6 @@ legend{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:upperc
 .cx .btn[data-cx][aria-pressed="true"]::before{content:"✓";font-weight:700}
 .cx-note{font-size:clamp(17px,1.5cqi,20px);line-height:1.6;color:var(--ink);max-width:36em}
 .cx-note b{color:var(--blue)}
-#postAnyway{position:relative}
-#postAnyway::after{content:"";position:absolute;left:0;bottom:-7px;height:3px;width:calc(var(--p,0) * 100%);background:var(--ink);border-radius:2px}
-#postAnyway.holding{cursor:progress}
 .pc{color:var(--blue);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.cx-post,.cx-note{animation:none}}
 .pledge{display:flex;gap:12px;align-items:center;font-weight:700;cursor:pointer}
@@ -875,7 +872,6 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
           <div class="voiceq"><span class="qmark" aria-hidden="true">“</span><q>i love u guys.</q></div>
           <p>In 2006, Emily Keyes, 16, texted her parents during the shooting at Platte Canyon High School. Her words became the name of a foundation that now helps keep students safe.</p>
           <div class="actions"><button class="btn paper full-m" type="button" id="openShare"><span class="ico" data-icon="plane"></span>Share her story instead</button></div>
-          <button class="textlink" type="button" id="postAnyway" style="align-self:flex-start;color:var(--slate)" aria-describedby="holdHint">Hold to post the original anyway</button><span id="holdHint" hidden>Press and hold for two seconds to post the original. Releasing early keeps it unshared.</span>
         </div>
       </div>
     </div>
@@ -1730,21 +1726,6 @@ window.addEventListener("resize",()=>{if(!document.querySelector('[data-screen="
     next.innerHTML=i<POSTS.length-1?'Next post <span aria-hidden="true">→</span>':'See the result <span aria-hidden="true">→</span>';more.hidden=false;next.focus({preventScroll:true});}));
   next.addEventListener("click",()=>{if(i>=POSTS.length){i=0;score=0;const g=document.getElementById("cxGo");if(g)g.remove();next.innerHTML='Next post <span aria-hidden="true">→</span>';}else i++;render();});
   render();
-})();
-/* hold to post the original: a deliberate pause */
-(function(){
-  const b=document.getElementById("postAnyway");if(!b)return;
-  const label=b.textContent,DUR=2000;let raf=0,t0=0,timer=0;
-  const reset=()=>{cancelAnimationFrame(raf);clearTimeout(timer);t0=0;b.style.setProperty("--p",0);b.textContent=label;b.classList.remove("holding");};
-  const tick=now=>{if(!t0)return;b.style.setProperty("--p",Math.min(1,(performance.now()-t0)/DUR));raf=requestAnimationFrame(tick);};
-  const finish=()=>{reset();toast("The original was posted, along with the shooter’s name and photograph.");go("check");};
-  const start=e=>{if(t0)return;e.preventDefault();t0=performance.now();b.classList.add("holding");b.textContent="Keep holding to post the original";raf=requestAnimationFrame(tick);timer=setTimeout(finish,DUR);};
-  const cancel=()=>{if(!t0)return;reset();toast("Paused. The original post was not shared.");};
-  b.addEventListener("pointerdown",start);["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,cancel));
-  b.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat)start(e);});
-  b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")cancel();});
-  b.addEventListener("click",e=>e.preventDefault());
-  b.addEventListener("contextmenu",e=>e.preventDefault());
 })();
 
 /* ---------- v5: redaction before/after, scroll-driven motion, pinned and swiped scrolling ---------- */
