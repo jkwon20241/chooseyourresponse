@@ -1596,7 +1596,6 @@ function drawFlyer(ctx,x,y,w,bw){
   drawQR(ctx,413,522,137,C.paper,C.ink);
   ctx.fillStyle=C.ink;ctx.font=font(32,700);ctx.fillText("you choose",50,774+27);ctx.fillText("what you share.",50,774+27+35.2);
   ctx.font=font(17,400);ctx.fillText("Don’t perpetuate the shooter’s infamy.",50,856+15);
-  drawIcon(ctx,"tap",476,789,74,bw?{blue:C.slate}:null);
   ctx.restore();
 }
 const PAPER={letter:{w:8.5,h:11,name:"Letter"},a4:{w:8.27,h:11.69,name:"A4"},tabloid:{w:11,h:17,name:"Tabloid"}};
