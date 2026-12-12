@@ -5,6 +5,7 @@
 <meta name="description" content="choose your response: check a post before you share it, black out the shooter, and share a victim's story instead. A campaign for the I Love U Guys Foundation.">
 <meta property="og:title" content="choose your response">
 <meta property="og:description" content="Name the victim, not the shooter. Check a post before you share it.">
+<meta name="router" content="path">
 <meta charset="utf-8">
 <title>choose your response</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%2211%22 fill=%22%23141414%22/%3E%3Crect x=%229%22 y=%2210%22 width=%2215%22 height=%224%22 rx=%222%22 fill=%22%23EFEBE3%22/%3E%3Crect x=%229%22 y=%2217.5%22 width=%2222%22 height=%226%22 rx=%221.5%22 fill=%22%23456ABA%22/%3E%3Crect x=%229%22 y=%2227%22 width=%2211%22 height=%224%22 rx=%222%22 fill=%22%23EFEBE3%22/%3E%3C/svg%3E">
@@ -1211,6 +1212,24 @@ function toggleTok(i){state.words[i].red=!state.words[i].red;renderPost();}
 const screens=[...document.querySelectorAll("[data-screen]")];
 const scroller=document.getElementById("scroller");
 const NAV={home:"home",check:"check",result:"check",export:"export",print:"print",done:"check",remember:"remember"};
+/* routing: the published site (build.sh adds <meta name="router" content="path">) uses clean paths such as /check;
+   elsewhere, such as the artifact preview, it falls back to #check. Old #links are converted on load. */
+const ROUTES=screens.map(s=>s.dataset.screen);
+const CLEAN=!!document.querySelector('meta[name="router"][content="path"]')&&!!(window.history&&history.pushState);
+function readPath(){
+  const p=location.pathname.replace(/index\.html$/,"");const m=p.match(/^(.*\/)([^\/]+)\/?$/);
+  if(m&&ROUTES.includes(m[2]))return{base:m[1],name:m[2]};
+  return{base:p.endsWith("/")?p:p+"/",name:""};
+}
+const BASE=CLEAN?readPath().base:"";
+function routeHref(name){return CLEAN?(name==="home"?BASE:BASE+name):"#"+name;}
+function currentRoute(){
+  if(!CLEAN)return location.hash.slice(1);
+  const h=location.hash.slice(1);if(ROUTES.includes(h))return h;
+  return readPath().name;
+}
+function fixLinks(root){if(!CLEAN)return;(root||document).querySelectorAll('a[href^="#"]').forEach(a=>{const n=a.getAttribute("href").slice(1);if(ROUTES.includes(n))a.setAttribute("href",routeHref(n));});}
+let cur="";
 /* victims: public casualty records (see research/victims.md). Never shooters. */
 const MEMORIAL=[
   {school:"Apalachee High School",place:"Winder, Georgia",date:"September 4, 2024",names:[["Mason Schermerhorn",14],["Christian Angulo",14],["Cristina Irimie",53,"teacher"],["Richard Aspinwall",39,"teacher and coach"]]},
@@ -1264,7 +1283,7 @@ function renderMemorial(){
     b.append(a,nm,mt);b.setAttribute("aria-label",`${n}${r.age!=null?", "+r.age:""}, ${r.m.school}, ${yearOf(r.m)}. Find on the Remember page`);
     b.addEventListener("click",()=>{pendingName=n;go("remember");});li.appendChild(b);track.appendChild(li);});
   const last=document.createElement("li");last.className="pp-more";
-  const lb=document.createElement("a");lb.href="#remember";lb.className="pp";
+  const lb=document.createElement("a");lb.href=routeHref("remember");lb.className="pp";
   const la=document.createElement("span");la.className="age";la.textContent=total-shownN;
   const ln=document.createElement("span");ln.className="nm2";ln.textContent="more names";
   const lm=document.createElement("span");lm.className="meta";lm.textContent="Read every name on the Remember page";
@@ -1308,6 +1327,7 @@ function updateCount(){
 const GROUP={check:["check","result"],result:["check","result"]};
 function show(name){
   if(!screens.some(s=>s.dataset.screen===name)) name="home";
+  cur=name;
   const vis=GROUP[name]||[name];
   const same=vis.every(v=>!screens.find(s=>s.dataset.screen===v).hidden);
   screens.forEach(s=>s.hidden=!vis.includes(s.dataset.screen));
@@ -1389,7 +1409,7 @@ function prepCountup(sec){
 
 /* ---------- interactive bits ---------- */
 let pendingName=null,pendingShare=false;
-document.querySelectorAll("[data-open-share]").forEach(a=>a.addEventListener("click",()=>{pendingShare=true;if(location.hash==="#result"){pendingShare=false;document.getElementById("openShare").click();}}));
+document.querySelectorAll("[data-open-share]").forEach(a=>a.addEventListener("click",()=>{pendingShare=true;if(cur==="result"){pendingShare=false;document.getElementById("openShare").click();}}));
 const mq=document.getElementById("mq"),mcount=document.getElementById("mcount"),mempty=document.getElementById("mempty");
 let mf="all";
 function filterMemorial(){
@@ -1417,8 +1437,25 @@ function focusName(n){
   scroller.scrollTo({top:Math.max(0,top),behavior:REDUCE?"instant":"smooth"});
   b.classList.remove("flash");void b.offsetWidth;b.classList.add("flash");b.focus({preventScroll:true});
 }
-function go(name){ if(location.hash.slice(1)===name) show(name); else location.hash=name; }
-window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+function go(name){
+  if(!CLEAN){ if(location.hash.slice(1)===name) show(name); else location.hash=name; return; }
+  if(cur!==name||location.hash) history.pushState(null,"",routeHref(name));
+  show(name);
+}
+if(CLEAN){
+  window.addEventListener("popstate",()=>show(currentRoute()||"home"));
+  window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(ROUTES.includes(h)){history.replaceState(null,"",routeHref(h));show(h);}});
+  /* follow internal route links without a page load */
+  document.addEventListener("click",e=>{
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const a=e.target.closest("a[href]");if(!a||a.target||a.hasAttribute("download")||a.origin!==location.origin)return;
+    const h=a.getAttribute("href");let name=null;
+    if(h.startsWith("#")){if(ROUTES.includes(h.slice(1)))name=h.slice(1);}
+    else if(a.pathname===BASE||a.pathname===BASE+"index.html")name="home";
+    else if(a.pathname.startsWith(BASE)){const n=a.pathname.slice(BASE.length).replace(/\/$/,"");if(ROUTES.includes(n))name=n;}
+    if(name){e.preventDefault();go(name);}
+  });
+}else window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go);}});
 
 /* ---------- check flow ---------- */
@@ -1686,7 +1723,9 @@ function renderDone(){
 
 /* ---------- boot ---------- */
 parse(EXAMPLES.text); updateCount(); renderMemorial(); filterMemorial();
-const start=()=>show(location.hash.slice(1)||"home");
+fixLinks();
+if(CLEAN){const r=currentRoute();const want=routeHref(r||"home");if(location.pathname!==want||location.hash)history.replaceState(null,"",want+location.search);}
+const start=()=>show(currentRoute()||"home");
 if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load(font(40,500)),document.fonts.load(font(16,400)),document.fonts.load(font(11,600))]).then(start,start);setTimeout(()=>{},0);}
 start();
 window.addEventListener("resize",()=>{if(!document.querySelector('[data-screen="print"]').hidden)drawPrint();});
@@ -1713,7 +1752,7 @@ window.addEventListener("resize",()=>{if(!document.querySelector('[data-screen="
     if(i>=POSTS.length){cnt.textContent="All three posts";post.textContent=`We centered the victims in ${score} of ${POSTS.length} posts.`;replay(post);
       note.textContent="Every share decides who is remembered. The share-check applies the same pause to any post or link.";note.hidden=false;replay(note);
       acts.hidden=true;more.hidden=false;next.innerHTML='Start again <span aria-hidden="true">↺</span>';
-      if(!document.getElementById("cxGo")){const a=document.createElement("a");a.className="btn ink";a.href="#check";a.id="cxGo";a.innerHTML='Try the share-check <span aria-hidden="true">→</span>';more.prepend(a);}
+      if(!document.getElementById("cxGo")){const a=document.createElement("a");a.className="btn ink";a.href=routeHref("check");a.id="cxGo";a.innerHTML='Try the share-check <span aria-hidden="true">→</span>';more.prepend(a);}
       return;}
     const P=POSTS[i];cnt.textContent=`Post ${i+1} of ${POSTS.length}`;post.innerHTML=P.post;replay(post);
     note.hidden=true;more.hidden=true;acts.hidden=false;
