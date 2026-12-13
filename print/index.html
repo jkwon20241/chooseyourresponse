@@ -184,7 +184,6 @@ p{margin:0;text-wrap:pretty}
 .memorial{display:grid;gap:var(--gap)}
 .memorial .tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px;align-items:start}
 .mhead{display:grid;gap:8px;position:sticky;top:24px}
-.mhead .yr{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 .mhead h2{font-size:clamp(24px,2.4cqi,32px);letter-spacing:-.012em}
 .mhead p{color:var(--slate);font-size:15px;white-space:pre-line}
 .names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));column-gap:24px}
@@ -640,7 +639,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
 @keyframes dropIn{from{opacity:0;transform:translateY(48px) rotate(-6deg)}to{opacity:1;transform:rotate(-1.6deg)}}
 /* remember: the year hangs in the margin, names arrive as each school comes into view */
 .mlede .lede{margin-left:auto;max-width:36em;text-wrap:pretty}
-.mhead .bigyr{display:block;font-size:clamp(56px,7cqi,112px);font-weight:700;letter-spacing:-.015em;line-height:.9;color:#CFC8BA;margin:0 0 8px -.045em;font-variant-numeric:tabular-nums}
+.mhead .bigyr{display:block;font-size:clamp(56px,7cqi,112px);font-weight:700;letter-spacing:-.015em;line-height:.9;color:rgba(69,106,186,.3);margin:0 0 8px -.045em;font-variant-numeric:tabular-nums}
 .memorial .tile[data-sp] .names li{--q:clamp(0,(var(--p,1) * 2.2 - var(--k,0)) * 3,1);opacity:calc(.08 + var(--q) * .92);transform:translateY(calc((1 - var(--q)) * 16px))}
 /* done: the plane flies in and lands beside the heading */
 .donehead{position:relative}
@@ -668,6 +667,13 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   .voice .copy{margin-left:calc(50% + 32px);margin-right:0;width:auto}
   .endcta .cta{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px}
 }
+/* remember: a small grainy portrait follows the cursor over a name (only when a photo exists) */
+.vphoto{position:fixed;left:0;top:0;z-index:60;width:44px;height:44px;border-radius:3px;overflow:hidden;pointer-events:none;opacity:0;translate:var(--x,0) var(--y,0);scale:.92;transition:opacity .16s ease,scale .16s ease;background:var(--paper-2);box-shadow:0 2px 10px rgba(20,20,20,.18)}
+.vphoto.on{opacity:1;scale:1}
+.vphoto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:saturate(.82) contrast(1.06) sepia(.08)}
+.vphoto::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='64' height='64' filter='url(%23n)'/%3E%3C/svg%3E");background-size:64px 64px;mix-blend-mode:overlay;opacity:.55}
+@media (hover:none),(prefers-reduced-motion:reduce){.vphoto{transition:none}}
+@media (hover:none){.vphoto{display:none}}
 </style>
 </head>
 <body>
@@ -1294,14 +1300,15 @@ function memorialTile(m){
   t.dataset.q=[m.school,m.place,m.date].join(" ").toLowerCase();
   t.dataset.sp="enter";
   const h=document.createElement("div");h.className="mhead";
-  const by=document.createElement("span");by.className="bigyr";by.setAttribute("aria-hidden","true");by.textContent=yearOf(m);h.appendChild(by);
-  const yr=document.createElement("span");yr.className="yr";yr.textContent=`${yearOf(m)}, ${m.names.length} ${m.names.length===1?"life":"lives"}`;
+  const by=document.createElement("span");by.className="bigyr";by.textContent=yearOf(m);h.appendChild(by);
   const h2=document.createElement("h2");h2.textContent=m.school;
   const pl=document.createElement("p");pl.textContent=`${m.place}\n${m.date}`;
-  h.append(yr,h2,pl);
+  h.append(h2,pl);
   const ul=document.createElement("ul");ul.className="names";
   m.names.forEach(([n,age,role])=>{
-    const detail=[age,role].filter(v=>v!=null&&v!=="").join(", ");
+    const r0=!role?"student":/^died /.test(role)?"student, "+role:role;
+    const r=r0.charAt(0).toUpperCase()+r0.slice(1);
+    const detail=[age,r].filter(v=>v!=null&&v!=="").join(", ");
     const li=document.createElement("li");li.style.setProperty("--k",Math.min(ul.children.length*.035,.7).toFixed(3));const b=document.createElement("button");b.type="button";b.dataset.name=n;li.dataset.q=n.toLowerCase();
     const nb=document.createElement("b");nb.textContent=n;
     const sm=document.createElement("small");sm.textContent=detail;
@@ -1429,6 +1436,29 @@ mq.addEventListener("input",filterMemorial);
 mq.addEventListener("keydown",e=>{if(e.key==="Escape"){mq.value="";filterMemorial();}});
 document.querySelectorAll("[data-mf]").forEach(b=>b.addEventListener("click",()=>{mf=b.dataset.mf;document.querySelectorAll("[data-mf]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));filterMemorial();}));
 document.getElementById("mclear").addEventListener("click",()=>{mq.value="";mf="all";document.querySelectorAll("[data-mf]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.mf==="all")));filterMemorial();mq.focus();});
+/* hover portraits: drop a photo at photos/<name-slug>.jpg (e.g. photos/emily-keyes.jpg) and it appears.
+   Photos are pre-cropped 120px squares centered on the face; PHOTO_FOCUS can nudge one. */
+const PHOTO_FOCUS={};
+const PHOTO_DIR=(CLEAN?BASE:"")+"photos/";
+const slugOf=n=>n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’'.()]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const vp=document.createElement("div");vp.className="vphoto";vp.setAttribute("aria-hidden","true");
+const vpi=new Image();vpi.alt="";vpi.decoding="async";vp.appendChild(vpi);document.body.appendChild(vp);
+const photoState={};let vpName=null;
+function placePhoto(x,y){const w=44,g=14;let px=x+g,py=y-w-g;if(px+w>innerWidth-4)px=x-w-g;if(py<4)py=y+g;vp.style.setProperty("--x",px+"px");vp.style.setProperty("--y",py+"px");}
+function showPhoto(n){
+  vpName=n;const slug=slugOf(n);
+  if(photoState[slug]==="missing"){vp.classList.remove("on");return;}
+  vpi.style.objectPosition=PHOTO_FOCUS[slug]||"";
+  const src=PHOTO_DIR+slug+".jpg";
+  if(vpi.getAttribute("src")!==src){vp.classList.remove("on");vpi.onload=()=>{photoState[slug]="ok";if(vpName===n)vp.classList.add("on");};vpi.onerror=()=>{photoState[slug]="missing";vp.classList.remove("on");vpi.removeAttribute("src");};vpi.src=src;}
+  else if(vpi.complete&&vpi.naturalWidth)vp.classList.add("on");
+}
+function hidePhoto(){vpName=null;vp.classList.remove("on");}
+const memBox=document.getElementById("memorial");
+memBox.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse")return;const b=e.target.closest(".names button");if(b){placePhoto(e.clientX,e.clientY);showPhoto(b.dataset.name);}});
+memBox.addEventListener("pointermove",e=>{if(vpName)placePhoto(e.clientX,e.clientY);});
+memBox.addEventListener("pointerout",e=>{const b=e.target.closest(".names button");if(b&&!b.contains(e.relatedTarget))hidePhoto();});
+scroller.addEventListener("scroll",hidePhoto,{passive:true});
 function focusName(n){
   mq.value="";mf="all";document.querySelectorAll("[data-mf]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.mf==="all")));filterMemorial();
   const b=[...document.querySelectorAll("#memorial .names button")].find(x=>x.dataset.name===n);if(!b)return;
