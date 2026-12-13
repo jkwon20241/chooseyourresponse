@@ -668,7 +668,7 @@ h1,h2,h3,q,.lede,.note,.hint,.mhead p,.names button b{text-wrap:balance}
   .endcta .cta{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px}
 }
 /* remember: a small grainy portrait follows the cursor over a name (only when a photo exists) */
-.vphoto{position:fixed;left:0;top:0;z-index:60;width:44px;height:44px;border-radius:3px;overflow:hidden;pointer-events:none;opacity:0;translate:var(--x,0) var(--y,0);scale:.92;transition:opacity .16s ease,scale .16s ease;background:var(--paper-2);box-shadow:0 2px 10px rgba(20,20,20,.18)}
+.vphoto{position:fixed;left:0;top:0;z-index:60;width:72px;height:72px;border-radius:4px;overflow:hidden;pointer-events:none;opacity:0;translate:var(--x,0) var(--y,0);scale:.92;transition:opacity .16s ease,scale .16s ease;background:var(--paper-2);box-shadow:0 2px 10px rgba(20,20,20,.18)}
 .vphoto.on{opacity:1;scale:1}
 .vphoto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:saturate(.82) contrast(1.06) sepia(.08)}
 .vphoto::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='64' height='64' filter='url(%23n)'/%3E%3C/svg%3E");background-size:64px 64px;mix-blend-mode:overlay;opacity:.55}
@@ -1437,14 +1437,14 @@ mq.addEventListener("keydown",e=>{if(e.key==="Escape"){mq.value="";filterMemoria
 document.querySelectorAll("[data-mf]").forEach(b=>b.addEventListener("click",()=>{mf=b.dataset.mf;document.querySelectorAll("[data-mf]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));filterMemorial();}));
 document.getElementById("mclear").addEventListener("click",()=>{mq.value="";mf="all";document.querySelectorAll("[data-mf]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.mf==="all")));filterMemorial();mq.focus();});
 /* hover portraits: drop a photo at photos/<name-slug>.jpg (e.g. photos/emily-keyes.jpg) and it appears.
-   Photos are pre-cropped 120px squares centered on the face; PHOTO_FOCUS can nudge one. */
+   Photos are pre-cropped 160px squares centered on the face; PHOTO_FOCUS can nudge one. */
 const PHOTO_FOCUS={};
 const PHOTO_DIR=(CLEAN?BASE:"")+"photos/";
 const slugOf=n=>n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’'.()]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const vp=document.createElement("div");vp.className="vphoto";vp.setAttribute("aria-hidden","true");
 const vpi=new Image();vpi.alt="";vpi.decoding="async";vp.appendChild(vpi);document.body.appendChild(vp);
 const photoState={};let vpName=null;
-function placePhoto(x,y){const w=44,g=14;let px=x+g,py=y-w-g;if(px+w>innerWidth-4)px=x-w-g;if(py<4)py=y+g;vp.style.setProperty("--x",px+"px");vp.style.setProperty("--y",py+"px");}
+function placePhoto(x,y){const w=72,g=14;let px=x+g,py=y-w-g;if(px+w>innerWidth-4)px=x-w-g;if(py<4)py=y+g;vp.style.setProperty("--x",px+"px");vp.style.setProperty("--y",py+"px");}
 function showPhoto(n){
   vpName=n;const slug=slugOf(n);
   if(photoState[slug]==="missing"){vp.classList.remove("on");return;}
